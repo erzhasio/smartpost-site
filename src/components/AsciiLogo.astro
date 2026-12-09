@@ -1,0 +1,52 @@
+---
+/**
+ * ASCII-логотип Smart Post из футера (Figma «smartpost-ascii-logo»).
+ * Сетка символов и их «тон» извлечены из макета в src/data/ascii-logo.json.
+ * Размер символов подстраивается под ширину контейнера.
+ */
+import data from '../data/ascii-logo.json';
+
+const COLS = data.chars[0].length;
+type Run = { tone: string; text: string };
+const rows: Run[][] = data.chars.map((line: string, r: number) => {
+  const tones = data.tones[r];
+  const runs: Run[] = [];
+  for (let c = 0; c < line.length; c++) {
+    const tone = tones[c] === ' ' ? '_' : tones[c];
+    const last = runs[runs.length - 1];
+    if (last && last.tone === tone) last.text += line[c];
+    else runs.push({ tone, text: line[c] });
+  }
+  return runs;
+});
+---
+
+<div class="ascii" style={`--cols:${COLS}`} aria-hidden="true">
+  <pre class="ascii__pre">{rows.map((runs) => (<span class="ascii__row">{runs.map((r) => r.tone === '_' ? r.text : <span class={`t-${r.tone}`}>{r.text}</span>)}{'\n'}</span>))}</pre>
+</div>
+
+<style>
+  .ascii {
+    container-type: inline-size;
+    width: 100%;
+    overflow: hidden;
+    user-select: none;
+  }
+  .ascii__pre {
+    --cell: calc(100cqw / var(--cols));
+    font-family: var(--font-mono);
+    font-size: calc(var(--cell) * 1.0157); /* 11px на клетку 10.83px, как в макете */
+    line-height: var(--cell);
+    letter-spacing: calc(var(--cell) - 0.6em); /* моноширинный символ = 0.6em */
+    white-space: pre;
+    margin: 0;
+  }
+  .t-a { color: rgb(241 240 234 / 0.25); }
+  .t-b { color: rgb(26 175 172 / 0.35); }
+  .t-c { color: rgb(26 175 172 / 0.6); }
+  .t-d { color: rgb(26 175 172 / 0.85); }
+  .t-e { color: rgb(26 175 172); }
+  .t-f { color: rgb(241 240 234 / 0.5); }
+  .t-g { color: rgb(241 240 234 / 0.6); }
+  .t-h { color: rgb(241 240 234 / 0.65); }
+</style>

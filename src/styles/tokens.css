@@ -1,0 +1,164 @@
+/*
+ * Дизайн-токены Smart Post.
+ * Источник: Figma «Smart Post. Site» → «Style Guide — Smart Post» и переменные файла.
+ * Примитивы (палитра) не меняются, семантические токены зависят от темы.
+ * Тёмная тема — основная (как на макете главной), светлая включается переключателем.
+ */
+
+:root {
+  /* ── Палитра ─────────────────────────────────────────── */
+  --green-50: #e8f7f7;
+  --green-100: #ddf3f3;
+  --green-200: #b8e6e5;
+  --green-300: #1aafac;
+  --green-400: #179e9b;
+  --green-500: #158c8a;
+  --green-600: #148381;
+  --green-700: #106967;
+  --green-800: #0c4f4d;
+  --green-900: #093d3c;
+
+  --gray-0: #e7e7e7;
+  --gray-50: #dbdbdb;
+  --gray-100: #d0d0d0;
+  --gray-200: #b7b7b7;
+  --gray-300: #a0a0a0;
+  --gray-400: #888888;
+  --gray-500: #717171;
+  --gray-600: #595959;
+  --gray-700: #414141;
+  --gray-800: #292929;
+  --gray-900: #1e1e1e;
+  --gray-950: #181818;
+
+  --purple-50: #f3e7f7;
+  --purple-300: #af5bc9;
+  --purple-500: #870aaf;
+  --purple-700: #60077c;
+
+  --orange-50: #feefeb;
+  --orange-300: #f06235;
+  --orange-400: #d85830;
+  --orange-500: #c04e2a;
+  --orange-700: #903b20;
+
+  --yellow-50: #fff7e6;
+  --yellow-300: #feca54;
+  --yellow-500: #feb000;
+  --yellow-700: #b47d00;
+
+  --white: #f1f0ea; /* «Other/White» — тёплый белый бренда */
+  --black: #121212; /* «Other/Black» */
+  --pure-white: #ffffff;
+
+  /* ── Шрифты ──────────────────────────────────────────── */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* ── Отступы (шаг 4px) ───────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-18: 72px;
+  --space-24: 96px;
+  --space-25: 100px;
+  --space-32: 128px;
+
+  /* Вертикальный ритм секций */
+  --section-gap: clamp(72px, 8vw, 160px);
+
+  /* ── Сетка ───────────────────────────────────────────── */
+  --container-max: 1440px;
+  --container-pad: clamp(20px, 3vw, 36px);
+  --nav-left-column: clamp(180px, 23vw, 440px); /* nav/left-column: 440px на 1920 — левая колонка навбара и мега-меню */
+  --nav-height: 84px;
+
+  /* ── Прочее ──────────────────────────────────────────── */
+  --radius-0: 0; /* в макете кнопки и карточки без скругления */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration: 250ms;
+  --duration-slow: 450ms;
+  --z-nav: 100;
+  --z-overlay: 90;
+  --z-modal: 200;
+}
+
+/* ── Семантические токены: тёмная тема (по умолчанию) ─── */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: var(--black);
+  --bg-secondary: var(--gray-900);
+  --bg-card: var(--gray-900);
+  --bg-card-hover: var(--gray-800);
+  --bg-inverse: var(--white);
+
+  --text-primary: var(--white);
+  --text-secondary: var(--gray-200);
+  --text-tertiary: var(--gray-400);
+  --text-disabled: var(--gray-600);
+  --text-inverse: var(--black);
+  --text-on-brand: var(--white);
+  --text-link: var(--green-300);
+
+  --border-default: var(--gray-700);
+  --border-card: #3d3d3d;
+  --border-strong: var(--gray-500);
+  --border-focus: var(--green-300);
+
+  --brand-primary: var(--green-300);
+  --brand-primary-hover: var(--green-500);
+  --brand-primary-pressed: var(--green-700);
+  --brand-subtle: var(--green-900);
+  --brand-subtle-border: var(--green-700);
+
+  --button-primary-bg: var(--green-400);
+  --button-primary-bg-hover: var(--green-500);
+  --button-primary-bg-pressed: var(--green-700);
+
+  --nav-glass: rgba(18, 18, 18, 0.72);
+  --nav-glass-closed: rgba(18, 18, 18, 0.2);
+  --overlay: rgba(0, 0, 0, 0.45);
+}
+
+/* ── Светлая тема ─────────────────────────────────────── */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: var(--white);
+  --bg-secondary: var(--gray-0);
+  --bg-card: var(--white);
+  --bg-card-hover: var(--gray-0);
+  --bg-inverse: var(--black);
+
+  --text-primary: var(--black);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-400);
+  --text-disabled: var(--gray-300);
+  --text-inverse: var(--white);
+  --text-on-brand: var(--white);
+  --text-link: var(--green-400);
+
+  --border-default: var(--gray-0);
+  --border-card: var(--gray-0);
+  --border-strong: var(--gray-200);
+  --border-focus: var(--green-400);
+
+  --brand-primary: var(--green-400);
+  --brand-primary-hover: var(--green-500);
+  --brand-primary-pressed: var(--green-700);
+  --brand-subtle: var(--green-50);
+  --brand-subtle-border: var(--green-200);
+
+  --nav-glass: rgba(219, 219, 219, 0.78); /* Gray/50 @ 78% — как в макете */
+  --nav-glass-closed: rgba(241, 240, 234, 0.3);
+  --overlay: rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,370 @@
+---
+/**
+ * Форма заявки (Figma «Form / Request»). Используется в попапе «Запросить демо»
+ * и может стоять на странице (блок «Соберите свою идеальную систему»).
+ * Тексты и адрес отправки — в src/content/site/demo-form.yaml.
+ */
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { getDemoForm } from '../lib/content';
+
+interface Props {
+  id: string;
+  showTitle?: boolean;
+  source?: string; // откуда пришла заявка — уходит скрытым полем
+}
+const { id, showTitle = true, source = 'site' } = Astro.props;
+const form = await getDemoForm();
+const titleId = `${id}-title`;
+---
+
+<div class="rform" data-rform>
+  <form
+    class="rform__form"
+    id={id}
+    action={form.endpoint || undefined}
+    method={form.method}
+    novalidate
+    aria-labelledby={showTitle ? titleId : undefined}
+    data-endpoint={form.endpoint}
+    data-msg-required={form.validation.required}
+    data-msg-email={form.validation.email}
+    data-msg-phone={form.validation.phone}
+    data-msg-consent={form.validation.consent}
+    data-msg-sending={form.sending}
+  >
+    {showTitle && <h2 class="t-h3 rform__title" id={titleId}>{form.title}</h2>}
+
+    <div class="rform__fields">
+      {
+        form.fields.map((f) => {
+          const fid = `${id}-${f.name}`;
+          return (
+            <div class="field">
+              <label for={fid} class="field__label t-label-l">
+                {f.label}
+                {f.required && <span class="field__req" aria-hidden="true">*</span>}
+              </label>
+              {f.type === 'textarea' ? (
+                <textarea id={fid} name={f.name} placeholder={f.placeholder} required={f.required} rows={1} class="field__input t-body-l" data-autogrow aria-describedby={`${fid}-err`} />
+              ) : (
+                <input
+                  id={fid}
+                  name={f.name}
+                  type={f.type}
+                  placeholder={f.placeholder}
+                  required={f.required}
+                  autocomplete={f.autocomplete}
+                  inputmode={f.type === 'tel' ? 'tel' : undefined}
+                  class="field__input t-body-l"
+                  data-phone={f.type === 'tel' ? '' : undefined}
+                  aria-describedby={`${fid}-err`}
+                />
+              )}
+              <p class="field__error t-label-m" id={`${fid}-err`} aria-live="polite" />
+            </div>
+          );
+        })
+      }
+      <!-- Ловушка для ботов: люди это поле не видят -->
+      <input type="text" name="company_site" tabindex="-1" autocomplete="off" class="rform__hp" aria-hidden="true" />
+      <input type="hidden" name="source" value={source} />
+    </div>
+
+    <div class="rform__footer">
+      <label class="consent">
+        <input type="checkbox" name="consent" required checked class="consent__input" />
+        <span class="consent__box" aria-hidden="true"><Icon name="check" size={16} /></span>
+        <span class="t-label-l">{form.consent}</span>
+      </label>
+      <p class="field__error t-label-m" data-consent-error aria-live="polite"></p>
+
+      <div class="rform__actions">
+        <p class="rform__status t-body-s" role="status" data-status></p>
+        <Button type="submit" class="rform__submit">{form.submit}</Button>
+      </div>
+    </div>
+  </form>
+
+  <div class="rform__success" data-success hidden tabindex="-1">
+    <span class="rform__success-icon"><Icon name="check" size={28} /></span>
+    <h2 class="t-h3">{form.success.title}</h2>
+    <p class="t-body-l c-secondary">{form.success.text}</p>
+  </div>
+  <template data-error-text>{form.error.text}</template>
+</div>
+
+<style>
+  .rform__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+  .rform__title {
+    color: var(--text-primary);
+  }
+  .rform__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .field__label {
+    display: flex;
+    gap: 6px;
+    color: var(--text-primary);
+  }
+  .field__req {
+    color: var(--brand-primary);
+  }
+  .field__input {
+    width: 100%;
+    padding: 4px 0 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border-strong);
+    border-radius: 0;
+    color: var(--text-primary);
+    outline: none;
+    resize: none;
+    transition: border-color var(--duration-fast) ease;
+  }
+  .field__input::placeholder {
+    color: var(--text-tertiary);
+  }
+  .field__input:hover {
+    border-bottom-color: var(--text-secondary);
+  }
+  .field__input:focus {
+    border-bottom-color: var(--border-focus);
+  }
+  .field__input[aria-invalid='true'] {
+    border-bottom-color: var(--orange-500);
+  }
+  .field__error {
+    min-height: 0;
+    color: var(--orange-300);
+  }
+  .field__error:empty {
+    display: none;
+  }
+
+  .rform__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .rform__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .consent {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: fit-content;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    color: var(--text-primary);
+  }
+  .consent__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .consent__box {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--border-strong);
+    color: transparent;
+    transition:
+      background-color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease;
+  }
+  .consent__input:checked + .consent__box {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--white);
+  }
+  .consent__input:focus-visible + .consent__box {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+  .rform__footer > .field__error {
+    margin-top: calc(var(--space-6) * -1);
+  }
+
+  .rform__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-6);
+  }
+  .rform__status {
+    color: var(--orange-300);
+  }
+  .rform__status:empty {
+    display: none;
+  }
+  .rform__form[aria-busy='true'] :global(.rform__submit) {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .rform__success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-block: var(--space-12);
+    outline: none;
+  }
+  .rform__success[hidden] {
+    display: none;
+  }
+  .rform__success-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: var(--brand-primary);
+    color: var(--white);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 560px) {
+    .rform__actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+</style>
+
+<script>
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /** Маска телефона: +7 (XXX) XXX XX XX */
+  function formatPhone(value: string): string {
+    let d = value.replace(/\D/g, '');
+    if (!d) return '';
+    if (d[0] === '8') d = '7' + d.slice(1);
+    if (d[0] !== '7') d = '7' + d;
+    d = d.slice(0, 11);
+    const p = [d.slice(1, 4), d.slice(4, 7), d.slice(7, 9), d.slice(9, 11)];
+    let out = '+7';
+    if (p[0]) out += ` (${p[0]}`;
+    if (p[0].length === 3) out += ')';
+    if (p[1]) out += ` ${p[1]}`;
+    if (p[2]) out += ` ${p[2]}`;
+    if (p[3]) out += ` ${p[3]}`;
+    return out;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-rform]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('form')!;
+    const success = root.querySelector<HTMLElement>('[data-success]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const consentErr = root.querySelector<HTMLElement>('[data-consent-error]')!;
+    const errorText = root.querySelector<HTMLTemplateElement>('[data-error-text]')?.innerHTML ?? '';
+    const msg = form.dataset;
+
+    form.querySelectorAll<HTMLInputElement>('[data-phone]').forEach((input) => {
+      input.addEventListener('input', () => (input.value = formatPhone(input.value)));
+      input.addEventListener('focus', () => !input.value && (input.value = '+7 ('));
+      input.addEventListener('blur', () => input.value.replace(/\D/g, '').length <= 1 && (input.value = ''));
+    });
+    form.querySelectorAll<HTMLTextAreaElement>('[data-autogrow]').forEach((ta) => {
+      ta.addEventListener('input', () => {
+        ta.style.height = 'auto';
+        ta.style.height = `${ta.scrollHeight}px`;
+      });
+    });
+
+    const setError = (el: HTMLInputElement | HTMLTextAreaElement, text: string) => {
+      const err = document.getElementById(`${el.id}-err`);
+      if (err) err.textContent = text;
+      if (text) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+    };
+
+    const validate = (): boolean => {
+      let firstInvalid: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field__input').forEach((el) => {
+        const v = el.value.trim();
+        let text = '';
+        if (el.required && !v) text = msg.msgRequired!;
+        else if (v && el.type === 'email' && !EMAIL.test(v)) text = msg.msgEmail!;
+        else if (v && el.type === 'tel' && v.replace(/\D/g, '').length !== 11) text = msg.msgPhone!;
+        setError(el, text);
+        if (text && !firstInvalid) firstInvalid = el;
+      });
+      const consent = form.querySelector<HTMLInputElement>('[name="consent"]')!;
+      consentErr.textContent = consent.checked ? '' : msg.msgConsent!;
+      if (!consent.checked && !firstInvalid) firstInvalid = consent;
+      (firstInvalid as HTMLElement | null)?.focus();
+      return !firstInvalid;
+    };
+
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field__input').forEach((el) =>
+      el.addEventListener('input', () => el.hasAttribute('aria-invalid') && setError(el, '')),
+    );
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      if (!validate()) return;
+      const data = new FormData(form);
+      if (data.get('company_site')) return; // бот
+      data.delete('company_site');
+
+      form.setAttribute('aria-busy', 'true');
+      const endpoint = msg.endpoint;
+      try {
+        if (endpoint) {
+          const res = await fetch(endpoint, {
+            method: form.method || 'POST',
+            body: data,
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) throw new Error(String(res.status));
+        } else {
+          // Демо-режим: адрес отправки ещё не задан в demo-form.yaml
+          await new Promise((r) => setTimeout(r, 600));
+          console.info('[Smart Post] Форма в демо-режиме, данные не отправлены:', Object.fromEntries(data));
+        }
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        root.dispatchEvent(new CustomEvent('rform:success', { bubbles: true }));
+      } catch {
+        status.textContent = errorText;
+      } finally {
+        form.removeAttribute('aria-busy');
+      }
+    });
+
+    // Сброс формы (например, при повторном открытии попапа)
+    root.addEventListener('rform:reset', () => {
+      form.reset();
+      form.hidden = false;
+      success.hidden = true;
+      status.textContent = '';
+      consentErr.textContent = '';
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field__input').forEach((el) => setError(el, ''));
+    });
+  });
+</script>

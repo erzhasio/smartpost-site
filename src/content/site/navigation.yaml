@@ -1,0 +1,64 @@
+# Меню в шапке. У пункта может быть:
+#   href  — ссылка (если у пункта нет выпадающего меню или он кликабелен сам);
+#   panel — выпадающая «мега-панель» с заголовком, описанием и списком ссылок.
+items:
+  - label: Модули
+    href: /moduli/
+    panel:
+      eyebrow: Модули
+      description: Пять модулей платформы. Подключайте нужные — остальные можно добавить позже.
+      linksTitle: Модули
+      links:
+        - { label: VMS, href: /moduli/vms/ }
+        - { label: AI-аналитика, href: /moduli/ai-analitika/ }
+        - { label: IT мониторинг, href: /moduli/it-monitoring/ }
+        - { label: Бюро пропусков, href: /moduli/byuro-propuskov/ }
+        - { label: Паркинг, href: /moduli/parking/ }
+
+  - label: Решения
+    href: /resheniya/
+    panel:
+      eyebrow: Решения
+      description: Готовые сценарии для разных типов объектов — какие модули нужны и зачем.
+      linksTitle: Объекты
+      links:
+        - { label: Бизнес-центры, href: /resheniya/#biznes-centry }
+        - { label: Жилые комплексы, href: /resheniya/#zhilye-kompleksy }
+        - { label: Промышленные объекты, href: /resheniya/#promyshlennye-obekty }
+        - { label: Государственные учреждения, href: /resheniya/#gosuchrezhdeniya }
+        - { label: Торговые центры, href: /resheniya/#torgovye-centry }
+
+  - label: Интеграция
+    href: /integraciya/
+    panel:
+      eyebrow: Интеграция
+      description: Подключаемся к уже установленному оборудованию и внешним системам — без замены инфраструктуры.
+      linksTitle: Интеграция
+      links:
+        - { label: Видеокамеры и NVR, href: /integraciya/#kamery }
+        - { label: СКУД и турникеты, href: /integraciya/#skud }
+        - { label: Шлагбаумы и парковка, href: /integraciya/#parkovka }
+        - { label: API и SDK, href: /integraciya/#api }
+
+  - label: SmartPost ПДД
+    href: /pdd/
+    panel:
+      eyebrow: SmartPost ПДД
+      description: Отдельный продукт для фиксации нарушений правил дорожного движения.
+      linksTitle: SmartPost ПДД
+      links:
+        - { label: Мобильные комплексы, href: /pdd/#mobilnye-kompleksy }
+        - { label: Фиксация нарушений, href: /pdd/#fiksaciya }
+        - { label: Аналитика трафика, href: /pdd/#analitika }
+
+  - label: О компании
+    href: /o-kompanii/
+    panel:
+      eyebrow: О компании
+      description: Казахстанская разработка. Работаем с бизнесом и государственными заказчиками.
+      linksTitle: О компании
+      links:
+        - { label: О нас, href: /o-kompanii/ }
+        - { label: Реализованные проекты, href: /o-kompanii/#proekty }
+        - { label: Партнёрам, href: /o-kompanii/#partneram }
+        - { label: Контакты, href: /o-kompanii/#kontakty }

@@ -1,0 +1,247 @@
+---
+/**
+ * Футер (Figma «Footer»). Всегда тёмный — независимо от выбранной темы.
+ * Тексты — в src/content/site/footer.yaml и settings.yaml.
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import AsciiLogo from './AsciiLogo.astro';
+import { getFooter, getSettings, url } from '../lib/content';
+
+const footer = await getFooter();
+const settings = await getSettings();
+const { contacts } = settings;
+const tel = (s: string) => `tel:${s.replace(/[^\d+]/g, '')}`;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" data-theme="dark">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <div class="footer__contacts">
+        <div class="footer__contacts-main">
+          <a href={`mailto:${contacts.email}`} class="footer__big t-mono-m">{contacts.email}</a>
+          <a href={tel(contacts.phone)} class="footer__big t-mono-m">{contacts.phone}</a>
+          <p class="footer__address t-body-s">
+            <Icon name="location" size={20} />
+            <span>{contacts.address}</span>
+          </p>
+        </div>
+        <ul class="footer__legal" role="list">
+          {
+            footer.legal.map((l) => (
+              <li>
+                <a href={url(l.href)} class="t-label-s">
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer__nav">
+        <div class="footer__nav-head">
+          <a href="#top" class="footer__back t-body-s" data-back-to-top>
+            <Icon name="arrow-up" size={24} />
+            <span>{footer.backToTop}</span>
+          </a>
+          <a href={url('/')} class="footer__logo" aria-label={settings.siteName}>
+            <Logo />
+          </a>
+        </div>
+        <div class="footer__line" aria-hidden="true"></div>
+        <div class="footer__columns">
+          {
+            footer.columns.map((col) => (
+              <div class="footer__col">
+                <p class="t-title-m footer__col-title">{col.title}</p>
+                <ul role="list" class="footer__col-links">
+                  {col.links.map((l) => (
+                    <li>
+                      <a href={url(l.href)} class="t-body-s">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <AsciiLogo />
+
+    <div class="footer__bottom t-label-s">
+      <span>{footer.copyright.replace('{year}', String(year))}</span>
+      <span>{footer.madeBy}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--black);
+    color: var(--text-primary);
+    padding-block: var(--space-25) var(--space-12);
+  }
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(56px, 7vw, 120px);
+  }
+  .footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-12) clamp(48px, 10vw, 180px);
+  }
+
+  .footer__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  .footer__contacts-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .footer__big {
+    color: var(--gray-300);
+    width: fit-content;
+    transition: color var(--duration-fast) ease;
+  }
+  .footer__big:hover {
+    color: var(--text-primary);
+  }
+  .footer__address {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--gray-300);
+  }
+  .footer__address :global(svg) {
+    color: var(--brand-primary);
+  }
+  .footer__legal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .footer__legal a {
+    color: var(--green-700);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .footer__legal a:hover {
+    color: var(--brand-primary);
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .footer__nav-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: clamp(32px, 4vw, 76px);
+  }
+  .footer__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--green-700);
+    transition: color var(--duration-fast) ease;
+  }
+  .footer__back:hover {
+    color: var(--brand-primary);
+  }
+  .footer__logo {
+    color: var(--text-primary);
+  }
+  .footer__logo :global(svg) {
+    width: clamp(140px, 11vw, 200px);
+  }
+
+  /* Бирюзовая линия с бегущими сегментами (в макете — анимированная) */
+  .footer__line {
+    position: relative;
+    height: 3px;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--green-300) 0 50%, rgb(75 192 157 / 0.2) 50%, rgb(75 192 157 / 0.04) 60%, transparent 60%);
+  }
+  .footer__line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 50%;
+    background: repeating-linear-gradient(90deg, transparent 0 80px, rgb(18 18 18 / 0.55) 80px 81px);
+    animation: footer-line 6s linear infinite;
+  }
+  @keyframes footer-line {
+    to {
+      transform: translateX(81px);
+    }
+  }
+
+  .footer__columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .footer__col-title {
+    color: var(--gray-0);
+  }
+  .footer__col-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .footer__col-links a {
+    color: var(--gray-300);
+    transition: color var(--duration-fast) ease;
+  }
+  .footer__col-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    color: var(--green-700);
+  }
+
+  @media (max-width: 900px) {
+    .footer__top {
+      grid-template-columns: 1fr;
+    }
+    .footer__nav {
+      order: -1;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer__columns {
+      grid-template-columns: 1fr 1fr;
+      row-gap: var(--space-8);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-back-to-top]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }),
+  );
+</script>

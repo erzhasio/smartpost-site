@@ -1,0 +1,25 @@
+# Футер: колонки ссылок, юридические ссылки, подписи.
+columns:
+  - title: О нас
+    links:
+      - { label: О компании Smart Pass, href: /o-kompanii/ }
+      - { label: Услуги, href: /o-kompanii/#uslugi }
+      - { label: Сертификаты, href: /o-kompanii/#sertifikaty }
+      - { label: Кейсы, href: /o-kompanii/#proekty }
+  - title: О платформе
+    links:
+      - { label: Платформа Smart Post, href: / }
+      - { label: Специализированные решения, href: /resheniya/ }
+      - { label: Интеграция и управление, href: /integraciya/ }
+  - title: Применение
+    links:
+      - { label: Отрасли, href: /resheniya/ }
+      - { label: Сценарии, href: /resheniya/#scenarii }
+
+legal:
+  - { label: Политика конфиденциальности, href: /privacy/ }
+  - { label: Условия использования, href: /terms/ }
+
+backToTop: Вернуться
+copyright: "© {year} Smart Pass"
+madeBy: Made by QUAD Studio

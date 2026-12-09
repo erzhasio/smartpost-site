@@ -1,0 +1,227 @@
+---
+/**
+ * Служебная страница: дизайн-система сайта (токены, типографика, компоненты).
+ * Нужна для проверки вёрстки, в поиск не попадает.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Logo from '../components/Logo.astro';
+import RequestForm from '../components/RequestForm.astro';
+
+const palette = [
+  { name: 'Green', steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] },
+  { name: 'Gray', steps: [0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] },
+  { name: 'Orange', steps: [50, 300, 400, 500, 700] },
+  { name: 'Yellow', steps: [50, 300, 500, 700] },
+  { name: 'Purple', steps: [50, 300, 500, 700] },
+];
+const semantic = [
+  'bg-primary', 'bg-secondary', 'bg-card', 'bg-card-hover',
+  'text-primary', 'text-secondary', 'text-tertiary', 'brand-primary',
+  'border-default', 'border-strong', 'brand-subtle', 'button-primary-bg',
+];
+const type = [
+  ['t-mono-l', 'Mono / Large', '1 2 3 4'],
+  ['t-mono-m', 'Mono / Medium', 'info@smpass.kz'],
+  ['t-display-l', 'Display / Large', 'Платформа управления безопасностью'],
+  ['t-display-m', 'Display / Medium', 'Пять модулей — под любую задачу'],
+  ['t-display-s', 'Display / Small', 'Почему выбирают Smart Post'],
+  ['t-h1', 'Heading / H1', 'Реализованные проекты'],
+  ['t-h2', 'Heading / H2', 'Сертификаты и безопасность'],
+  ['t-h3', 'Heading / H3', 'Казахстанская разработка'],
+  ['t-title-l', 'Title / Large', 'Бюро пропусков'],
+  ['t-title-m', 'Title / Medium', 'О платформе'],
+  ['t-body-l', 'Body / Large', 'Единая экосистема, объединяющая видеонаблюдение, контроль доступа и управление оборудованием.'],
+  ['t-body-m', 'Body / Medium', 'Подключаемся к уже установленному оборудованию и внешним системам.'],
+  ['t-body-s', 'Body / Small', 'Казахстан, Астана, ул. Токпанова, 10'],
+  ['t-label-l', 'Label / Large', 'Имя'],
+  ['t-label-m', 'Label / Medium', 'МОДУЛИ'],
+  ['t-label-s', 'Label / Small', 'Политика конфиденциальности'],
+];
+---
+
+<BaseLayout title="Дизайн-система" noindex>
+  <div class="container ds">
+    <header class="ds__head">
+      <p class="t-label-m c-brand">Служебная страница</p>
+      <h1 class="t-display-m">Дизайн-система Smart Post</h1>
+      <p class="t-body-l c-secondary">
+        Токены и компоненты из Figma «Smart Post. Site». Переключите тему в навбаре, чтобы увидеть светлый вариант.
+      </p>
+    </header>
+
+    <section class="ds__section">
+      <h2 class="t-h2">Логотип</h2>
+      <div class="ds__logos">
+        <div class="ds__logo-box" data-theme="dark"><Logo /></div>
+        <div class="ds__logo-box" data-theme="light"><Logo /></div>
+        <div class="ds__logo-box"><Logo variant="symbol" /></div>
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <h2 class="t-h2">Палитра</h2>
+      {
+        palette.map((p) => (
+          <div class="ds__row">
+            <p class="t-label-m ds__row-name">{p.name}</p>
+            <div class="ds__swatches">
+              {p.steps.map((s) => (
+                <div class="ds__swatch">
+                  <span style={`background: var(--${p.name.toLowerCase()}-${s})`} />
+                  <code class="t-label-s">{s}</code>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+      <div class="ds__row">
+        <p class="t-label-m ds__row-name">Семантика (зависит от темы)</p>
+        <div class="ds__swatches">
+          {semantic.map((s) => (
+            <div class="ds__swatch ds__swatch--wide">
+              <span style={`background: var(--${s})`} />
+              <code class="t-label-s">--{s}</code>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <h2 class="t-h2">Типографика</h2>
+      <p class="t-body-s c-tertiary">Inter (основной), JetBrains Mono (цифры и акценты). Шрифты лежат на сайте, без внешних CDN.</p>
+      <div class="ds__type">
+        {
+          type.map(([cls, name, sample]) => (
+            <div class="ds__type-row">
+              <code class="t-label-s c-tertiary">{name}<br />.{cls}</code>
+              <p class={cls}>{sample}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <h2 class="t-h2">Кнопки</h2>
+      <div class="ds__buttons">
+        <Button demo>Запросить демо</Button>
+        <Button variant="ghost">Второстепенная</Button>
+        <Button variant="link" href="/design-system/">Подробнее</Button>
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <h2 class="t-h2">Форма заявки</h2>
+      <p class="t-body-s c-tertiary">Эта же форма открывается попапом по кнопке «Запросить демо».</p>
+      <div class="ds__form">
+        <RequestForm id="ds-form" source="design-system" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .ds {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding-block: var(--space-18) var(--space-32);
+  }
+  .ds__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 760px;
+  }
+  .ds__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-10);
+    border-top: 1px solid var(--border-default);
+  }
+  .ds__logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .ds__logo-box {
+    display: grid;
+    place-items: center;
+    width: 240px;
+    height: 120px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    color: var(--text-primary);
+  }
+  .ds__logo-box[data-theme] {
+    background: var(--bg-primary);
+  }
+  .ds__logo-box :global(svg) {
+    width: 124px;
+  }
+  .ds__logo-box:last-child :global(svg) {
+    width: 37px;
+  }
+  .ds__row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .ds__row-name {
+    padding-top: var(--space-3);
+  }
+  .ds__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .ds__swatch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: 72px;
+  }
+  .ds__swatch--wide {
+    width: 156px;
+  }
+  .ds__swatch span {
+    height: 48px;
+    border: 1px solid var(--border-default);
+  }
+  .ds__swatch code {
+    color: var(--text-tertiary);
+  }
+  .ds__type {
+    display: flex;
+    flex-direction: column;
+  }
+  .ds__type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-6);
+    align-items: baseline;
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border-default);
+  }
+  .ds__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .ds__form {
+    max-width: 540px;
+  }
+  @media (max-width: 720px) {
+    .ds__row,
+    .ds__type-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+  }
+</style>
