@@ -1,0 +1,65 @@
+---
+/**
+ * Базовый шаблон всех страниц: <head>, навбар, футер и попап «Запросить демо».
+ */
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import DemoModal from '../components/DemoModal.astro';
+import { getSettings } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Отступ под фиксированный навбар. Отключите для первого экрана «под стеклом». */
+  navOffset?: boolean;
+  noindex?: boolean;
+}
+const settings = await getSettings();
+const { title, description = settings.defaultDescription, navOffset = true, noindex: noindexPage = false } = Astro.props;
+// PUBLIC_NOINDEX=true при сборке закрывает весь сайт от поисковиков (для превью)
+const noindex = noindexPage || import.meta.env.PUBLIC_NOINDEX === 'true';
+const fullTitle = title ? `${title} — ${settings.siteName}` : settings.defaultTitle;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#121212" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="ru_RU" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      // Тема применяется до отрисовки, чтобы не было «мигания»
+      try {
+        const t = localStorage.getItem('sp-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip-link">Перейти к содержимому</a>
+    <Navbar />
+    <main id="main" class:list={{ 'nav-offset': navOffset }}>
+      <slot />
+    </main>
+    <Footer />
+    <DemoModal />
+  </body>
+</html>
+
+<style is:global>
+  .nav-offset {
+    padding-top: var(--nav-height);
+  }
+</style>

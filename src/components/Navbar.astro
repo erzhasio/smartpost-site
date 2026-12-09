@@ -1,0 +1,475 @@
+---
+/**
+ * Навбар (Figma «Navbar», референс — anduril.com).
+ * Полупрозрачное «стекло» с размытием фона. Пункты с панелью открывают
+ * мега-меню по наведению (десктоп) или по клику/тапу. Остальная страница
+ * при открытом меню размывается.
+ * На узких экранах — бургер и полноэкранное меню-аккордеон.
+ * Все тексты — в src/content/site/navigation.yaml и settings.yaml.
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { getNavigation, getSettings, url } from '../lib/content';
+
+const nav = await getNavigation();
+const settings = await getSettings();
+const phoneHref = `tel:${settings.contacts.navPhone.replace(/[^\d+]/g, '')}`;
+const currentPath = Astro.url.pathname;
+const isCurrent = (href?: string) =>
+  !!href && href !== '/' && currentPath.startsWith(url(href).replace(/#.*$/, ''));
+---
+
+<header class="nav" data-nav>
+  <div class="nav__overlay" data-nav-overlay aria-hidden="true"></div>
+
+  <div class="nav__glass">
+    <div class="nav__bar">
+      <div class="nav__left">
+        <a href={url('/')} class="nav__logo" aria-label={`${settings.siteName} — на главную`}>
+          <Logo />
+        </a>
+      </div>
+
+      <nav class="nav__right" aria-label="Основное меню">
+        <ul class="nav__menu" role="list">
+          {
+            nav.items.map((item, i) => (
+              <li class="nav__item">
+                {item.panel ? (
+                  <button
+                    type="button"
+                    class:list={['nav__link t-body-l', { 'is-current': isCurrent(item.href) }]}
+                    aria-expanded="false"
+                    aria-controls={`nav-panel-${i}`}
+                    data-nav-trigger={i}
+                  >
+                    {item.label}
+                  </button>
+                ) : (
+                  <a href={url(item.href ?? '/')} class:list={['nav__link t-body-l', { 'is-current': isCurrent(item.href) }]}>
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="nav__actions">
+          <a href={phoneHref} class="nav__link nav__phone t-body-l">{settings.contacts.navPhone}</a>
+          <ThemeToggle />
+          <Button demo class="nav__cta">{settings.demoButton}</Button>
+        </div>
+      </nav>
+
+      <button type="button" class="nav__burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-mobile" data-nav-burger>
+        <Icon name="menu" class="nav__burger-open" />
+        <Icon name="close" class="nav__burger-close" />
+      </button>
+    </div>
+
+    <!-- Мега-панели (десктоп) -->
+    {
+      nav.items.map(
+        (item, i) =>
+          item.panel && (
+            <div class="nav__panel" id={`nav-panel-${i}`} data-nav-panel={i} hidden>
+              <div class="nav__panel-left">
+                <p class="t-label-m">{item.panel.eyebrow}</p>
+                <p class="t-body-m nav__panel-desc">{item.panel.description}</p>
+                {item.href && (
+                  <Button variant="link" href={item.href}>
+                    Перейти в раздел
+                  </Button>
+                )}
+              </div>
+              <div class="nav__panel-right">
+                <p class="t-label-m">{item.panel.linksTitle}</p>
+                <ul class="nav__panel-links" role="list">
+                  {item.panel.links.map((link) => (
+                    <li>
+                      <a href={url(link.href)} class="nav__panel-link t-title-l">
+                        <Icon name="plus" size={14} />
+                        <span>{link.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ),
+      )
+    }
+
+    <!-- Мобильное меню -->
+    <div class="nav__mobile" id="nav-mobile" data-nav-mobile hidden>
+      <ul class="nav__m-list" role="list">
+        {
+          nav.items.map((item) => (
+            <li class="nav__m-item">
+              {item.panel ? (
+                <details class="nav__m-details">
+                  <summary class="nav__m-summary t-title-l">
+                    <span>{item.label}</span>
+                    <Icon name="plus" size={16} class="nav__m-plus" />
+                  </summary>
+                  <ul class="nav__m-sub" role="list">
+                    {item.href && (
+                      <li>
+                        <a href={url(item.href)} class="t-body-l">
+                          Все: {item.label}
+                        </a>
+                      </li>
+                    )}
+                    {item.panel.links.map((link) => (
+                      <li>
+                        <a href={url(link.href)} class="t-body-l">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <a href={url(item.href ?? '/')} class="nav__m-summary t-title-l">
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav__m-footer">
+        <a href={phoneHref} class="t-body-l">{settings.contacts.navPhone}</a>
+        <ThemeToggle />
+      </div>
+      <Button demo class="nav__m-cta">{settings.demoButton}</Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-nav);
+  }
+
+  /* Размытие страницы под открытым меню */
+  .nav__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--overlay);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration) ease,
+      visibility var(--duration) ease;
+  }
+  .nav.is-open .nav__overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Само «стекло» */
+  .nav__glass {
+    background: var(--nav-glass-closed);
+    backdrop-filter: blur(48px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--duration) ease,
+      border-color var(--duration) ease;
+  }
+  .nav.is-scrolled .nav__glass {
+    border-bottom-color: color-mix(in srgb, var(--border-default) 60%, transparent);
+  }
+  .nav.is-open .nav__glass {
+    background: var(--nav-glass);
+  }
+
+  .nav__bar {
+    display: flex;
+    align-items: center;
+    min-height: var(--nav-height);
+    padding: var(--space-4) var(--space-9);
+  }
+  .nav__left {
+    width: var(--nav-left-column);
+    flex-shrink: 0;
+  }
+  .nav__logo {
+    display: inline-block;
+    color: var(--text-primary);
+  }
+  .nav__logo :global(svg) {
+    width: 133px;
+  }
+
+  .nav__right {
+    display: flex;
+    flex: 1;
+    gap: var(--space-9);
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .nav__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-9);
+  }
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-9);
+  }
+
+  .nav__link {
+    padding-inline: 1px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    transition: color var(--duration-fast) ease;
+  }
+  .nav__link:hover,
+  .nav__link[aria-expanded='true'] {
+    color: var(--text-tertiary);
+  }
+  .nav__link.is-current {
+    color: var(--brand-primary);
+  }
+
+  /* Мега-панель */
+  .nav__panel {
+    display: flex;
+    padding: var(--space-14) var(--space-9) var(--space-18);
+    animation: nav-panel-in var(--duration) var(--ease-out);
+  }
+  .nav__panel[hidden] {
+    display: none;
+  }
+  @keyframes nav-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .nav__panel-left {
+    width: var(--nav-left-column);
+    flex-shrink: 0;
+    padding-right: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+  .nav__panel-desc {
+    max-width: 320px;
+  }
+  .nav__panel-right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .nav__panel-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .nav__panel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    transition:
+      color var(--duration-fast) ease,
+      gap var(--duration-fast) var(--ease-out);
+  }
+  .nav__panel-link:hover {
+    color: var(--brand-primary);
+    gap: 14px;
+  }
+
+  /* Бургер и мобильное меню */
+  .nav__burger {
+    display: none;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    color: var(--text-primary);
+  }
+  .nav__burger :global(svg) {
+    grid-area: 1 / 1;
+  }
+  .nav__burger :global(.nav__burger-close),
+  .nav.is-mobile-open .nav__burger :global(.nav__burger-open) {
+    display: none;
+  }
+  .nav.is-mobile-open .nav__burger :global(.nav__burger-close) {
+    display: block;
+  }
+
+  .nav__mobile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+    padding: var(--space-4) var(--container-pad) var(--space-8);
+  }
+  .nav__mobile[hidden] {
+    display: none;
+  }
+  .nav__m-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .nav__m-item {
+    border-bottom: 1px solid var(--border-default);
+  }
+  .nav__m-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .nav__m-summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav__m-summary :global(.nav__m-plus) {
+    transition: transform var(--duration-fast) ease;
+  }
+  .nav__m-details[open] :global(.nav__m-plus) {
+    transform: rotate(45deg);
+  }
+  .nav__m-sub {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 0 0 var(--space-5) var(--space-4);
+    color: var(--text-secondary);
+  }
+  .nav__m-sub a:hover {
+    color: var(--brand-primary);
+  }
+  .nav__m-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav__mobile :global(.nav__m-cta) {
+    width: 100%;
+  }
+
+  @media (max-width: 1600px) {
+    .nav__menu,
+    .nav__actions {
+      gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 1240px) {
+    .nav__bar {
+      padding-inline: var(--container-pad);
+    }
+    .nav__right,
+    .nav__panel {
+      display: none !important;
+    }
+    .nav__burger {
+      display: grid;
+    }
+    .nav.is-mobile-open .nav__glass {
+      background: var(--nav-glass);
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (nav) {
+    const triggers = [...nav.querySelectorAll<HTMLButtonElement>('[data-nav-trigger]')];
+    const panels = [...nav.querySelectorAll<HTMLElement>('[data-nav-panel]')];
+    const overlay = nav.querySelector<HTMLElement>('[data-nav-overlay]');
+    const burger = nav.querySelector<HTMLButtonElement>('[data-nav-burger]');
+    const mobile = nav.querySelector<HTMLElement>('[data-nav-mobile]');
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let current: string | null = null;
+    let closeTimer: number | undefined;
+
+    const open = (id: string) => {
+      window.clearTimeout(closeTimer);
+      current = id;
+      panels.forEach((p) => (p.hidden = p.dataset.navPanel !== id));
+      triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.navTrigger === id)));
+      nav.classList.add('is-open');
+    };
+    const close = () => {
+      current = null;
+      panels.forEach((p) => (p.hidden = true));
+      triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+      nav.classList.remove('is-open');
+    };
+    const scheduleClose = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(close, 120);
+    };
+
+    triggers.forEach((t) => {
+      const id = t.dataset.navTrigger!;
+      t.addEventListener('click', () => (current === id ? close() : open(id)));
+      t.addEventListener('mouseenter', () => canHover.matches && open(id));
+    });
+    // Меню открыто, пока курсор над стеклом навбара
+    const glass = nav.querySelector<HTMLElement>('.nav__glass');
+    glass?.addEventListener('mouseenter', () => window.clearTimeout(closeTimer));
+    glass?.addEventListener('mouseleave', () => canHover.matches && current && scheduleClose());
+    // Пункты без панели и правая часть бара закрывают меню при наведении
+    nav.querySelectorAll('.nav__menu a, .nav__actions, .nav__left').forEach((el) =>
+      el.addEventListener('mouseenter', () => canHover.matches && current && close()),
+    );
+    overlay?.addEventListener('click', close);
+
+    // Мобильное меню
+    const setMobile = (state: boolean) => {
+      if (!mobile || !burger) return;
+      mobile.hidden = !state;
+      burger.setAttribute('aria-expanded', String(state));
+      burger.setAttribute('aria-label', state ? 'Закрыть меню' : 'Открыть меню');
+      nav.classList.toggle('is-mobile-open', state);
+      document.documentElement.classList.toggle('is-locked', state);
+    };
+    burger?.addEventListener('click', () => setMobile(Boolean(mobile?.hidden)));
+    mobile?.querySelectorAll('a, [data-demo-open]').forEach((el) => el.addEventListener('click', () => setMobile(false)));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (current) {
+        const trigger = triggers.find((t) => t.dataset.navTrigger === current);
+        close();
+        trigger?.focus();
+      }
+      if (mobile && !mobile.hidden) setMobile(false);
+    });
+    // Закрывать мега-меню, когда фокус ушёл из навбара
+    nav.addEventListener('focusout', (e) => {
+      if (current && !nav.contains(e.relatedTarget as Node)) close();
+    });
+
+    // Тонкая граница у стекла после начала прокрутки
+    const onScroll = () => {
+      nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // При переходе на десктоп закрываем мобильное меню
+    window.matchMedia('(min-width: 1241px)').addEventListener('change', (e) => e.matches && setMobile(false));
+  }
+</script>

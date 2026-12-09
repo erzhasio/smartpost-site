@@ -1,0 +1,147 @@
+/*
+ * Типографика — текстовые стили из Figma («🔤 Typography System»).
+ * letter-spacing в Figma задан в процентах → здесь в em.
+ * Крупные стили плавно уменьшаются на узких экранах через clamp().
+ */
+
+.t-mono-xl {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(64px, 8vw, 150px);
+  line-height: 1.0667; /* 160 / 150 */
+  letter-spacing: -0.08em;
+}
+.t-mono-l {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(48px, 5vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+.t-mono-m {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.t-mono-s {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 24px;
+  letter-spacing: -0.03em;
+}
+
+.t-display-l {
+  font-weight: 400;
+  font-size: clamp(36px, 3.4vw, 58px);
+  line-height: 1.1034; /* 64 / 58 */
+  letter-spacing: -0.04em;
+}
+.t-display-m {
+  font-weight: 400;
+  font-size: clamp(32px, 2.9vw, 48px);
+  line-height: 1.0833; /* 52 / 48 */
+  letter-spacing: -0.03em;
+}
+.t-display-s {
+  font-weight: 400;
+  font-size: clamp(28px, 2.2vw, 36px);
+  line-height: 1.1111; /* 40 / 36 */
+  letter-spacing: -0.03em;
+}
+
+.t-h1 {
+  font-weight: 600;
+  font-size: clamp(28px, 2.2vw, 36px);
+  line-height: 1.1111;
+  letter-spacing: -0.02em;
+}
+.t-h2 {
+  font-weight: 600;
+  font-size: clamp(24px, 1.9vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.t-h2-regular {
+  font-weight: 400;
+  font-size: clamp(24px, 1.9vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.t-h3 {
+  font-weight: 600;
+  font-size: clamp(20px, 1.5vw, 24px);
+  line-height: 1.1667;
+  letter-spacing: -0.02em;
+}
+.t-h3-regular {
+  font-weight: 400;
+  font-size: clamp(20px, 1.5vw, 24px);
+  line-height: 1.1667;
+  letter-spacing: -0.02em;
+}
+
+.t-title-l {
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 28px;
+}
+.t-title-m {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.t-body-l {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+}
+.t-body-m {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.03em;
+}
+.t-body-s {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.03em;
+}
+
+.t-label-xl {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+.t-label-l {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+.t-label-l-reg {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+.t-label-m {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+}
+.t-label-s {
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.c-secondary { color: var(--text-secondary); }
+.c-tertiary { color: var(--text-tertiary); }
+.c-brand { color: var(--brand-primary); }

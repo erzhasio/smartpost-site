@@ -1,0 +1,99 @@
+---
+/**
+ * Кнопка из Figma «Button / Primary» и «Button / Link».
+ *  - primary: бирюзовая плашка без скругления;
+ *  - link: текстовая ссылка со стрелкой;
+ *  - ghost: обводка (для второстепенных действий).
+ * Если передан href — рендерится ссылка, иначе <button>.
+ * Атрибут demo открывает попап «Запросить демо».
+ */
+import Icon from './Icon.astro';
+import { url } from '../lib/content';
+
+interface Props {
+  variant?: 'primary' | 'link' | 'ghost';
+  href?: string;
+  demo?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+  arrow?: boolean;
+  [key: string]: unknown;
+}
+const { variant = 'primary', href, demo = false, type = 'button', class: className, arrow, ...rest } = Astro.props;
+const showArrow = arrow ?? variant === 'link';
+const classes = ['btn', `btn--${variant}`, className];
+const demoAttrs: Record<string, string> = demo ? { 'data-demo-open': '', 'aria-haspopup': 'dialog' } : {};
+---
+
+{
+  href ? (
+    <a href={url(href)} class:list={classes} {...demoAttrs} {...rest}>
+      <span class="btn__label"><slot /></span>
+      {showArrow && <Icon name="arrow-right" size={16} class="btn__arrow" />}
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...demoAttrs} {...rest}>
+      <span class="btn__label"><slot /></span>
+      {showArrow && <Icon name="arrow-right" size={16} class="btn__arrow" />}
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) ease,
+      color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease;
+  }
+
+  /* Primary — 52px в высоту, как в макете (20px сверху/снизу + 12px строка) */
+  .btn--primary {
+    padding: 16px 24px;
+    min-height: 52px;
+    background: var(--button-primary-bg);
+    color: var(--text-on-brand);
+  }
+  .btn--primary:hover {
+    background: var(--button-primary-bg-hover);
+  }
+  .btn--primary:active {
+    background: var(--button-primary-bg-pressed);
+  }
+
+  .btn--ghost {
+    padding: 15px 23px;
+    min-height: 52px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+  }
+  .btn--ghost:hover {
+    border-color: var(--text-primary);
+  }
+
+  .btn--link {
+    padding: 0;
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--text-tertiary);
+  }
+  .btn--link:hover {
+    color: var(--brand-primary);
+  }
+  .btn--link :global(.btn__arrow) {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  .btn--link:hover :global(.btn__arrow) {
+    transform: translateX(3px);
+  }
+</style>

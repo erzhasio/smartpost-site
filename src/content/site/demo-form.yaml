@@ -1,0 +1,31 @@
+# Форма «Запросить демо» — открывается попапом по любой кнопке «Запросить демо».
+title: Запишитесь на звонок, и мы поможем подобрать нужные модули
+
+# Куда отправлять заявку. Сайт статический, поэтому нужен внешний обработчик:
+# скрипт на хостинге (например /send.php), Formspree, Getform, свой API и т. п.
+# Пока endpoint пустой — форма работает в демо-режиме (показывает «успех», ничего не отправляет).
+endpoint: ""
+method: POST
+
+fields:
+  - { name: name, type: text, label: Имя, placeholder: Введите своё имя, required: true, autocomplete: name }
+  - { name: email, type: email, label: Почта, placeholder: Введите свою почту, required: true, autocomplete: email }
+  - { name: phone, type: tel, label: Телефон, placeholder: "+7 (...) ... ....", required: true, autocomplete: tel }
+  - { name: message, type: textarea, label: Сообщение, placeholder: Введите свое сообщение, required: false }
+
+consent: Соглашаюсь на обработку персональных данных
+submit: Оставить заявку
+sending: Отправляем…
+
+success:
+  title: Заявка отправлена
+  text: Мы свяжемся с вами в течение рабочего дня.
+error:
+  text: Не получилось отправить заявку. Попробуйте ещё раз или напишите нам на почту.
+validation:
+  required: Заполните это поле
+  email: Проверьте адрес почты
+  phone: Проверьте номер телефона
+  consent: Нужно согласие на обработку данных
+
+closeLabel: Закрыть

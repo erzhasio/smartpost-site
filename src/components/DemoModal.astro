@@ -1,0 +1,122 @@
+---
+/**
+ * Попап «Запросить демо». Открывается любой кнопкой с атрибутом data-demo-open
+ * (компонент <Button demo>). Один на весь сайт — подключён в BaseLayout.
+ */
+import RequestForm from './RequestForm.astro';
+import Icon from './Icon.astro';
+import { getDemoForm } from '../lib/content';
+
+const form = await getDemoForm();
+---
+
+<dialog class="demo" data-demo-modal aria-labelledby="demo-form-title">
+  <div class="demo__panel">
+    <button type="button" class="demo__close" data-demo-close aria-label={form.closeLabel}>
+      <Icon name="close" />
+    </button>
+    <RequestForm id="demo-form" source="popup" />
+  </div>
+</dialog>
+
+<style>
+  .demo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--container-pad);
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+  }
+  .demo:not([open]) {
+    display: none;
+  }
+  .demo::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(12px);
+  }
+  .demo__panel {
+    position: relative;
+    width: min(100%, 636px);
+    padding: clamp(28px, 4vw, 48px);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-card);
+    animation: demo-in var(--duration-slow) var(--ease-out);
+  }
+  .demo[open]::backdrop {
+    animation: demo-fade var(--duration) ease;
+  }
+  @keyframes demo-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+  @keyframes demo-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  .demo__close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--text-secondary);
+    transition: color var(--duration-fast) ease;
+  }
+  .demo__close:hover {
+    color: var(--text-primary);
+  }
+  .demo :global(.rform__title) {
+    padding-right: var(--space-10);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-demo-modal]');
+  if (dialog) {
+    const formRoot = dialog.querySelector<HTMLElement>('[data-rform]');
+    let opener: HTMLElement | null = null;
+
+    const open = (trigger?: HTMLElement) => {
+      opener = trigger ?? null;
+      // Если в прошлый раз заявку уже отправили — показываем форму заново
+      if (formRoot?.querySelector('[data-success]:not([hidden])')) {
+        formRoot.dispatchEvent(new CustomEvent('rform:reset'));
+      }
+      dialog.showModal();
+      document.documentElement.classList.add('is-locked');
+      dialog.querySelector<HTMLElement>('input:not([type="hidden"]):not([tabindex="-1"])')?.focus();
+    };
+    const close = () => dialog.close();
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-demo-open]');
+      if (trigger) {
+        e.preventDefault();
+        open(trigger);
+      }
+    });
+    dialog.querySelector('[data-demo-close]')?.addEventListener('click', close);
+    // Клик по затемнённому фону закрывает попап
+    dialog.addEventListener('click', (e) => e.target === dialog && close());
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('is-locked');
+      opener?.focus();
+    });
+    // Ссылка вида /#demo тоже открывает попап
+    if (location.hash === '#demo') open();
+  }
+</script>

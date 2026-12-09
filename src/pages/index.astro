@@ -1,0 +1,54 @@
+---
+/**
+ * Главная — временная заглушка. Полная вёрстка главной идёт следующим этапом.
+ * Тексты первого экрана пока берутся из settings.yaml.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { getSettings } from '../lib/content';
+
+const settings = await getSettings();
+---
+
+<BaseLayout navOffset={false}>
+  <section class="stub">
+    <div class="container stub__inner">
+      <h1 class="t-display-l stub__title">Платформа управления безопасностью и инфраструктурой объекта</h1>
+      <p class="t-body-l c-secondary stub__text">{settings.defaultDescription}</p>
+      <div class="stub__actions">
+        <Button demo>{settings.demoButton}</Button>
+        <Button variant="link" href="/design-system/">Дизайн-система</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stub {
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    padding-block: calc(var(--nav-height) + 80px) 120px;
+    background:
+      radial-gradient(80% 60% at 70% 100%, rgb(26 175 172 / 0.35), transparent 70%),
+      radial-gradient(50% 40% at 15% 20%, rgb(16 105 103 / 0.35), transparent 70%),
+      var(--bg-primary);
+  }
+  .stub__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .stub__title {
+    max-width: 18ch;
+  }
+  .stub__text {
+    max-width: 640px;
+  }
+  .stub__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
+  }
+</style>
