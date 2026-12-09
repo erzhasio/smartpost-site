@@ -74,3 +74,10 @@ npm run build
 Содержимое `dist/` загрузить в корень сайта на хостинге. Если сайт будет жить в подпапке,
 соберите с `BASE_PATH=/podpapka/ npm run build`. Адрес сайта для canonical-ссылок задаётся
 `SITE_URL=https://… npm run build` (по умолчанию `https://smartpost.kz`).
+
+## Превью на GitHub Pages
+
+Каждое обновление `main` автоматически публикуется на https://erzhasio.github.io/smartpost-site/
+(workflow `.github/workflows/pages.yml`). Там сайт собирается с `BASE_PATH=/smartpost-site/`
+и закрыт от поисковиков (`PUBLIC_NOINDEX=true`). Запустить публикацию вручную:
+Actions → Deploy to GitHub Pages → Run workflow.

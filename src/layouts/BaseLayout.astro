@@ -16,7 +16,9 @@ interface Props {
   noindex?: boolean;
 }
 const settings = await getSettings();
-const { title, description = settings.defaultDescription, navOffset = true, noindex = false } = Astro.props;
+const { title, description = settings.defaultDescription, navOffset = true, noindex: noindexPage = false } = Astro.props;
+// PUBLIC_NOINDEX=true при сборке закрывает весь сайт от поисковиков (для превью)
+const noindex = noindexPage || import.meta.env.PUBLIC_NOINDEX === 'true';
 const fullTitle = title ? `${title} — ${settings.siteName}` : settings.defaultTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL;
