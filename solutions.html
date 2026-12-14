@@ -1,0 +1,74 @@
+{{!--
+  Решения и сценарии (Figma: Solution Page 594:51389).
+  Карточки объектов; при наведении (или фокусе/тапе) карточка показывает «Что это даёт» и модули.
+  Тексты: src/data/solutions.json.
+--}}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{solutions.title}} — Smart Post</title>
+    <meta name="description" content="{{solutions.description}}" />
+    <meta name="theme-color" content="#f1f0ea" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <!-- page-light: светлая страница; data-theme="light" — цвета из светлой темы токенов Figma -->
+  <body class="page-light">
+    {{> header}}
+
+    <main id="top" data-theme="light">
+      <!-- ============ 01 Hero ============ -->
+      {{> page-intro solutions}}
+
+      <!-- ============ 02 Решения ============ -->
+      <section class="solutions" aria-label="Сценарии по типу объекта">
+        <ul class="solutions__grid">
+          {{#each solutions.items}}
+          <li>
+            {{!-- tabindex: на телефоне карточка раскрывается по тапу (фокус), с клавиатуры — по Tab --}}
+            <article class="scenario-card" id="{{slug}}" tabindex="0" aria-labelledby="{{slug}}-title">
+              <div class="scenario-card__default">
+                <span class="scenario-card__number">{{pad @index}}</span>
+                <!-- Место под изображение объекта -->
+                <div class="scenario-card__image" aria-hidden="true"></div>
+                <h2 class="scenario-card__title" id="{{slug}}-title">{{title}}</h2>
+                <p class="scenario-card__text">{{description}}</p>
+              </div>
+
+              <div class="scenario-card__details">
+                <p class="scenario-card__title" aria-hidden="true">{{title}}</p>
+                <div class="scenario-card__benefits">
+                  <p class="scenario-card__label">Что это даёт:</p>
+                  <ul class="scenario-card__list">
+                    {{#each benefits}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                  </ul>
+                </div>
+                <div class="scenario-card__modules">
+                  <p class="scenario-card__modules-label">Какие модули:</p>
+                  <ul class="scenario-card__chips">
+                    {{#each modules}}
+                    <li class="scenario-card__chip">{{this}}</li>
+                    {{/each}}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+    </main>
+
+    {{> footer}}
+  </body>
+</html>

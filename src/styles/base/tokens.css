@@ -1,0 +1,64 @@
+/* Токены сайта. Значения берутся из токенов Figma (figma-tokens.css, собирается командой npm run tokens):
+   поменяли переменную в Figma → экспорт → npm run tokens — и сайт подхватил.
+   Здесь — только привязка имён сайта к Figma и то, чего в Figma нет (отступы, градиенты). */
+:root {
+  /* Цвета */
+  --color-bg: var(--background-primary);
+  --color-surface: var(--background-card);
+  --color-surface-muted: var(--gray-700);
+  --color-border: var(--border-card);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--gray-300);
+  --color-text-heading: var(--gray-0);
+
+  /* Тёмный текст на светлой подложке навбара (Figma text/primary, text/secondary светлой темы) */
+  --color-text-inverse: var(--text-inverse);
+  --color-text-inverse-secondary: var(--gray-600);
+
+  /* Светлая тема (страница «Интеграция и управление», окна поверх страниц) */
+  --color-bg-light: var(--other-white);
+  --color-border-light: var(--gray-0);
+  --color-placeholder-light: var(--gray-100); /* место под картинку в каталоге (Figma gray/100) */
+  --color-placeholder-light-strong: #c3c3c3; /* место под картинку в окне технологии (в Figma — не токен) */
+
+  /* Матовая подложка навбара (Figma Navbar → Content: #FFFFFF99, blur 24) */
+  --color-header-backdrop: rgb(255 255 255 / 0.6);
+  --color-header-backdrop-dark: rgb(18 18 18 / 0.6); /* та же подложка над тёмными блоками */
+  --header-backdrop-blur: 24px;
+
+  --color-brand: var(--brand-primary);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-border: var(--brand-subtle-border);
+
+  /* Фон карточек в состоянии Hover (Figma «Gradient03») */
+  --gradient-card-hover: linear-gradient(to bottom, #0d0d0d 56.571%, var(--color-brand-subtle));
+
+  --color-map-accent: var(--accent-orange);
+  --color-map-label: var(--yellow-500);
+
+  /* Шрифты */
+  --font-base: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  /* Крупные заголовки плавно растут от мобильного размера до десктопного (оба — из Figma Display/*) */
+  --display-l: clamp(var(--font-size-36), 3vw + 1rem, var(--display-large-size));
+  --display-m: clamp(var(--font-size-32), 2.2vw + 1rem, var(--display-medium-size));
+  --display-s: clamp(var(--font-size-28), 1.4vw + 1rem, var(--display-small-size));
+
+  /* Отступы */
+  --page-gutter: clamp(16px, 4.2vw, 80px);
+  --page-gutter-light: clamp(16px, 1.9vw, 36px); /* светлые страницы-каталоги: как у шапки, 36px на 1920 */
+  --section-gap: clamp(64px, 7.7vw, 148px);
+  --container-max: 1760px;
+
+  /* Прочее */
+  --header-height: 80px;
+  /* В Figma (Layout) nav/left-column = 440, но в макете навбара левая колонка 600 — оставлено 600 */
+  --nav-left-column: 600px;
+  --transition: 0.2s ease;
+}

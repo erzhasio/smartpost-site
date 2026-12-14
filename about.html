@@ -1,0 +1,168 @@
+{{!--
+  О компании (Figma: «О компании · стиль сайта, оранжевый акцент» 610:51248).
+  Светлая страница с оранжевым акцентом. Тексты: src/data/about.json.
+--}}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>О компании — Smart Post</title>
+    <meta name="description" content="{{about.description}}" />
+    <meta name="theme-color" content="#f1f0ea" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <!-- page-light: светлая страница; data-theme="light" — цвета из светлой темы токенов Figma -->
+  <body class="page-light">
+    {{> header}}
+
+    <main id="top" class="about" data-theme="light">
+      <!-- ============ 01 Hero ============ -->
+      {{#> page-intro about}}
+      <div class="about-banner">
+        <div class="about-banner__side">
+          <ul class="about-banner__tags">
+            {{#each banner.tags}}
+            <li class="about-banner__tag">{{this}}</li>
+            {{/each}}
+          </ul>
+          <p class="about-banner__bottom">{{banner.bottom}}</p>
+        </div>
+        <img class="about-banner__image" src="/src/assets/img/about-hero.jpg" alt="{{banner.imageAlt}}" width="900" height="488" />
+      </div>
+      {{/page-intro}}
+
+      <!-- ============ 02 Кто мы ============ -->
+      <section class="about-who" id="who" aria-labelledby="who-title">
+        <p class="about-who__label">{{about.who.label}}</p>
+        <div class="about-who__text">
+          <h2 class="about-who__lead" id="who-title">{{about.who.lead}}</h2>
+          <p class="about-who__desc">{{about.who.text}}</p>
+        </div>
+      </section>
+
+      <!-- ============ 03 Цифры ============ -->
+      <section class="about-stats" aria-label="Компания в цифрах">
+        <ul class="about-stats__list">
+          {{#each about.stats}}
+          <li class="about-stat">
+            <span class="about-stat__value">{{value}}</span>
+            <span class="about-stat__label">{{label}}</span>
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+
+      <!-- ============ 04 История ============ -->
+      <section class="about-history" id="history" aria-labelledby="history-title">
+        <header class="about-heading">
+          <p class="about-heading__eyebrow about-heading__eyebrow--accent">{{about.history.eyebrow}}</p>
+          <h2 class="about-heading__title" id="history-title">{{about.history.title}}</h2>
+        </header>
+
+        <div class="timeline">
+          <ul class="timeline__milestones">
+            {{#each about.history.milestones}}
+            <li class="timeline__milestone"><strong>{{title}}</strong> {{text}}</li>
+            {{/each}}
+          </ul>
+          <!-- Градиентная полоса этапов: по сегменту на год -->
+          <div class="timeline__bar" aria-hidden="true">
+            {{#each about.history.years}}<span></span>{{/each}}
+          </div>
+          <ol class="timeline__years">
+            {{#each about.history.years}}
+            <li class="timeline__year">
+              <h3 class="timeline__year-title">{{year}}</h3>
+              <ul class="timeline__items">
+                {{#each items}}
+                <li>{{this}}</li>
+                {{/each}}
+              </ul>
+            </li>
+            {{/each}}
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 05 Чем занимаемся ============ -->
+      <section class="about-services" id="services" aria-labelledby="services-title">
+        <header class="about-heading">
+          <p class="about-heading__eyebrow">{{about.services.eyebrow}}</p>
+          <h2 class="about-heading__title" id="services-title">{{about.services.title}}</h2>
+          <div class="about-heading__intro">
+            <p class="about-heading__tagline">{{#each about.services.tagline}}{{this}}{{#unless @last}}<br />{{/unless}}{{/each}}</p>
+            <p class="about-heading__text">{{about.services.description}}</p>
+          </div>
+        </header>
+
+        <ul class="about-services__list">
+          {{#each about.services.items}}
+          <li class="service-card">
+            <img class="service-card__icon" src="/src/assets/img/{{icon}}" alt="" />
+            <div class="service-card__content">
+              <h3 class="service-card__title">{{title}}</h3>
+              <p class="service-card__text">{{text}}</p>
+            </div>
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+
+      <!-- ============ Сертификаты (общий блок, светлый вариант) ============ -->
+      {{> certificates modifier="certificates--light"}}
+
+      <!-- ============ 06 Своя разработка ============ -->
+      <section class="about-tech" aria-labelledby="tech-title">
+        <header class="about-heading">
+          <p class="about-heading__eyebrow about-heading__eyebrow--muted">{{about.tech.eyebrow}}</p>
+          <h2 class="about-heading__title" id="tech-title">{{about.tech.title}}</h2>
+          <div class="about-heading__intro">
+            <p class="about-heading__tagline">{{#each about.tech.tagline}}{{this}}{{#unless @last}}<br />{{/unless}}{{/each}}</p>
+            <p class="about-heading__text">{{about.tech.description}}</p>
+          </div>
+        </header>
+
+        <ol class="about-tech__list">
+          {{#each about.tech.items}}
+          <li class="tech-point">
+            <span class="tech-point__number">{{pad @index}}</span>
+            <h3 class="tech-point__title">{{title}}</h3>
+            <p class="tech-point__text">{{text}}</p>
+          </li>
+          {{/each}}
+        </ol>
+      </section>
+
+      <!-- ============ 07 Продукты ============ -->
+      <section class="about-products" aria-label="Продукты">
+        <ul class="about-products__list">
+          {{#each about.products.items}}
+          <li class="product-row">
+            <div class="product-row__left">
+              <h2 class="product-row__title">{{title}}</h2>
+              <div class="product-row__bottom">
+                <p class="product-row__tagline">{{tagline}}</p>
+                {{#if href}}
+                <a class="link link--arrow product-row__link" href="{{../root}}{{href}}">Узнать подробнее</a>
+                {{/if}}
+              </div>
+            </div>
+            <!-- Место под широкий рендер / скриншот продукта -->
+            <div class="product-row__image" aria-hidden="true"></div>
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+    </main>
+
+    {{> footer}}
+  </body>
+</html>

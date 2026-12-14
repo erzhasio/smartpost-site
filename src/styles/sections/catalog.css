@@ -1,0 +1,294 @@
+/* ===== Интеграция и управление (Figma: Integration Page 594:51388) ===== */
+
+/* ---------- 02 Каталог ---------- */
+.catalog {
+  padding-inline: var(--page-gutter-light);
+  padding-top: 48px;
+  padding-bottom: clamp(64px, 7.7vw, 148px);
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 72px 24px;
+}
+
+/* Card: номер, картинка, название, подпись. В макете без hover-состояния */
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+}
+
+.catalog-card__number {
+  margin-bottom: 20px;
+  font-size: var(--label-medium-size);
+  font-weight: 500;
+  line-height: var(--label-medium-line-height);
+}
+
+.catalog-card__image {
+  aspect-ratio: 600 / 400;
+  margin-bottom: 24px;
+  background: var(--color-placeholder-light);
+}
+
+.catalog-card__title {
+  margin-bottom: 20px;
+  font-size: var(--heading-h1-size);
+  font-weight: 600;
+  line-height: var(--heading-h1-line-height);
+  letter-spacing: -0.02em;
+}
+
+.catalog-card__meta {
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* ---------- Окно технологии (Figma: Integration / Технология 441:35598) ----------
+   Окно по центру экрана. Ширина — как в макете на 1920 (1464px), не растягивается;
+   сверху и снизу отступ 36px, как на armory.anduril.com. Прокрутка — внутри окна.
+   Появляется растворением 0.3 с ease-out (DISSOLVE в прототипе). Механика — общая с drawer.css */
+.drawer--tech .drawer__panel {
+  width: min(1464px, 100% - 72px);
+  height: calc(100% - 72px);
+  margin: 36px auto;
+  /* Окно прокручивается целиком (у панели заявки прокрутка отключена в drawer.css) */
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.drawer--tech[open] .drawer__panel {
+  animation: tech-in 0.3s ease-out;
+}
+
+@keyframes tech-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.drawer--tech .drawer__panel::before {
+  content: none;
+}
+
+.tech {
+  padding: 48px 48px 96px;
+}
+
+.tech__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tech__breadcrumbs {
+  display: flex;
+  gap: 8px;
+  font-size: var(--label-medium-size);
+  font-weight: 500;
+  line-height: var(--label-medium-line-height);
+  color: var(--color-text-inverse-secondary);
+}
+
+/* «Интеграция и управление» закрывает окно — возврат в каталог (как в прототипе) */
+.tech__back {
+  font: inherit;
+  transition: color var(--transition);
+}
+
+.tech__back::after {
+  content: '/';
+  margin-left: 8px;
+}
+
+.tech__back:hover {
+  color: var(--color-text-inverse);
+}
+
+/* Hero: левая колонка 421px, правая 820px, между ними — 130px */
+.tech__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 421px) minmax(0, 820px);
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.tech__intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.tech__title {
+  font-size: var(--display-l);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* Подпись и описание прижаты к низу колонки, на уровень низа фото */
+.tech__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 40px;
+  font-weight: 500;
+}
+
+.tech__subtitle {
+  font-size: var(--body-small-size);
+  line-height: var(--body-small-line-height);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.tech__tag {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-inverse-secondary);
+  text-transform: uppercase;
+}
+
+.tech__text {
+  margin-top: 40px;
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+.tech__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tech__note {
+  font-size: var(--label-medium-size);
+  font-weight: 500;
+  line-height: var(--label-medium-line-height);
+  color: var(--color-text-inverse-secondary);
+  text-transform: uppercase;
+}
+
+.tech__photo {
+  aspect-ratio: 1;
+  background: var(--color-placeholder-light-strong);
+}
+
+.tech__wide {
+  flex-shrink: 0;
+  aspect-ratio: 1368 / 720;
+  background: var(--color-placeholder-light-strong);
+}
+
+/* Feature: номер, текст 420px, картинка справа */
+.tech-feature {
+  display: grid;
+  grid-template-columns: auto minmax(0, 420px) 1fr;
+  gap: 74px;
+  align-items: start;
+  padding: 36px 24px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.tech-feature__number {
+  font-size: var(--label-medium-size);
+  font-weight: 500;
+  line-height: var(--label-medium-line-height);
+}
+
+.tech-feature__text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.tech-feature__title {
+  font-size: var(--heading-h1-size);
+  font-weight: 600;
+  line-height: var(--heading-h1-line-height);
+  letter-spacing: -0.02em;
+}
+
+.tech-feature__desc {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+.tech-feature__image {
+  height: 560px;
+  background: var(--color-placeholder-light-strong);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1280px) {
+  .catalog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tech-feature {
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+  }
+
+  .tech-feature__image {
+    grid-column: 1 / -1;
+    height: auto;
+    aspect-ratio: 674 / 560;
+  }
+}
+
+/* На телефоне окно — на весь экран (как у примера) */
+@media (max-width: 767px) {
+  .drawer--tech .drawer__panel {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .tech__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-card__title {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .tech {
+    padding: 20px 20px 56px;
+  }
+
+  .tech__meta {
+    padding-top: 24px;
+  }
+
+  .tech__text {
+    margin-top: 16px;
+  }
+
+  .tech-feature {
+    padding-inline: 0;
+  }
+
+  .tech-feature__title {
+    font-size: 28px;
+    line-height: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}

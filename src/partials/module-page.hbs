@@ -1,0 +1,111 @@
+{{!--
+  Шаблон страницы модуля (Figma: Module Page / …, секция 541:39324).
+  Все тексты приходят из src/data/modules.json — здесь только разметка.
+--}}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{module.title}} — Smart Post</title>
+    <meta name="description" content="{{module.subtitle}}" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    {{> header}}
+
+    <main id="top">
+      <!-- ============ 01 Hero + видео (общий блок с продуктами) ============ -->
+      {{> module-intro item=module crumb="Модули" crumbHash="#modules"}}
+
+      <!-- ============ Ключевые преимущества (sticky scroll) ============ -->
+      <section class="usp" data-usp aria-label="{{module.usp.eyebrow}}">
+        <div class="usp__sticky container">
+          <div class="usp__progress">
+            {{#each module.usp.steps}}
+            <button class="usp__label" type="button" data-usp-label="{{@index}}" aria-label="Шаг {{pad @index}}: {{title}}">{{pad @index}}</button>
+            <span class="usp__line" aria-hidden="true"></span>
+            {{/each}}
+          </div>
+
+          <div class="usp__steps">
+            {{#each module.usp.steps}}
+            <article class="usp-step" data-usp-step="{{@index}}">
+              <div class="usp-step__text">
+                <p class="eyebrow">{{@root.module.usp.eyebrow}}</p>
+                <h2 class="usp-step__title">{{title}}</h2>
+                <p class="usp-step__desc">{{text}}</p>
+              </div>
+              <!-- Место под иллюстрацию шага -->
+              <div class="usp-step__image" role="img" aria-label="{{title}}"></div>
+            </article>
+            {{/each}}
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Для кого ============ -->
+      <section class="objects" aria-labelledby="objects-title">
+        <div class="container">
+          <div class="split-heading">
+            <p class="eyebrow">{{objects.eyebrow}}</p>
+            <div class="split-heading__main">
+              <h2 class="display-m" id="objects-title">{{module.objectsTitle}}</h2>
+              <p class="section-heading__text">{{objects.subtitle}}</p>
+            </div>
+          </div>
+
+          <ul class="objects__list">
+            {{#each objects.items}}
+            <li class="object-card">
+              <img class="object-card__icon" src="/src/assets/img/{{icon}}" alt="" width="48" height="48" />
+              <div class="object-card__body">
+                <h3 class="object-card__title">{{title}}</h3>
+                <p class="object-card__text">{{text}}</p>
+              </div>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Связанные модули ============ -->
+      <section class="related section" aria-labelledby="related-title">
+        <div class="container">
+          <header class="section-heading section-heading--center">
+            <h2 class="display-m" id="related-title">Связанные модули</h2>
+            <p class="section-heading__text">Модули работают в одном интерфейсе и дополняют друг друга</p>
+          </header>
+
+          <ul class="related__list">
+            {{#each related}}
+            <li>
+              <a class="related-card" href="{{slug}}.html">
+                <span class="related-card__top">
+                  <span class="related-card__title">{{name}}</span>
+                  <span class="related-card__arrow" aria-hidden="true"></span>
+                </span>
+                <!-- Место под иллюстрацию модуля -->
+                <span class="related-card__image" aria-hidden="true"></span>
+                <span class="related-card__text">{{cardText}}</span>
+              </a>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+
+      {{> cta}}
+    </main>
+
+    {{> footer}}
+  </body>
+</html>

@@ -1,0 +1,55 @@
+{{!--
+  Интеграция и управление (Figma: Integration Page 594:51388).
+  Каталог направлений; клик по карточке открывает окно технологии (Integration / Технология).
+  Тексты: src/data/integration.json.
+--}}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{integration.title}} — Smart Post</title>
+    <meta name="description" content="{{integration.description}}" />
+    <meta name="theme-color" content="#f1f0ea" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <!-- page-light: светлая страница (фон #F1F0EA, тёмный текст), футер остаётся тёмным -->
+  <body class="page-light">
+    {{> header}}
+
+    <main id="top">
+      <!-- ============ 01 Hero ============ -->
+      {{> page-intro integration}}
+
+      <!-- ============ 02 Каталог ============ -->
+      <section class="catalog" aria-label="Направления интеграции">
+        <ul class="catalog__grid">
+          {{#each integration.technologies}}
+          <li>
+            <button class="catalog-card" type="button" data-drawer-open="tech-{{slug}}" aria-haspopup="dialog">
+              <span class="catalog-card__number">{{pad @index}}</span>
+              <!-- Место под изображение направления -->
+              <span class="catalog-card__image" aria-hidden="true"></span>
+              <span class="catalog-card__title">{{title}}</span>
+              <span class="catalog-card__meta">{{subtitle}}</span>
+            </button>
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+    </main>
+
+    {{> footer}}
+
+    {{#each integration.technologies}}
+    {{> tech-drawer}}
+    {{/each}}
+  </body>
+</html>

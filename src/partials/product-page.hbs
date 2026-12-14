@@ -1,0 +1,139 @@
+{{!--
+  Шаблон страницы продукта (Figma: Product Page / Шаблон, секция 542:45667 — Smart Post. ПДД).
+  Все тексты приходят из src/data/products.json — здесь только разметка.
+--}}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{product.title}} — Smart Post</title>
+    <meta name="description" content="{{product.subtitle}}" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    {{> header}}
+
+    <main id="top">
+      <!-- ============ 01 Hero + видео (общий блок со страницами модулей) ============ -->
+      {{> module-intro item=product crumb="Продукты" crumbHash="#products"}}
+
+      <!-- ============ 02 Возможности (Figma: Capabilities / Hover list) ============ -->
+      <section class="capabilities product-section" id="capabilities" aria-labelledby="capabilities-title" data-capabilities>
+        <div class="container">
+          <h2 class="display-m capabilities__title" id="capabilities-title">{{product.capabilities.title}}</h2>
+
+          <div class="capabilities__body">
+            <!-- Картинки пунктов лежат стопкой и сменяются crossfade -->
+            <div class="capabilities__media" aria-hidden="true">
+              {{#each product.capabilities.items}}
+              <div class="capabilities__image{{#unless @index}} is-active{{/unless}}" data-capability-image>
+                <!-- Место под изображение пункта -->
+                <span>Изображение {{pad @index}}: {{title}}</span>
+              </div>
+              {{/each}}
+            </div>
+
+            <ol class="capabilities__list">
+              {{#each product.capabilities.items}}
+              <li class="capability{{#unless @index}} is-active{{/unless}}" data-capability>
+                <span class="capability__number">{{pad @index}}</span>
+                <h3 class="capability__title">
+                  <button class="capability__trigger" type="button" aria-expanded="{{#if @index}}false{{else}}true{{/if}}">{{title}}</button>
+                </h3>
+                <p class="capability__text">{{text}}</p>
+                <!-- На телефоне картинка выводится под активным пунктом -->
+                <div class="capability__image" aria-hidden="true"></div>
+              </li>
+              {{/each}}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 Внедрения ============ -->
+      <section class="cases product-section" id="cases" aria-labelledby="cases-title">
+        <div class="container">
+          <h2 class="display-m cases__title" id="cases-title">{{product.cases.title}}</h2>
+
+          <ul class="cases__list">
+            {{#each product.cases.items}}
+            <li class="case-card">
+              <h3 class="case-card__title">{{title}}</h3>
+              <p class="case-card__text">{{text}}</p>
+            </li>
+            {{/each}}
+          </ul>
+
+          <ul class="stats">
+            {{#each product.cases.stats}}
+            <li class="stat">
+              <p class="stat__number">
+                <span class="stat__value">{{value}}</span>
+                <span class="stat__label">{{label}}</span>
+              </p>
+              <p class="stat__text">{{text}}</p>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 03 Для кого ============ -->
+      <section class="audience product-section" id="audience" aria-labelledby="audience-title">
+        <div class="container">
+          <div class="split-heading">
+            <p class="eyebrow">{{product.audience.eyebrow}}</p>
+            <div class="split-heading__main">
+              <h2 class="display-m" id="audience-title">{{product.audience.title}}</h2>
+              <p class="section-heading__text">{{product.audience.subtitle}}</p>
+            </div>
+          </div>
+
+          <ul class="audience__list">
+            {{#each product.audience.items}}
+            <li class="audience-card">
+              <h3 class="audience-card__title">{{title}}</h3>
+              <p class="audience-card__text">{{text}}</p>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 04 Характеристики ============ -->
+      <section class="specs product-section" id="specs" aria-labelledby="specs-title">
+        <div class="container">
+          <div class="split-heading">
+            <p class="eyebrow">{{product.specs.eyebrow}}</p>
+            <div class="split-heading__main">
+              <h2 class="display-m" id="specs-title">{{product.specs.title}}</h2>
+              <p class="section-heading__text">{{product.specs.subtitle}}</p>
+            </div>
+          </div>
+
+          <dl class="specs__list">
+            {{#each product.specs.rows}}
+            <div class="specs__row">
+              <dt class="specs__label">{{label}}</dt>
+              <dd class="specs__value">{{value}}</dd>
+            </div>
+            {{/each}}
+          </dl>
+        </div>
+      </section>
+
+      {{> cta}}
+    </main>
+
+    {{> footer}}
+  </body>
+</html>

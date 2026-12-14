@@ -1,0 +1,146 @@
+/* ===== Решения и сценарии (Figma: Solution Page 594:51389) =====
+   Цвета — из светлой темы токенов Figma: у <main> стоит data-theme="light" */
+
+/* ---------- 02 Решения ---------- */
+.solutions {
+  padding: 48px var(--page-gutter-light) clamp(64px, 7.7vw, 148px);
+}
+
+.solutions__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ---------- Card / Scenario (Figma 576:47706 Default, 575:55572 Hover) ----------
+   Оба состояния лежат в одной ячейке грида: высота карточки — по большему из них,
+   поэтому раскрытый текст не обрезается на узких экранах.
+   Смена состояния мгновенная — в прототипе CHANGE_TO без анимации */
+.scenario-card {
+  display: grid;
+  height: 100%;
+  color: var(--text-inverse);
+  background: var(--other-black);
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.scenario-card__default,
+.scenario-card__details {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px 16px 32px;
+}
+
+.scenario-card__details {
+  visibility: hidden;
+  padding-inline: 24px;
+  background: var(--gradient-card-hover);
+}
+
+.scenario-card:is(:hover, :focus-within) .scenario-card__details {
+  visibility: visible;
+}
+
+.scenario-card:is(:hover, :focus-within) .scenario-card__default {
+  visibility: hidden;
+}
+
+.scenario-card__number {
+  font-family: var(--mono-medium-family);
+  font-size: var(--mono-medium-size);
+  line-height: var(--mono-medium-line-height);
+  letter-spacing: -0.06em;
+}
+
+.scenario-card__image {
+  aspect-ratio: 568 / 400;
+  background: var(--gray-800);
+}
+
+/* Заголовок с разделителем под ним (Divider card/stroke, отступы 16px) */
+.scenario-card__title {
+  padding-bottom: 16px;
+  font-size: var(--display-small-size);
+  font-weight: var(--display-small-weight);
+  line-height: var(--display-small-line-height);
+  letter-spacing: -0.03em;
+  border-bottom: 1px solid var(--card-stroke);
+}
+
+.scenario-card__text {
+  margin-top: -8px; /* между разделителем и описанием — 16px, как в макете */
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+/* «Что это даёт» */
+.scenario-card__benefits {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scenario-card__label,
+.scenario-card__modules-label {
+  font-size: var(--label-large-size);
+  font-weight: var(--label-large-weight);
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+}
+
+.scenario-card__label {
+  color: var(--brand-primary);
+}
+
+.scenario-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 27px;
+  font-size: var(--body-large-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.02em;
+  list-style: disc;
+}
+
+/* «Какие модули» — прижаты к низу, сверху бирюзовый разделитель */
+.scenario-card__modules {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--brand-primary);
+}
+
+.scenario-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 8px;
+}
+
+.scenario-card__chip {
+  padding: 8px 12px;
+  font-size: var(--title-medium-size);
+  font-weight: var(--title-medium-weight);
+  line-height: var(--title-medium-line-height);
+  background: var(--brand-primary);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1280px) {
+  .solutions__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .solutions__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

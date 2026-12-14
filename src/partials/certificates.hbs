@@ -1,0 +1,49 @@
+{{!--
+  Сертификаты и безопасность (Figma: Certificate, Block / Certificates). 3D-стопка, hover — cert-stack.js.
+  Параметры: modifier — certificates--light для светлых страниц (оранжевое свечение, светлая панель);
+  link — путь от корня сайта для ссылки «Подробнее о компании» (без него ссылки нет).
+--}}
+<section class="certificates {{modifier}}" id="certificates" aria-labelledby="certificates-title">
+  <div class="certificates__panel">
+    <header class="section-heading">
+      <p class="eyebrow">Доверие</p>
+      <h2 class="display-s" id="certificates-title">Сертификаты и безопасность</h2>
+      <p class="section-heading__text">
+        Smart Post разработан и сертифицирован в Республике Казахстан. Все данные хранятся на инфраструктуре заказчика
+      </p>
+    </header>
+
+  <!-- Карточки всегда тёмные (Figma: Block / Certificates) — тёмная тема и на светлых страницах -->
+  <ul class="certificates__stage" data-cert-stack data-theme="dark">
+      <li class="cert-card" style="--i: 0">
+        <h3 class="cert-card__title">СЕРТИФИКАТ участника международного технологического парка IT-стартапов «Astana Hub»</h3>
+        <img class="cert-card__image" src="/src/assets/img/cert-1.jpg" alt="Сертификат Astana Hub" loading="lazy" />
+        <dl class="cert-card__specs"><dt>Номер</dt><dd>KZ.7500186.00.01.00091</dd><dt>Действует до</dt><dd>18.04.2027</dd></dl>
+      </li>
+      <li class="cert-card" style="--i: 1">
+        <h3 class="cert-card__title">АВТОРСКОЕ ПРАВО O.P.E.R.</h3>
+        <img class="cert-card__image" src="/src/assets/img/cert-2.jpg" alt="Свидетельство об авторском праве" loading="lazy" />
+        <dl class="cert-card__specs"><dt>Номер</dt><dd>KZ.7500186.00.01.00091</dd><dt>Действует до</dt><dd>18.04.2027</dd></dl>
+      </li>
+      <li class="cert-card" style="--i: 2">
+        <h3 class="cert-card__title">СВИДЕТЕЛЬСТВО О ВХОЖДЕНИИ в реестр доверенного ПО</h3>
+        <img class="cert-card__image" src="/src/assets/img/cert-3.jpg" alt="Свидетельство о вхождении в реестр доверенного ПО" loading="lazy" />
+        <dl class="cert-card__specs"><dt>Номер</dt><dd>KZ.7500186.00.01.00091</dd><dt>Действует до</dt><dd>18.04.2027</dd></dl>
+      </li>
+      <li class="cert-card" style="--i: 3">
+        <h3 class="cert-card__title">СЕРТИФИКАТ БЕЗОПАСНОСТИ СТ</h3>
+        <img class="cert-card__image" src="/src/assets/img/cert-4.jpg" alt="Сертификат безопасности" loading="lazy" />
+        <dl class="cert-card__specs"><dt>Номер</dt><dd>KZ.7500186.00.01.00091</dd><dt>Действует до</dt><dd>18.04.2027</dd></dl>
+      </li>
+      <li class="cert-card" style="--i: 4">
+        <h3 class="cert-card__title">СЕРТИФИКАТ качества ISO 9001</h3>
+        <img class="cert-card__image" src="/src/assets/img/cert-5.jpg" alt="Сертификат ISO 9001" loading="lazy" />
+        <dl class="cert-card__specs"><dt>Номер</dt><dd>KZ.7500186.00.01.00091</dd><dt>Действует до</dt><dd>18.04.2027</dd></dl>
+      </li>
+    </ul>
+
+    {{#if link}}
+    <a class="link link--arrow" href="{{root}}{{link}}">Подробнее о компании</a>
+    {{/if}}
+  </div>
+</section>

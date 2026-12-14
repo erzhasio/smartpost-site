@@ -1,0 +1,17 @@
+{
+  "name": "smartpost-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "tokens": "node scripts/figma-tokens.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "archive": "vite build && tar -a -c -f smartpost-site.zip -C dist *"
+  },
+  "devDependencies": {
+    "handlebars": "^4.7.8",
+    "vite": "^6.3.5"
+  }
+}

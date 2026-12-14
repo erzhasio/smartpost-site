@@ -1,0 +1,111 @@
+.cta {
+  position: relative;
+  isolation: isolate;
+  padding: var(--section-gap) var(--page-gutter);
+}
+
+/* Большое бирюзовое свечение за карточкой */
+.cta::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(50% + 260px);
+  width: 2805px;
+  height: 1895px;
+  transform: translate(-50%, -50%);
+  background: url('../../assets/img/cta-gradient.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cta__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 48px;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* Блик в верхней части карточки */
+.cta__card::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 36px);
+  top: -727px;
+  width: 1754px;
+  height: 1454px;
+  transform: translateX(-50%);
+  background: url('../../assets/img/cta-ellipse.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cta__title {
+  position: relative;
+  padding: 24px;
+  font-size: var(--display-l);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* Form / Request */
+.request-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 8px;
+}
+
+.request-form__title {
+  font-size: var(--heading-h3-size);
+  font-weight: 600;
+  line-height: var(--heading-h3-line-height);
+  letter-spacing: -0.02em;
+}
+
+.request-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.request-form__fields textarea {
+  min-height: 46px;
+}
+
+.request-form .checkbox {
+  align-self: flex-start;
+}
+
+.request-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.request-form__status {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .cta__card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 20px;
+  }
+
+  .cta__title {
+    padding: 0;
+  }
+
+  .request-form__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

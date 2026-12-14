@@ -1,0 +1,34 @@
+{{!-- Форма заявки (Figma: Form / Request). Используется в блоке CTA и в выезжающей панели. --}}
+<form class="request-form {{modifier}}" data-request-form novalidate>
+  <p class="request-form__title">Запишитесь на звонок, и мы поможем подобрать нужные модули</p>
+
+  <div class="request-form__fields">
+    <label class="field">
+      <span class="field__label">Имя <span class="field__required">*</span></span>
+      <input class="field__input" type="text" name="name" placeholder="Введите своё имя" autocomplete="name" required />
+    </label>
+    <label class="field">
+      <span class="field__label">Почта <span class="field__required">*</span></span>
+      <input class="field__input" type="email" name="email" placeholder="Введите свою почту" autocomplete="email" required />
+    </label>
+    <label class="field">
+      <span class="field__label">Телефон <span class="field__required">*</span></span>
+      <input class="field__input" type="tel" name="phone" placeholder="+7 (...) ... ...." autocomplete="tel" required />
+    </label>
+    <label class="field">
+      <span class="field__label">Сообщение</span>
+      <textarea class="field__input" name="message" rows="1" placeholder="Введите свое сообщение"></textarea>
+    </label>
+  </div>
+
+  <label class="checkbox">
+    <input class="checkbox__input" type="checkbox" name="agreement" checked required />
+    <span class="checkbox__box" aria-hidden="true"></span>
+    Соглашаюсь на обработку данных
+  </label>
+
+  <div class="request-form__actions">
+    <p class="request-form__status" role="status" aria-live="polite"></p>
+    <button class="button" type="submit">Оставить заявку</button>
+  </div>
+</form>

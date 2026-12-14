@@ -1,0 +1,50 @@
+{{!--
+  Окно технологии (Figma: Integration / Технология 441:35598). Открывается карточкой каталога
+  с data-drawer-open="tech-<slug>" или ссылкой integration.html#tech-<slug> (src/scripts/tech-drawer.js).
+  Контекст — один элемент integration.technologies.
+--}}
+<dialog class="drawer drawer--tech" id="tech-{{slug}}" aria-labelledby="tech-{{slug}}-title" data-theme="light">
+  <div class="drawer__panel tech">
+    <div class="tech__top">
+      <p class="tech__breadcrumbs">
+        <button class="tech__back" type="button" data-drawer-close>Интеграция и управление</button>
+        <span aria-current="page">{{title}}</span>
+      </p>
+      <button class="button-close" type="button" data-drawer-close aria-label="Закрыть"></button>
+    </div>
+
+    <div class="tech__hero">
+      <div class="tech__intro">
+        <h2 class="tech__title" id="tech-{{slug}}-title">{{title}}</h2>
+        <div class="tech__meta">
+          <p class="tech__subtitle">{{subtitle}}</p>
+          <p class="tech__tag">{{tag}}</p>
+        </div>
+        <p class="tech__text">{{description}}</p>
+      </div>
+
+      <div class="tech__aside">
+        <p class="tech__note">{{note}}</p>
+        <!-- Место под фото оборудования -->
+        <div class="tech__photo" role="img" aria-label="{{title}}"></div>
+      </div>
+    </div>
+
+    <!-- Место под широкое фото оборудования на объекте -->
+    <div class="tech__wide" role="img" aria-label="{{title}} на объекте"></div>
+
+    <ol class="tech__features">
+      {{#each features}}
+      <li class="tech-feature">
+        <span class="tech-feature__number">{{pad @index}}</span>
+        <div class="tech-feature__text">
+          <h3 class="tech-feature__title">{{title}}</h3>
+          <p class="tech-feature__desc">{{text}}</p>
+        </div>
+        <!-- Место под изображение возможности -->
+        <div class="tech-feature__image" role="img" aria-label="{{title}}"></div>
+      </li>
+      {{/each}}
+    </ol>
+  </div>
+</dialog>

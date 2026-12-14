@@ -1,0 +1,284 @@
+.projects {
+  padding-block: var(--section-gap);
+}
+
+.projects__container {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 98px;
+}
+
+/* Огромная надпись SMART POST над секцией */
+.projects__wordmark {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: calc(100% + 32px);
+  width: min(1760px, calc(100% - var(--page-gutter) * 2));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.projects__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -540px;
+  width: 2096px;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.projects__heading {
+  align-self: stretch;
+  gap: 10px;
+  margin-bottom: -56px;
+}
+
+/* Линейка-шкала за картой (штрихи генерирует JS) */
+.projects__ruler {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 102px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 80px;
+  transform: translateX(-50%);
+}
+
+.projects__ruler span {
+  flex-shrink: 0;
+  width: 2px;
+  height: var(--h, 20px);
+  background: rgb(255 255 255 / 0.2);
+}
+
+/* ---------- Карта ---------- */
+.map {
+  container-type: inline-size;
+  position: relative;
+  width: min(1300px, 100%);
+  aspect-ratio: 1300 / 676.23;
+}
+
+.map__shape {
+  position: absolute;
+  inset: 0 2.8% 0 0;
+}
+
+.map__shape img,
+.map__regions {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Подсветка области — стиль «Region outline 16» из макета:
+   заливка #C04E2A 20% и обводка #F06235 */
+.map__region {
+  fill: #c04e2a;
+  fill-opacity: 0;
+  stroke: var(--color-map-accent);
+  stroke-width: 1.78;
+  stroke-opacity: 0;
+  cursor: pointer;
+  transition:
+    fill-opacity var(--transition),
+    stroke-opacity var(--transition);
+}
+
+.map__region:hover {
+  fill-opacity: 0.2;
+  stroke-opacity: 1;
+}
+
+/* Точки и подписи не перехватывают мышь — наведение доходит до области под ними */
+.map__points {
+  pointer-events: none;
+}
+
+/* Точка проекта: координаты из макета (px на карте шириной 1300) */
+.map-point {
+  position: absolute;
+  left: calc((var(--x) + 125.49) / 1300 * 100%);
+  top: calc((var(--y) + 39.15) / 676.23 * 100%);
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+  width: 13.69cqw;
+  min-height: 3.06cqw;
+}
+
+.map-point--wide {
+  width: 15.74cqw;
+}
+
+.map-point__dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.916cqw;
+  aspect-ratio: 1;
+}
+
+.map-point__dot::before {
+  content: '';
+  position: absolute;
+  inset: -55.4% -57.1% -58.9%;
+  background: url('../../assets/img/map-dot.svg') center / contain no-repeat;
+  animation: map-pulse 2.4s ease-in-out infinite;
+}
+
+.map-point__city {
+  margin-bottom: 0.55cqw;
+  font-size: 1.369cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: var(--color-map-label);
+}
+
+.map-point__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.274cqw;
+}
+
+.map-point__tags--row {
+  flex-wrap: nowrap;
+  gap: 0.55cqw;
+}
+
+.map-point__tags--column {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.map-point__tags span {
+  padding: 0.41cqw 0.55cqw;
+  font-size: 0.958cqw;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 100px;
+  box-shadow: 0 0.41cqw 0.27cqw rgb(0 0 0 / 0.15);
+  backdrop-filter: blur(2px);
+}
+
+/* Астана: точка крупнее, подписи слева от точки */
+.map-point--capital {
+  flex-direction: row-reverse;
+  width: 17.8cqw;
+  text-align: right;
+}
+
+.map-point--capital .map-point__dot {
+  width: 3.15cqw;
+}
+
+.map-point--capital .map-point__dot::before {
+  inset: -57.6% -58.7% -59.8%;
+  background-image: url('../../assets/img/map-dot-capital.svg');
+}
+
+.map-point--capital .map-point__tags {
+  flex-direction: row-reverse;
+  width: 17.3cqw;
+}
+
+@keyframes map-pulse {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Кейс под картой ---------- */
+.project-case {
+  display: grid;
+  grid-template-columns: 573px 1fr;
+  gap: 20px;
+  width: min(1166px, 100%);
+}
+
+.project-case__title {
+  margin-bottom: 16px;
+  font-size: var(--display-s);
+  line-height: 1.11;
+  letter-spacing: -0.03em;
+  color: var(--color-brand);
+}
+
+.project-case__place {
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+
+.project-case__list {
+  padding-top: 12px;
+  padding-left: 21px;
+  font-size: var(--body-small-size);
+  line-height: var(--body-small-line-height);
+  letter-spacing: -0.02em;
+  list-style: disc;
+}
+
+@media (max-width: 900px) {
+  .projects__container {
+    gap: 48px;
+  }
+
+  .projects__heading {
+    margin-bottom: 0;
+  }
+
+  .projects__ruler {
+    display: none;
+  }
+
+  /* На узких экранах карта прокручивается по горизонтали, чтобы подписи оставались читаемыми */
+  .map {
+    width: 100%;
+    aspect-ratio: auto;
+    overflow-x: auto;
+    container-type: normal;
+  }
+
+  .map::before {
+    content: '';
+    display: block;
+    width: 900px;
+    aspect-ratio: 1300 / 676.23;
+  }
+
+  .map__shape,
+  .map__points {
+    width: 900px;
+    container-type: inline-size;
+  }
+
+  .map__shape {
+    right: auto;
+    width: calc(900px * 0.972);
+  }
+
+  .map__points {
+    position: absolute;
+    inset: 0 auto 0 0;
+  }
+
+  .project-case {
+    grid-template-columns: 1fr;
+  }
+}

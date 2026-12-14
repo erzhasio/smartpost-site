@@ -1,0 +1,43 @@
+/* Button / Primary */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: var(--color-brand);
+  transition:
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+/* Button / Primary — State=Hover (Figma 41:1804) */
+.button:hover {
+  background: linear-gradient(to bottom, var(--color-brand-subtle-border), #148381);
+  /* обводка внутрь, чтобы кнопка не меняла размер */
+  box-shadow: inset 0 0 0 1px #179e9b;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Button / Close (Figma 391:28414): круг 36px с крестиком.
+   Hover (вариант 445:44566): фон #1E1E1E → #292929, smart animate 0.3 с ease-out */
+.button-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface) url('../../assets/img/icon-close-x.svg') center / 100% no-repeat;
+  transition: background-color 0.3s ease-out;
+}
+
+.button-close:hover {
+  background-color: #292929;
+}

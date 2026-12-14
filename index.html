@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Post — платформа управления безопасностью объекта</title>
+    <meta
+      name="description"
+      content="Единая экосистема: видеонаблюдение, контроль доступа и управление аппаратными комплексами. Полный контроль над объектом в одном дашборде."
+    />
+    <meta name="theme-color" content="#121212" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+    />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+
+  <body>
+    {{> header}}
+
+    <main id="top">
+      <!-- ============ Hero ============ -->
+      <section class="hero">
+        <div class="container hero__content">
+          <h1 class="hero__title">Платформа управления безопасностью и инфраструктурой объекта</h1>
+          <p class="hero__text">
+            Единая экосистема, объединяющая видеонаблюдение, контроль доступа и управление аппаратными комплексами. Полный
+            контроль над объектом в одном дашборде
+          </p>
+          <div class="hero__actions">
+            <a class="button" href="#preview">Смотреть превью</a>
+            <a class="link" href="#why">Узнать подробнее</a>
+          </div>
+        </div>
+
+        <div class="hero__media" id="preview">
+          <img class="hero__image" src="./src/assets/img/hero.jpg" alt="Устройство Smart Post" width="1920" height="1080" />
+          <button class="hero__play" type="button" aria-label="Смотреть превью">
+            <img src="./src/assets/img/icon-play.svg" alt="" width="67" height="67" />
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ Почему Smart Post ============ -->
+      <section class="why section" id="why" aria-labelledby="why-title">
+        <div class="container">
+          <div class="why__heading">
+            <p class="eyebrow">Почему Smart Post</p>
+            <h2 class="why__title display-m" id="why-title">Почему выбирают<br />Smart Post</h2>
+          </div>
+
+          <ul class="why__cards">
+            <li class="feature-card">
+              <span class="feature-card__index">01</span>
+              <div class="feature-card__visual">
+                <div class="feature-card__shield">
+                  <img class="feature-card__shield-lines" src="./src/assets/img/why-1-lines.svg" alt="" />
+                  <img class="feature-card__shield-accent" src="./src/assets/img/why-1-accent.svg" alt="" />
+                </div>
+              </div>
+              <div class="feature-card__body">
+                <h3 class="feature-card__title">Казахстанская разработка</h3>
+                <p class="feature-card__text">
+                  Сертификат ИБ ОУД 5 и реестр доверенного ПО РК. Подходит для госорганов и объектов КИИ.
+                </p>
+              </div>
+            </li>
+            <li class="feature-card">
+              <span class="feature-card__index">02</span>
+              <div class="feature-card__visual">
+                <img class="feature-card__image" src="./src/assets/img/why-2.svg" alt="" />
+              </div>
+              <div class="feature-card__body">
+                <h3 class="feature-card__title">Работает в браузере</h3>
+                <p class="feature-card__text">Веб-интерфейс по HTTPS — на рабочих местах ничего устанавливать не нужно.</p>
+              </div>
+            </li>
+            <li class="feature-card">
+              <span class="feature-card__index">03</span>
+              <div class="feature-card__visual">
+                <img class="feature-card__image" src="./src/assets/img/why-3.svg" alt="" />
+              </div>
+              <div class="feature-card__body">
+                <h3 class="feature-card__title">Модули по отдельности</h3>
+                <p class="feature-card__text">Начните с одного модуля и подключайте остальные по мере роста объекта.</p>
+              </div>
+            </li>
+            <li class="feature-card">
+              <span class="feature-card__index">04</span>
+              <div class="feature-card__visual">
+                <img class="feature-card__image" src="./src/assets/img/why-4.svg" alt="" />
+              </div>
+              <div class="feature-card__body">
+                <h3 class="feature-card__title">Данные у заказчика</h3>
+                <p class="feature-card__text">
+                  Сервер заказчика, частное облако или гибрид — данные не покидают вашу сеть.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="glow-wrap">
+        <!-- ============ Модули ============ -->
+        <section class="modules section" id="modules" aria-labelledby="modules-title">
+          <div class="container">
+            <header class="section-heading section-heading--center">
+              <p class="eyebrow">Модули платформы</p>
+              <h2 class="display-m" id="modules-title">Пять модулей — под любую задачу</h2>
+              <p class="section-heading__text">
+                Каждый модуль работает самостоятельно. Все вместе — полный контроль объекта.
+              </p>
+            </header>
+
+            <div class="modules__tabs" data-tabs>
+              <div class="modules__tablist" role="tablist" aria-label="Модули">
+                <button class="pill-tab" role="tab" aria-selected="true" aria-controls="module-vms" id="tab-vms">VMS</button>
+                <button class="pill-tab" role="tab" aria-selected="false" aria-controls="module-ai" id="tab-ai" tabindex="-1">Видеоаналитика</button>
+                <button class="pill-tab" role="tab" aria-selected="false" aria-controls="module-monitoring" id="tab-monitoring" tabindex="-1">IT Мониторинг</button>
+                <button class="pill-tab" role="tab" aria-selected="false" aria-controls="module-pass" id="tab-pass" tabindex="-1">Бюро пропусков</button>
+                <button class="pill-tab" role="tab" aria-selected="false" aria-controls="module-parking" id="tab-parking" tabindex="-1">Паркинг</button>
+              </div>
+
+              <!-- VMS -->
+              <article class="module-card" role="tabpanel" id="module-vms" aria-labelledby="tab-vms">
+                <div class="module-card__content">
+                  <div class="module-card__head">
+                    <h3 class="module-card__title">
+                      <img src="./src/assets/img/module-vms.png" alt="" width="52" height="52" />VMS
+                    </h3>
+                    <p class="module-card__text">
+                      Операционный центр объекта: видеонаблюдение и все устройства безопасности в одном веб-интерфейсе
+                    </p>
+                    <a class="link link--arrow" href="modules/vms.html">Подробнее</a>
+                  </div>
+                  <div class="module-card__accordion">
+                    <details class="accordion"><summary class="accordion__summary">Что это</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Как работает</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Что подключается</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                  </div>
+                </div>
+                <div class="module-card__visual">
+                  <div class="module-card__screen">
+                    <img src="./src/assets/img/module-vms-screen.jpg" alt="Интерфейс VMS: видеостена" loading="lazy" />
+                  </div>
+                </div>
+              </article>
+
+              <!-- Видеоаналитика -->
+              <article class="module-card" role="tabpanel" id="module-ai" aria-labelledby="tab-ai" hidden>
+                <div class="module-card__content">
+                  <div class="module-card__head">
+                    <h3 class="module-card__title">
+                      <img src="./src/assets/img/module-vms.png" alt="" width="52" height="52" />AI-аналитика
+                    </h3>
+                    <p class="module-card__text">Камеры, которые не просто записывают, а распознают и предупреждают</p>
+                    <a class="link link--arrow" href="modules/video-analytics.html">Подробнее</a>
+                  </div>
+                  <div class="module-card__accordion">
+                    <details class="accordion"><summary class="accordion__summary">Что это</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Что распознаёт</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Как работает</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                  </div>
+                </div>
+                <div class="module-card__visual">
+                  <div class="module-card__screen module-card__screen--grid">
+                    <img src="./src/assets/img/module-ai-frame.jpg" alt="" loading="lazy" />
+                    <img src="./src/assets/img/module-ai-frame.jpg" alt="" loading="lazy" />
+                    <img src="./src/assets/img/module-ai-frame.jpg" alt="" loading="lazy" />
+                    <img src="./src/assets/img/module-ai-frame.jpg" alt="" loading="lazy" />
+                  </div>
+                </div>
+              </article>
+
+              <!-- IT Мониторинг -->
+              <article class="module-card" role="tabpanel" id="module-monitoring" aria-labelledby="tab-monitoring" hidden>
+                <div class="module-card__content">
+                  <div class="module-card__head">
+                    <h3 class="module-card__title">
+                      <img src="./src/assets/img/module-monitoring.png" alt="" width="52" height="52" />IT Мониторинг
+                    </h3>
+                    <p class="module-card__text">Единый пульт всех систем объекта — от каналов связи до датчика протечки</p>
+                    <a class="link link--arrow" href="modules/it-monitoring.html">Подробнее</a>
+                  </div>
+                  <div class="module-card__accordion">
+                    <details class="accordion"><summary class="accordion__summary">Что это</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Пример</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Уведомления</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                  </div>
+                </div>
+                <div class="module-card__visual">
+                  <div class="module-card__screen module-card__screen--placeholder">
+                    Скриншот: карта устройств и событие на плане этажа
+                  </div>
+                </div>
+              </article>
+
+              <!-- Бюро пропусков -->
+              <article class="module-card" role="tabpanel" id="module-pass" aria-labelledby="tab-pass" hidden>
+                <div class="module-card__content">
+                  <div class="module-card__head">
+                    <h3 class="module-card__title">
+                      <img src="./src/assets/img/module-pass.png" alt="" width="52" height="52" />Бюро пропусков
+                    </h3>
+                    <p class="module-card__text">Управление доступом от заявки до отчёта о рабочем времени</p>
+                    <a class="link link--arrow" href="modules/pass-office.html">Подробнее</a>
+                  </div>
+                  <div class="module-card__accordion">
+                    <details class="accordion"><summary class="accordion__summary">Как работает</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Проверки на входе</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Интеграции</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                  </div>
+                </div>
+                <div class="module-card__visual">
+                  <div class="module-card__screen module-card__screen--placeholder">Скриншот: заявки с разными статусами</div>
+                </div>
+              </article>
+
+              <!-- Паркинг -->
+              <article class="module-card" role="tabpanel" id="module-parking" aria-labelledby="tab-parking" hidden>
+                <div class="module-card__content">
+                  <div class="module-card__head">
+                    <h3 class="module-card__title">
+                      <img src="./src/assets/img/module-parking.png" alt="" width="52" height="52" />Паркинг
+                    </h3>
+                    <p class="module-card__text">От распознавания номера на въезде до отчёта о платежах за месяц</p>
+                    <a class="link link--arrow" href="modules/parking.html">Подробнее</a>
+                  </div>
+                  <div class="module-card__accordion">
+                    <details class="accordion"><summary class="accordion__summary">Что это</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Тарифы и доступ</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                    <details class="accordion"><summary class="accordion__summary">Контроль</summary><p class="accordion__body">Описание пункта аккордеона.</p></details>
+                  </div>
+                </div>
+                <div class="module-card__visual">
+                  <div class="module-card__screen module-card__screen--placeholder">Скриншот: дашборд загрузки парковки</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Продукты ============ -->
+        <section class="products section" id="products" aria-labelledby="products-title">
+          <div class="container">
+            <header class="section-heading">
+              <p class="eyebrow">Продукты</p>
+              <h2 class="display-s" id="products-title">Отдельные продукты Smart Post</h2>
+              <p class="section-heading__text">Самостоятельные решения на ядре платформы</p>
+            </header>
+
+            <ul class="products__list">
+              <li class="product-card">
+                <img class="product-card__image" src="./src/assets/img/product-pdd.png" alt="" width="488" height="466" loading="lazy" />
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Smart Post. ПДД</h3>
+                  <p class="product-card__text">Фиксация нарушений и передача в ЕРАП. Для МВД, акиматов и операторов дорожных камер</p>
+                </div>
+                <a class="link link--arrow" href="#">Узнать подробнее</a>
+              </li>
+              <li class="product-card">
+                <img class="product-card__image" src="./src/assets/img/product-qorgau.png" alt="" width="488" height="466" loading="lazy" />
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Smart Post. QORGAU</h3>
+                  <p class="product-card__text">Фиксация нарушений и передача в ЕРАП. Для МВД, акиматов и операторов дорожных камер</p>
+                </div>
+                <a class="link link--arrow" href="#">Узнать подробнее</a>
+              </li>
+              <li class="product-card">
+                <img class="product-card__image" src="./src/assets/img/product-faceid.png" alt="" width="488" height="466" loading="lazy" />
+                <div class="product-card__body">
+                  <h3 class="product-card__title">Face ID на Raspberry Pi</h3>
+                  <p class="product-card__text">Фиксация нарушений и передача в ЕРАП. Для МВД, акиматов и операторов дорожных камер</p>
+                </div>
+                <a class="link link--arrow" href="#">Узнать подробнее</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Интеграция ============ -->
+        <section class="integration section" id="integration" aria-labelledby="integration-title">
+          <div class="container">
+            <header class="section-heading">
+              <p class="eyebrow">Интеграция и управление</p>
+              <h2 class="display-s" id="integration-title">Любое оборудование — в одном интерфейсе</h2>
+              <p class="section-heading__text">Smart Post подключает устройства разных типов и управляет ими с одной карты</p>
+            </header>
+
+            <div class="integration__block" data-tabs>
+              <div class="integration__tablist" role="tablist" aria-label="Типы оборудования">
+                <button class="line-tab" role="tab" aria-selected="true" aria-controls="int-1" id="int-tab-1">СКУД</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-2" id="int-tab-2" tabindex="-1">РТУ</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-3" id="int-tab-3" tabindex="-1">Роботы</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-4" id="int-tab-4" tabindex="-1">Дроны</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-5" id="int-tab-5" tabindex="-1">Мобильные комплексы</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-6" id="int-tab-6" tabindex="-1">Радары</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-7" id="int-tab-7" tabindex="-1">Видеожетоны</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-8" id="int-tab-8" tabindex="-1">Другое</button>
+              </div>
+
+              <div class="integration-panel" role="tabpanel" id="int-1" aria-labelledby="int-tab-1">
+                <div class="integration-panel__index"><span>01 / 08</span><span class="integration-panel__num">1</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">СКУД</p>
+                  <p class="integration-panel__desc">Контроллеры, турникеты, замки и считыватели подключаются по OSDP. События прохода сразу видны в журнале и на карте.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+              <div class="integration-panel" role="tabpanel" id="int-2" aria-labelledby="int-tab-2" hidden>
+                <div class="integration-panel__index"><span>02 / 08</span><span class="integration-panel__num">2</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">РТУ</p>
+                  <p class="integration-panel__desc">Описание направления: что подключается и какую задачу решает.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+              <div class="integration-panel" role="tabpanel" id="int-3" aria-labelledby="int-tab-3" hidden>
+                <div class="integration-panel__index"><span>03 / 08</span><span class="integration-panel__num">3</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">Роботы / роботы-собаки</p>
+                  <p class="integration-panel__desc">Робот-собака патрулирует объект по маршруту, распознаёт ситуации на ходу и управляется из того же интерфейса, что и камеры.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+              <div class="integration-panel" role="tabpanel" id="int-4" aria-labelledby="int-tab-4" hidden>
+                <div class="integration-panel__index"><span>04 / 08</span><span class="integration-panel__num">4</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">Дроны</p>
+                  <p class="integration-panel__desc">Дрон облетает территорию и передаёт видео на пост в реальном времени: оператор видит всю обстановку с высоты.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+              <div class="integration-panel" role="tabpanel" id="int-5" aria-labelledby="int-tab-5" hidden>
+                <div class="integration-panel__index"><span>05 / 08</span><span class="integration-panel__num">5</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">Мобильные комплексы</p>
+                  <p class="integration-panel__desc">Круглосуточное наблюдение за удалёнными территориями: дневная камера, тепловизор и лазерный дальномер в одной системе.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+              <div class="integration-panel" role="tabpanel" id="int-6" aria-labelledby="int-tab-6" hidden>
+                <div class="integration-panel__index"><span>06 / 08</span><span class="integration-panel__num">6</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">Радары</p>
+                  <p class="integration-panel__desc">РЛС и PTZ-камеры на одной карте: обнаружение, классификация и сопровождение целей на дальности до 30 км.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+              <div class="integration-panel" role="tabpanel" id="int-7" aria-labelledby="int-tab-7" hidden>
+                <div class="integration-panel__index"><span>07 / 08</span><span class="integration-panel__num">7</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">Видеожетоны</p>
+                  <p class="integration-panel__desc">Нагрудная камера сотрудника: видео в реальном времени, видеоаналитика на маршруте и фиксация для доказательной базы.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+              <div class="integration-panel" role="tabpanel" id="int-8" aria-labelledby="int-tab-8" hidden>
+                <div class="integration-panel__index"><span>08 / 08</span><span class="integration-panel__num">8</span></div>
+                <div class="integration-panel__text">
+                  <p class="integration-panel__label">Другое оборудование</p>
+                  <p class="integration-panel__desc">Датчики, сигнализация, тревожные кнопки и GPS-трекеры — любая система, которая отдаёт данные по IP-сети.</p>
+                </div>
+                <div class="integration-panel__image"></div>
+              </div>
+            </div>
+
+            <a class="link link--arrow" href="#">Все интеграции</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ Проекты ============ -->
+      <section class="projects section" id="projects" aria-labelledby="projects-title">
+        <div class="container projects__container">
+          <img class="projects__wordmark" src="./src/assets/img/projects-wordmark.svg" alt="" aria-hidden="true" />
+          <img class="projects__glow" src="./src/assets/img/projects-glow.svg" alt="" aria-hidden="true" />
+
+          <header class="section-heading projects__heading">
+            <p class="eyebrow">Проекты</p>
+            <h2 class="display-s" id="projects-title">Реализованные проекты</h2>
+          </header>
+
+          <div class="projects__ruler" aria-hidden="true" data-ruler></div>
+
+          <div class="map">
+            <div class="map__shape">
+              <img src="./src/assets/img/map-regions.svg" alt="Карта Казахстана с реализованными проектами" />
+
+              <!-- Слой подсветки областей (Figma: Map-KZ-outlined). Контуры — из public/map-shapes.svg -->
+              <svg class="map__regions" viewBox="0 0 1263.55 676.231" aria-hidden="true">
+                <use class="map__region" href="./map-shapes.svg#region-01" />
+                <use class="map__region" href="./map-shapes.svg#region-02" />
+                <use class="map__region" href="./map-shapes.svg#region-03" />
+                <use class="map__region" href="./map-shapes.svg#region-04" />
+                <use class="map__region" href="./map-shapes.svg#region-05" />
+                <use class="map__region" href="./map-shapes.svg#region-06" />
+                <use class="map__region" href="./map-shapes.svg#region-07" />
+                <use class="map__region" href="./map-shapes.svg#region-08" />
+                <use class="map__region" href="./map-shapes.svg#region-09" />
+                <use class="map__region" href="./map-shapes.svg#region-10" />
+                <use class="map__region" href="./map-shapes.svg#region-11" />
+                <use class="map__region" href="./map-shapes.svg#region-12" />
+                <use class="map__region" href="./map-shapes.svg#region-13" />
+                <use class="map__region" href="./map-shapes.svg#region-14" />
+                <use class="map__region" href="./map-shapes.svg#region-15" />
+                <use class="map__region" href="./map-shapes.svg#region-16" />
+                <use class="map__region" href="./map-shapes.svg#region-17" />
+              </svg>
+            </div>
+
+            <ul class="map__points">
+              <li class="map-point" style="--x: 569; --y: 564.5"><span class="map-point__dot"></span><div><p class="map-point__city">Шымкент</p><p class="map-point__tags map-point__tags--row"><span>Аэропорт</span><span>Субъекты МСБ</span></p></div></li>
+              <li class="map-point" style="--x: 851.5; --y: 423.5"><span class="map-point__dot"></span><div><p class="map-point__city">Талдыкорган</p><p class="map-point__tags"><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 396.8; --y: 51.6"><span class="map-point__dot"></span><div><p class="map-point__city">Костанай</p><p class="map-point__tags"><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 218; --y: 218"><span class="map-point__dot"></span><div><p class="map-point__city">Актобе</p><p class="map-point__tags"><span>МНиВО РК</span></p></div></li>
+              <li class="map-point" style="--x: 0; --y: 319.4"><span class="map-point__dot"></span><div><p class="map-point__city">Атырауская область</p><p class="map-point__tags"><span>Школы</span></p></div></li>
+              <li class="map-point" style="--x: 643.3; --y: 93.4"><span class="map-point__dot"></span><div><p class="map-point__city">Акмолинская область</p><p class="map-point__tags"><span>Школы</span></p></div></li>
+              <li class="map-point" style="--x: 543.7; --y: 506.3"><span class="map-point__dot"></span><div><p class="map-point__city">Туркестан</p><p class="map-point__tags"><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 694; --y: 226"><span class="map-point__dot"></span><div><p class="map-point__city">Караганда</p><p class="map-point__tags"><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 48; --y: 149.5"><span class="map-point__dot"></span><div><p class="map-point__city">Уральск</p><p class="map-point__tags"><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 996.5; --y: 219.8"><span class="map-point__dot"></span><div><p class="map-point__city">Усть-Каменогорск</p><p class="map-point__tags"><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 586.4; --y: 0"><span class="map-point__dot"></span><div><p class="map-point__city">Петропавловск</p><p class="map-point__tags"><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 892.4; --y: 176.2"><span class="map-point__dot"></span><div><p class="map-point__city">Семей</p><p class="map-point__tags map-point__tags--column"><span>РГП «Резерв»</span><span>Акимат</span></p></div></li>
+              <li class="map-point map-point--capital" style="--x: 383.5; --y: 118.3">
+                <span class="map-point__dot"></span>
+                <div>
+                  <p class="map-point__city">Астана</p>
+                  <p class="map-point__tags"><span>МИД РК</span><span>РГП «Резерв»</span><span>МНиВО РК</span><span>СК «Абырой»</span><span>МВД РК</span><span>АО «Самрук Қазына»</span></p>
+                </div>
+              </li>
+              <li class="map-point map-point--wide" style="--x: 840; --y: 506.3"><span class="map-point__dot"></span><div><p class="map-point__city">Алматы</p><p class="map-point__tags"><span>ТД «Журек Тау»</span><span>РГП «Резерв»</span></p></div></li>
+              <li class="map-point" style="--x: 378.2; --y: 456.5"><span class="map-point__dot"></span><div><p class="map-point__city">Кызылорда</p><p class="map-point__tags"><span>ПС КНБ</span></p></div></li>
+            </ul>
+          </div>
+
+          <article class="project-case">
+            <div>
+              <h3 class="project-case__title">АО «Самрук Қазына»</h3>
+              <p class="project-case__place">Абайская обл., г. Семей</p>
+            </div>
+            <ul class="project-case__list">
+              <li>Объединили камеры и датчики склада в одном интерфейсе Smart Post с уведомлениями дежурному в Telegram.</li>
+              <li>Внедрили бюро пропусков и контроль въезда транспорта. Каждый проход и въезд фиксируется в едином журнале.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ Сертификаты ============ -->
+      {{> certificates link="about.html"}}
+
+      <!-- ============ FAQ ============ -->
+      <section class="faq section" id="faq" aria-labelledby="faq-title">
+        <div class="faq__inner">
+          <header class="faq__heading">
+            <h2 class="display-m" id="faq-title">FAQ</h2>
+            <p class="section-heading__text">Ответы на часто задаваемые вопросы</p>
+          </header>
+          <div class="faq__list">
+            <details class="faq-item"><summary class="faq-item__question">Можно ли подключить камеры, которые уже стоят на объекте?</summary><p class="faq-item__answer">Описание ответа.</p></details>
+            <details class="faq-item"><summary class="faq-item__question">Где хранятся данные?</summary><p class="faq-item__answer">Описание ответа.</p></details>
+            <details class="faq-item"><summary class="faq-item__question">Нужно ли устанавливать программы на рабочие места?</summary><p class="faq-item__answer">Описание ответа.</p></details>
+            <details class="faq-item"><summary class="faq-item__question">Можно ли подключить только один модуль?</summary><p class="faq-item__answer">Описание ответа.</p></details>
+            <details class="faq-item"><summary class="faq-item__question">Подходит ли Smart Post для госорганов и объектов КИИ?</summary><p class="faq-item__answer">Описание ответа.</p></details>
+          </div>
+        </div>
+      </section>
+
+      {{> cta}}
+    </main>
+
+    {{> footer}}
+  </body>
+</html>

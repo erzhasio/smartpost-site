@@ -1,0 +1,54 @@
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__contacts">
+        <a class="footer__big-link" href="mailto:info@smpass.kz">info@smpass.kz</a>
+        <a class="footer__big-link" href="tel:+77775336749">+7 777 533–67–49</a>
+        <p class="footer__address">Казахстан, Астана, ул.Токпанова, 10, нп. 10</p>
+        <div class="footer__legal">
+          <a href="{{home}}#">Политика конфиденциальности</a>
+          <a href="{{home}}#">Условия использования</a>
+        </div>
+      </div>
+
+      <div class="footer__side">
+        <div class="footer__side-top">
+          <a class="footer__up" href="{{home}}#top">Вернуться</a>
+          <img class="footer__logo" src="/src/assets/img/logo-footer.svg" alt="Smart Post" width="200" height="66" />
+        </div>
+        <div class="footer__line" aria-hidden="true"></div>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <div class="footer__col">
+            <p class="footer__col-title">О нас</p>
+            <a href="{{root}}about.html">О компании Smart Pass</a>
+            <a href="{{root}}about.html#services">Услуги</a>
+            <a href="{{root}}about.html#certificates">Сертификаты</a>
+            <a href="{{root}}about.html">Кейсы</a>
+          </div>
+          <div class="footer__col">
+            <p class="footer__col-title">О платформе</p>
+            <a href="{{home}}#modules">Платформа Smart Post</a>
+            <a href="{{root}}products/pdd.html">Специализированные решения</a>
+            <a href="{{root}}integration.html">Интеграция и управление</a>
+          </div>
+          <div class="footer__col">
+            <p class="footer__col-title">Применение</p>
+            <a href="{{root}}solutions.html">Отрасли</a>
+            <a href="{{root}}solutions.html">Сценарии</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    {{> footer-ascii}}
+
+    <div class="footer__bottom">
+      <span>© 2026 Smart Pass</span>
+      <span>Made by QUAD Studio</span>
+    </div>
+  </div>
+</footer>
+
+{{!-- Панель заявки — одна на каждой странице (футер есть везде). Открывают кнопки с data-drawer-open="request-drawer", в т.ч. телефон в шапке --}}
+{{> request-drawer}}

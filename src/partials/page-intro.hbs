@@ -1,0 +1,17 @@
+{{!--
+  Hero светлой страницы-каталога (Figma: «01 Hero каталога», «01 Hero решений»):
+  надпись SMART POST, заголовок, подзаголовок капсом и описание.
+  Контекст: { eyebrow, title, tagline: [строки], description }.
+  Блочный вызов {{#> page-intro …}}…{{/page-intro}} добавляет содержимое под описанием (баннер «О компании»).
+--}}
+<section class="page-intro">
+  <p class="page-intro__eyebrow">{{eyebrow}}</p>
+  <h1 class="page-intro__title">{{title}}</h1>
+  <div class="page-intro__intro">
+    <p class="page-intro__tagline">{{#each tagline}}{{this}}{{#unless @last}}<br />{{/unless}}{{/each}}</p>
+    <p class="page-intro__text">{{description}}</p>
+  </div>
+  {{#if @partial-block}}
+  <div class="page-intro__extra">{{> @partial-block}}</div>
+  {{/if}}
+</section>

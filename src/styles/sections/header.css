@@ -1,0 +1,279 @@
+/* Шапка поверх контента, как на anduril.com: прозрачная, фиксированная,
+   прячется при прокрутке вниз и возвращается при прокрутке вверх (см. header.js) */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  isolation: isolate;
+  /* Цвета шапки: по умолчанию светлый текст на прозрачном фоне */
+  --header-fg: var(--color-text);
+  --header-fg-active: var(--color-text-secondary);
+  color: var(--header-fg);
+  transition:
+    transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1),
+    color var(--transition);
+}
+
+/* Тон шапки — под фон страницы под ней (header.js → updateTone):
+   над тёмным — светлый текст (по умолчанию), над светлым (is-on-light) — тёмный.
+   После прокрутки (is-scrolled) и при открытом мега-меню появляется матовая подложка того же тона:
+   светлая — как в макете (Figma 685:50907), тёмная — её зеркальный вариант */
+.header.is-on-light {
+  --header-fg: var(--color-text-inverse);
+  --header-fg-active: var(--color-text-inverse-secondary);
+}
+
+.header.is-scrolled::before,
+.header.is-menu-open::before {
+  background: var(--color-header-backdrop-dark);
+  backdrop-filter: blur(var(--header-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--header-backdrop-blur));
+}
+
+.header.is-on-light.is-scrolled::before,
+.header.is-on-light.is-menu-open::before {
+  background: var(--color-header-backdrop);
+}
+
+/* Мобильное меню — списки ссылок на тёмном фоне, поэтому шапка остаётся тёмной */
+.header.is-open,
+.header.is-open.is-on-light {
+  --header-fg: var(--color-text);
+  --header-fg-active: var(--color-text-secondary);
+}
+
+.header.is-open::before,
+.header.is-open.is-on-light::before {
+  background: rgb(18 18 18 / 0.85);
+  backdrop-filter: blur(var(--header-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--header-backdrop-blur));
+}
+
+.header.is-hidden {
+  transform: translateY(-100%);
+}
+
+/* Фон появляется только когда открыто меню. Вынесен в псевдоэлемент: если повесить
+   backdrop-filter на саму шапку, размытие оверлея внутри неё перестанет видеть страницу */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: transparent;
+  transition:
+    background-color var(--transition),
+    backdrop-filter var(--transition);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-height);
+  padding: 18px clamp(16px, 1.9vw, 36px);
+}
+
+/* Левая колонка 600px — как в макете: под ней выравнивается мега-меню */
+.header__logo {
+  flex: 0 1 var(--nav-left-column);
+}
+
+.header__logo-img {
+  display: block;
+  width: 133px;
+  height: 44px;
+}
+
+.header__nav {
+  display: flex;
+  gap: 36px;
+}
+
+.header__actions {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(32px, 5vw, 96px);
+}
+
+.header__link {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+/* Nav Item — State=Active (Figma 41:1813): текст становится вторичным */
+.header__link:hover,
+.header__link[aria-expanded='true'] {
+  color: var(--header-fg-active);
+}
+
+/* ---------- Мега-меню (Figma: Mega Panel 86:1138) ---------- */
+
+.mega-panel {
+  display: flex;
+  align-items: flex-start;
+  padding: 56px clamp(16px, 1.9vw, 36px) 72px;
+}
+
+.mega-panel[hidden] {
+  display: none;
+}
+
+/* Ширина левой колонки = до начала пунктов навигации (--mega-links-x задаёт header.js),
+   минус отступ панели и зазор 24px — так «Модули платформы» и др. встают ровно под «Модули» */
+.mega-panel__intro {
+  flex: 0 0 auto;
+  width: calc(var(--mega-links-x, 660px) - clamp(16px, 1.9vw, 36px) - 24px);
+  margin-right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-right: clamp(24px, 6.25vw, 120px); /* 120px на 1920, на узких экранах меньше — чтобы текст не сжимался */
+}
+
+.mega-panel__links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.mega-panel__links ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mega-panel__label {
+  font-size: var(--label-medium-size);
+  font-weight: 500;
+  line-height: var(--label-medium-line-height);
+}
+
+.mega-panel__text {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+}
+
+/* Menu Link: плюс 14px + текст Title/Large */
+.mega-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--title-large-size);
+  font-weight: 500;
+  line-height: var(--title-large-line-height);
+  transition: color var(--transition);
+}
+
+.mega-panel__link::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url('../../assets/img/icon-menu-plus.svg') center / contain no-repeat;
+}
+
+.mega-panel__link:hover {
+  color: var(--header-fg-active);
+}
+
+/* Затемнение и размытие страницы под открытым меню (Figma: Page overlay (blur)) */
+.header__overlay {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: rgb(0 0 0 / 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* не перехватывает мышь: увёл курсор со шапки — меню закрылось */
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition),
+    visibility var(--transition);
+}
+
+.header.is-menu-open .header__overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.header__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+}
+
+.header__burger span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--transition);
+}
+
+@media (max-width: 1100px) {
+  /* На мобильных мега-меню не используется — только обычный список ссылок */
+  .mega-panel,
+  .header__overlay {
+    display: none !important;
+  }
+
+  .header__burger {
+    display: flex;
+  }
+
+  .header__nav,
+  .header__actions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 24px 24px;
+    background: var(--color-bg);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .header__nav {
+    top: var(--header-height);
+    padding-top: 16px;
+  }
+
+  .header__actions {
+    top: calc(var(--header-height) + 208px);
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header.is-open .header__nav,
+  .header.is-open .header__actions {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .header.is-open .header__burger span:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .header.is-open .header__burger span:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+}

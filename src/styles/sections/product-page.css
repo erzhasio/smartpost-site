@@ -1,0 +1,322 @@
+/* ===== Страница продукта (Figma: Product Page / Шаблон, Smart Post. ПДД 542:45670) =====
+   Hero, заголовок в две колонки (.split-heading) и CTA — общие со страницами модулей */
+
+/* Отступы секций: 148 сверху, 96 снизу */
+.product-section {
+  padding: var(--section-gap) 0 clamp(64px, 5vw, 96px);
+}
+
+/* ---------- 02 Возможности (Capabilities / Hover list 409:23721) ----------
+   Наведение на пункт делает его активным (остальные приглушены до 35%) и меняет
+   картинку слева crossfade 0.3 с. По умолчанию активен 01. На телефоне — аккордеон. */
+.capabilities__title {
+  margin-bottom: 56px;
+}
+
+.capabilities__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Картинки лежат в одной ячейке и сменяются плавно */
+.capabilities__media {
+  display: grid;
+  height: 700px;
+}
+
+.capabilities__image {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #292929;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.capabilities__image.is-active {
+  opacity: 1;
+}
+
+/* Подпись-заглушка внутри места под изображение */
+.capabilities__image span {
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  color: var(--color-text-secondary);
+}
+
+.capability {
+  position: relative;
+  display: grid;
+  /* Описание — 414px, как в макете; сжимается колонка заголовка (в ней есть запас) */
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 414px);
+  gap: 24px;
+  align-items: start;
+  padding: 32px 0 56px;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.capability__number,
+.capability__title,
+.capability__text {
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.capability.is-active :is(.capability__number, .capability__title, .capability__text) {
+  opacity: 1;
+}
+
+.capability__number {
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+
+.capability__title {
+  font-size: var(--heading-h2-size);
+  font-weight: 600;
+  line-height: var(--heading-h2-line-height);
+  letter-spacing: -0.02em;
+}
+
+/* Кнопка растянута на весь пункт: наведение/нажатие в любом месте строки */
+.capability__trigger {
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.capability__trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.capability__text {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+/* Картинка под пунктом — только на телефоне */
+.capability__image {
+  display: none;
+}
+
+/* ---------- 05 Внедрения ---------- */
+.cases__title {
+  margin-bottom: 96px;
+}
+
+.cases__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* Case: заголовок сверху, описание прижато к низу */
+.case-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 320px;
+  padding: 40px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.case-card__title {
+  font-size: var(--heading-h2-size);
+  font-weight: 600;
+  line-height: var(--heading-h2-line-height);
+  letter-spacing: -0.02em;
+}
+
+.case-card__text {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+/* Stat: большая цифра слева, пояснение справа */
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  padding: 56px 0 96px;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.stat__number {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat__value {
+  font-family: var(--font-mono);
+  font-size: clamp(56px, 5vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+}
+
+.stat__label {
+  font-size: var(--title-large-size);
+  font-weight: 500;
+  line-height: var(--title-large-line-height);
+}
+
+.stat__text {
+  flex: 0 1 570px;
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 03 Для кого ---------- */
+.audience__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Customer: в макете без hover-состояния */
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 235px;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.audience-card__title {
+  font-size: var(--heading-h3-size);
+  font-weight: 600;
+  line-height: var(--heading-h3-line-height);
+  letter-spacing: -0.02em;
+}
+
+.audience-card__text {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 04 Характеристики ---------- */
+.specs__row {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;
+  gap: clamp(24px, 8.9vw, 170px);
+  padding-block: 24px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.specs__label {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+  color: var(--color-text-secondary);
+}
+
+.specs__value {
+  font-size: var(--heading-h3-size);
+  font-weight: 600;
+  line-height: var(--heading-h3-line-height);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Адаптив ---------- */
+
+/* Узкий десктоп: описание пункта уходит под заголовок, чтобы не сжималось в столбик */
+@media (max-width: 1700px) {
+  .capability {
+    grid-template-columns: 64px 1fr;
+    row-gap: 16px;
+  }
+
+  .capability__text {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 1280px) {
+  .audience__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  /* Возможности → аккордеон: открыт активный пункт, картинка под ним */
+  .capabilities__body {
+    grid-template-columns: 1fr;
+  }
+
+  .capabilities__media {
+    display: none;
+  }
+
+  .capability {
+    padding: 24px 0;
+  }
+
+  .capability__title {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .capability:not(.is-active) .capability__text {
+    display: none;
+  }
+
+  .capability.is-active .capability__image {
+    display: block;
+    grid-column: 1 / -1;
+    aspect-ratio: 866 / 700;
+    background: #292929;
+  }
+
+  .cases__title {
+    margin-bottom: 40px;
+  }
+
+  .cases__list {
+    grid-template-columns: 1fr;
+  }
+
+  .case-card {
+    min-height: 240px;
+    padding: 32px;
+  }
+
+  .stat {
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 0 56px;
+  }
+
+  .stat__text {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .audience__list {
+    grid-template-columns: 1fr;
+  }
+
+  .specs__row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,25 @@
+/* Button / Link — приглушённая подчёркнутая ссылка */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--body-small-size);
+  line-height: var(--body-small-line-height);
+  letter-spacing: -0.02em;
+  color: rgb(241 240 234 / 0.35);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.link--arrow::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: url('../../assets/img/icon-arrow.svg') center / contain no-repeat;
+}

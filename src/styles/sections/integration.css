@@ -1,0 +1,125 @@
+.integration {
+  padding-bottom: clamp(96px, 10vw, 192px);
+}
+
+.integration__block {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.integration__tablist {
+  display: flex;
+  gap: 40px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+/* Integration / Panel */
+.integration-panel {
+  display: grid;
+  grid-template-columns: 363px 1fr 1fr;
+  gap: 24px;
+  height: 300px;
+  padding: 40px;
+  background: var(--color-surface);
+}
+
+.integration-panel[hidden] {
+  display: none;
+}
+
+.integration-panel__index {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  color: var(--color-text-secondary);
+}
+
+.integration-panel__num {
+  font-family: var(--font-mono);
+  font-size: 150px;
+  font-weight: 400;
+  line-height: 160px;
+  letter-spacing: -0.08em;
+  color: var(--color-text);
+}
+
+.integration-panel__text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.integration-panel__label {
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.integration-panel__desc {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+}
+
+/* Место под изображение оборудования */
+.integration-panel__image {
+  height: 100%;
+  aspect-ratio: 747 / 337;
+  justify-self: end;
+  max-width: 100%;
+  background: var(--color-text-secondary);
+}
+
+@media (max-width: 1280px) {
+  .integration-panel {
+    grid-template-columns: 160px 1fr;
+    height: auto;
+  }
+
+  .integration-panel__num {
+    font-size: 96px;
+    line-height: 1;
+  }
+
+  .integration-panel__desc {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .integration-panel__image {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .integration-panel {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+
+  .integration-panel__index {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .integration-panel__num {
+    font-size: 64px;
+  }
+
+  .integration-panel__desc {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

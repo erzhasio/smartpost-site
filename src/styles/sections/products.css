@@ -1,0 +1,72 @@
+.products__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Карточка продукта с ASCII-иллюстрацией */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px 40px 32px;
+  background: var(--color-surface);
+  /* прозрачная рамка заранее — чтобы на hover карточка не «прыгала» */
+  border: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+
+/* Card / Product — Variant2 = Hover (Figma 542:62821) */
+.product-card:hover {
+  border-color: var(--color-brand);
+  background: var(--gradient-card-hover);
+}
+
+.product-card:hover .product-card__title {
+  color: var(--color-text);
+}
+
+.product-card__image {
+  align-self: center;
+  width: 100%;
+  max-width: 488px;
+  height: auto;
+  margin-bottom: 48px;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 36px;
+}
+
+.product-card__title {
+  padding-bottom: 12px;
+  font-size: var(--display-s);
+  line-height: 1.11;
+  letter-spacing: -0.03em;
+  color: var(--color-brand);
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition);
+}
+
+.product-card__text {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 1100px) {
+  .products__list {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-card {
+    padding: 24px 20px;
+  }
+}

@@ -1,0 +1,113 @@
+/* Выезжающая панель заявки (Figma: CTA-Overlay 391:28355).
+   Нативный <dialog>: фокус внутри панели и закрытие по Esc — из коробки. */
+.drawer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.drawer::backdrop {
+  background: rgb(18 18 18 / 0.1);
+  backdrop-filter: blur(75px);
+  -webkit-backdrop-filter: blur(75px);
+}
+
+.drawer__panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: min(1320px, 100%);
+  height: 100%;
+  margin-left: auto;
+  padding: 36px 48px 48px;
+  /* Панель всегда ровно на высоту экрана и сама не прокручивается: иначе пятно-градиент
+     (::before, ~2300px) растягивает прокрутку вниз в пустоту */
+  overflow: clip;
+  /* Цвета — из темы токенов Figma: data-theme="light" или "dark" у <dialog> */
+  color: var(--text-primary);
+  background: var(--background-primary);
+}
+
+.drawer[open] .drawer__panel {
+  animation: drawer-in 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* Бирюзовое пятно-градиент в левой нижней части панели */
+.drawer__panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(50% - 543px);
+  top: calc(50% + 556px);
+  width: 1581px;
+  height: 2282px;
+  transform: translate(-50%, -50%) rotate(-20.47deg);
+  background: url('../../assets/img/drawer-gradient.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Сама кнопка — общий компонент .button-close (components/button.css) */
+.drawer__close {
+  align-self: flex-end;
+}
+
+/* На тёмной панели круг #1E1E1E почти сливается с фоном — делаем на ступень светлее */
+.drawer[data-theme='dark'] .button-close {
+  background-color: var(--gray-800);
+}
+
+.drawer[data-theme='dark'] .button-close:hover {
+  background-color: var(--gray-700);
+}
+
+.drawer .request-form {
+  gap: 40px;
+}
+
+.drawer__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto; /* на низких экранах прокручивается только форма */
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.drawer__title {
+  max-width: 520px;
+  font-size: var(--display-l);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* Пока панель открыта, страница под ней не прокручивается */
+html:has(.drawer[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .drawer__panel {
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .drawer__content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

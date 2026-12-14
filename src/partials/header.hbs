@@ -1,0 +1,111 @@
+<!-- ============ Header ============ -->
+<header class="header">
+  <div class="header__bar">
+    <a class="header__logo" href="{{home}}#top" aria-label="Smart Post — на главную">
+      {{> logo}}
+    </a>
+
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__link" href="{{home}}#modules" data-menu="modules" aria-controls="menu-modules" aria-expanded="false">Модули</a>
+      <a class="header__link" href="{{root}}solutions.html" data-menu="solutions" aria-controls="menu-solutions" aria-expanded="false">Решения</a>
+      <a class="header__link" href="{{root}}integration.html" data-menu="integration" aria-controls="menu-integration" aria-expanded="false">Интеграция</a>
+      <a class="header__link" href="{{root}}products/pdd.html" data-menu="pdd" aria-controls="menu-pdd" aria-expanded="false">SmartPost ПДД</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__link" type="button" data-drawer-open="request-drawer" aria-haspopup="dialog">+7 707 707 11 22</button>
+      <a class="header__link" href="{{root}}about.html" data-menu="company" aria-controls="menu-company" aria-expanded="false">О компании</a>
+    </div>
+
+    <button class="header__burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Мега-меню: открывается при наведении на пункт навигации (Figma: Navbar, Menu=…) -->
+  <div class="mega-panel" id="menu-modules" hidden>
+    <div class="mega-panel__intro">
+      <p class="mega-panel__label">Модули</p>
+      <p class="mega-panel__text">Каждый модуль работает самостоятельно. Все вместе — полный контроль объекта в одном интерфейсе.</p>
+    </div>
+    <div class="mega-panel__links">
+      <p class="mega-panel__label">Модули платформы</p>
+      <ul>
+        {{#each modules}}
+        <li><a class="mega-panel__link" href="{{@root.root}}modules/{{slug}}.html">{{name}}</a></li>
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mega-panel" id="menu-solutions" hidden>
+    <div class="mega-panel__intro">
+      <p class="mega-panel__label">Решения</p>
+      <p class="mega-panel__text">Готовые сценарии для разных объектов: какие модули Smart Post нужны в каждом случае и зачем.</p>
+    </div>
+    <div class="mega-panel__links">
+      <p class="mega-panel__label">По типу объекта</p>
+      <ul>
+        <li><a class="mega-panel__link" href="{{root}}solutions.html#business-centers">Бизнес-центры</a></li>
+        <li><a class="mega-panel__link" href="{{root}}solutions.html#warehouses">Сеть складов по РК</a></li>
+        <li><a class="mega-panel__link" href="{{root}}solutions.html#government">Госучреждения</a></li>
+        <li><a class="mega-panel__link" href="{{root}}solutions.html#education">Школы, детские сады, вузы</a></li>
+        <li><a class="mega-panel__link" href="{{root}}solutions.html#industrial">Промышленные объекты</a></li>
+        <li><a class="mega-panel__link" href="{{root}}solutions.html#malls">Торговые центры</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mega-panel" id="menu-integration" hidden>
+    <div class="mega-panel__intro">
+      <p class="mega-panel__label">Интеграция и управление</p>
+      <p class="mega-panel__text">Любое оборудование — в одном интерфейсе. Smart Post подключает устройства разных типов и управляет ими с одной карты.</p>
+    </div>
+    <div class="mega-panel__links">
+      <p class="mega-panel__label">Направления</p>
+      <ul>
+        <li><a class="mega-panel__link" href="{{root}}integration.html#tech-skud">СКУД</a></li>
+        <li><a class="mega-panel__link" href="{{root}}integration.html#tech-rtu">РТУ</a></li>
+        <li><a class="mega-panel__link" href="{{root}}integration.html#tech-robots">Роботы</a></li>
+        <li><a class="mega-panel__link" href="{{root}}integration.html#tech-drones">Дроны</a></li>
+        <li><a class="mega-panel__link" href="{{root}}integration.html#tech-mobile">Мобильные комплексы</a></li>
+        <li><a class="mega-panel__link" href="{{root}}integration.html#tech-radars">Радары</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mega-panel" id="menu-pdd" hidden>
+    <div class="mega-panel__intro">
+      <p class="mega-panel__label">Smart Post. ПДД</p>
+      <p class="mega-panel__text">Фиксация нарушений на дорогах. Для МВД, акиматов и операторов дорожных камер.</p>
+    </div>
+    <div class="mega-panel__links">
+      <p class="mega-panel__label">О продукте</p>
+      <ul>
+        <li><a class="mega-panel__link" href="{{root}}products/pdd.html#capabilities">Возможности</a></li>
+        <li><a class="mega-panel__link" href="{{root}}products/pdd.html#audience">Для кого</a></li>
+        <li><a class="mega-panel__link" href="{{root}}products/pdd.html#specs">Характеристики</a></li>
+        <li><a class="mega-panel__link" href="{{root}}products/pdd.html#cases">Внедрения</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mega-panel" id="menu-company" hidden>
+    <div class="mega-panel__intro">
+      <p class="mega-panel__label">Smart Pass</p>
+      <p class="mega-panel__text">Лидер в автоматизации и безопасности в Казахстане. Разрабатываем Smart Post, Smart Post ПДД, QORGAU и ICS.</p>
+    </div>
+    <div class="mega-panel__links">
+      <p class="mega-panel__label">О компании</p>
+      <ul>
+        <li><a class="mega-panel__link" href="{{root}}about.html#who">Кто мы</a></li>
+        <li><a class="mega-panel__link" href="{{root}}about.html#history">История</a></li>
+        <li><a class="mega-panel__link" href="{{root}}about.html#services">Чем занимаемся</a></li>
+        <li><a class="mega-panel__link" href="{{root}}about.html#certificates">Сертификаты</a></li>
+        <li><a class="mega-panel__link" href="{{home}}#contact">Контакты</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="header__overlay" aria-hidden="true"></div>
+</header>

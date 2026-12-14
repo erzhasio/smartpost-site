@@ -1,0 +1,540 @@
+/* ===== О компании (Figma: «О компании · стиль сайта, оранжевый акцент» 610:51248) =====
+   Светлая тема токенов Figma (data-theme="light" у <main>), акцент — оранжевый */
+
+.about-who,
+.about-stats,
+.about-services {
+  padding-inline: var(--page-gutter-light);
+}
+
+/* Общий заголовок секции: надпись, заголовок, подзаголовок капсом + описание в две колонки */
+.about-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-heading__eyebrow {
+  font-size: var(--label-large-size);
+  font-weight: var(--label-large-weight);
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.about-heading__eyebrow--accent {
+  color: var(--orange-400);
+}
+
+.about-heading__eyebrow--muted {
+  color: var(--text-tertiary);
+}
+
+.about-heading__title {
+  font-size: var(--display-l);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.about-heading__intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 40px; /* 56px от заголовка в макете: 16 (gap) + 40 */
+}
+
+.about-heading__tagline {
+  font-size: var(--label-large-size);
+  font-weight: var(--label-large-weight);
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.about-heading__text {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 01 Hero: оранжевый баннер ---------- */
+.about-banner {
+  display: flex;
+  justify-content: space-between;
+  gap: 36px;
+  height: 560px;
+  padding: 36px;
+  color: var(--text-inverse);
+  background: var(--accent-orange);
+}
+
+.about-banner__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-banner__tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.about-banner__tag,
+.about-banner__bottom {
+  font-size: var(--label-large-size);
+  font-weight: var(--label-large-weight);
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.about-banner__tag {
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+}
+
+.about-banner__image {
+  flex: 0 1 900px;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 02 Кто мы ---------- */
+.about-who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding-top: 24px;
+  padding-bottom: 96px;
+}
+
+.about-who__label {
+  font-size: var(--label-large-size);
+  font-weight: var(--label-large-weight);
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.about-who__lead {
+  font-size: var(--display-small-size);
+  line-height: var(--display-small-line-height);
+  letter-spacing: -0.03em;
+}
+
+/* Под заголовком — градиентная линия жёлтый → оранжевый → фиолетовый (Accent line) */
+.about-who__desc {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid;
+  border-image: linear-gradient(to right, var(--yellow-500), var(--accent-orange), var(--purple-500)) 1;
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+}
+
+/* ---------- 03 Цифры ---------- */
+.about-stats {
+  padding-top: 24px;
+  padding-bottom: 96px;
+}
+
+.about-stats__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 32px;
+  color: var(--text-inverse);
+  background: var(--background-inverse);
+}
+
+/* Число, под ним разделитель (48px сверху и снизу) */
+.about-stat__value {
+  padding-bottom: 48px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--mono-large-family);
+  font-size: var(--mono-large-size);
+  line-height: var(--mono-large-line-height);
+  letter-spacing: -0.08em;
+  color: var(--accent-orange);
+  white-space: nowrap;
+}
+
+.about-stat__label {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+}
+
+/* ---------- 04 История ---------- */
+.about-history {
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  padding: 120px var(--page-gutter) 96px;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* Три этапа над полосой — каждый над двумя годами */
+.timeline__milestones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--orange-400);
+  text-transform: uppercase;
+}
+
+.timeline__milestone {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 2px solid currentColor;
+}
+
+/* Полоса из шести цветных сегментов, слегка размытых (blur 2px), со скруглением 4px */
+.timeline__bar {
+  display: flex;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.timeline__bar span {
+  flex: 1;
+  filter: blur(2px);
+}
+
+.timeline__bar span:nth-child(1) { background: #bf4526; }
+.timeline__bar span:nth-child(2) { background: #e0542e; }
+.timeline__bar span:nth-child(3) { background: #cc990d; }
+.timeline__bar span:nth-child(4) { background: #fab500; }
+.timeline__bar span:nth-child(5) { background: #fac740; }
+.timeline__bar span:nth-child(6) { background: #8f1fc9; }
+
+.timeline__years {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.timeline__year {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timeline__year-title {
+  font-family: var(--mono-medium-family);
+  font-size: var(--mono-medium-size);
+  font-weight: 400;
+  line-height: var(--mono-medium-line-height);
+  letter-spacing: -0.06em;
+}
+
+.timeline__items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 21px;
+  font-size: 14px;
+  line-height: 1.2;
+  list-style: disc;
+}
+
+/* ---------- 05 Чем занимаемся ---------- */
+.about-services {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-top: 120px;
+  padding-bottom: 96px;
+}
+
+.about-services__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 360px;
+  padding: 24px 24px 32px;
+  color: var(--text-inverse);
+  background: var(--background-inverse);
+}
+
+.service-card__icon {
+  width: 48px;
+  height: 48px;
+}
+
+.service-card__title {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgb(183 183 183 / 0.35); /* border/strong, 35% */
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+}
+
+.service-card__text {
+  min-height: 88px;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+  opacity: 0.64;
+}
+
+/* ---------- Сертификаты: светлый вариант общего блока ---------- */
+/* Свечение обрезано границами секции, как фрейм в Figma: иначе оно заходит на карточки услуг выше */
+.certificates--light {
+  overflow: clip;
+  background: var(--background-primary);
+}
+
+.certificates--light::before {
+  background-image: url('../../assets/img/cert-gradient-orange.svg');
+}
+
+.certificates--light .certificates__panel {
+  color: var(--text-primary);
+  background: var(--background-primary);
+}
+
+.certificates--light .eyebrow {
+  color: var(--orange-600);
+}
+
+.certificates--light .section-heading__text {
+  color: var(--text-primary);
+}
+
+/* ---------- 06 Своя разработка ---------- */
+.about-tech {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 120px var(--page-gutter) clamp(64px, 7.7vw, 148px);
+}
+
+.about-tech__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tech-point {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--accent-orange);
+}
+
+.tech-point__number {
+  font-family: var(--mono-small-family);
+  font-size: var(--mono-small-size);
+  line-height: var(--mono-small-line-height);
+  letter-spacing: -0.03em;
+  color: var(--accent-orange);
+}
+
+.tech-point__title {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+}
+
+.tech-point__text {
+  font-size: var(--body-small-size);
+  line-height: var(--body-small-line-height);
+  letter-spacing: -0.03em;
+  color: var(--text-tertiary);
+}
+
+/* ---------- 07 Продукты (Figma: Product / Row, Default и Hover) ----------
+   Hover — тёмная строка со светлым текстом, смена мгновенная (CHANGE_TO без анимации) */
+.about-products {
+  padding: 48px 0 96px;
+}
+
+.product-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 48px var(--page-gutter-light);
+}
+
+/* Разделитель сверху (24% от цвета текста) — внутри отступов, как в макете */
+.product-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--page-gutter-light);
+  right: var(--page-gutter-light);
+  height: 1px;
+  background: var(--text-primary);
+  opacity: 0.24;
+}
+
+.product-row:hover {
+  color: var(--text-inverse);
+  background: var(--background-inverse);
+}
+
+.product-row:hover::before {
+  opacity: 0;
+}
+
+.product-row__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.product-row__title {
+  font-size: clamp(56px, 5.83vw, 112px);
+  font-weight: 500;
+  line-height: 0.93;
+  letter-spacing: -0.06em;
+}
+
+.product-row__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.product-row__tagline {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Вся строка кликабельна: ссылка растянута на неё */
+.product-row__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.product-row__image {
+  height: 248px;
+  background: var(--gray-300);
+}
+
+/* ---------- Ссылка «Узнать подробнее» на светлом фоне (Button / Link, вариант светлой темы) ---------- */
+[data-theme='light'] .product-row:not(:hover) .link {
+  color: rgb(18 18 18 / 0.35);
+}
+
+[data-theme='light'] .product-row:not(:hover) .link--arrow::after {
+  background-image: url('../../assets/img/icon-arrow-dark.svg');
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1280px) {
+  .about-stats__list,
+  .about-services__list,
+  .about-tech__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timeline__years {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+
+  .about-banner__image {
+    flex-basis: 60%;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-who,
+  .about-heading__intro,
+  .product-row {
+    grid-template-columns: 1fr;
+  }
+
+  .about-banner {
+    flex-direction: column-reverse;
+    height: auto;
+    padding: 20px;
+  }
+
+  .about-banner__image {
+    flex-basis: auto;
+    aspect-ratio: 900 / 488;
+    height: auto;
+  }
+
+  .about-banner__side {
+    gap: 32px;
+  }
+
+  /* Полосу и этапы на узком экране не показываем — они выровнены по шести колонкам */
+  .timeline__milestones,
+  .timeline__bar {
+    display: none;
+  }
+
+  .about-history,
+  .about-services,
+  .about-tech {
+    padding-top: 72px;
+    gap: 40px;
+  }
+
+  .about-heading__intro {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-stats__list,
+  .about-services__list,
+  .about-tech__list,
+  .timeline__years {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 0;
+  }
+
+  .about-stat__value {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+  }
+}

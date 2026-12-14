@@ -1,0 +1,2636 @@
+[
+  {
+    "Layout": {
+      "modes": {
+        "Value": {
+          "nav": {
+            "left-column": {
+              "$codeSyntax": {
+                "WEB": "var(--nav-left-column)"
+              },
+              "$scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "$type": "float",
+              "$value": 440
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Primitives": {
+      "modes": {
+        "Value": {
+          "Other": {
+            "White": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#f1f0ea"
+            },
+            "Black": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#121212"
+            }
+          },
+          "Green": {
+            "50": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#e8f7f7"
+            },
+            "100": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#ddf3f3"
+            },
+            "200": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#b8e6e5"
+            },
+            "300": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#1aafac"
+            },
+            "400": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#179e9b"
+            },
+            "500": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#158c8a"
+            },
+            "600": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#148381"
+            },
+            "700": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#106967"
+            },
+            "800": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#0c4f4d"
+            },
+            "900": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#093d3c"
+            }
+          },
+          "Gray": {
+            "0": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#e7e7e7"
+            },
+            "50": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#dbdbdb"
+            },
+            "100": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#d0d0d0"
+            },
+            "200": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#b7b7b7"
+            },
+            "300": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#a0a0a0"
+            },
+            "400": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#888888"
+            },
+            "500": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#717171"
+            },
+            "600": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#595959"
+            },
+            "700": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#414141"
+            },
+            "800": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#292929"
+            },
+            "900": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#1e1e1e"
+            },
+            "950": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#181818"
+            }
+          },
+          "Purple": {
+            "50": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#f3e7f7"
+            },
+            "100": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#dab3e6"
+            },
+            "200": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#c88eda"
+            },
+            "300": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#af5bc9"
+            },
+            "400": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#9f3bbf"
+            },
+            "500": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#870aaf"
+            },
+            "600": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#7b099f"
+            },
+            "700": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#60077c"
+            },
+            "800": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#4a0660"
+            },
+            "900": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#39044a"
+            }
+          },
+          "Orange": {
+            "50": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#feefeb"
+            },
+            "100": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#fde7e1"
+            },
+            "200": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#facec0"
+            },
+            "300": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#f06235"
+            },
+            "400": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#d85830"
+            },
+            "500": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#c04e2a"
+            },
+            "600": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#b44a28"
+            },
+            "700": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#903b20"
+            },
+            "800": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#6c2c18"
+            },
+            "900": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#542213"
+            }
+          },
+          "Yellow": {
+            "50": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#fff7e6"
+            },
+            "100": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#ffe7b0"
+            },
+            "200": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#ffdb8a"
+            },
+            "300": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#feca54"
+            },
+            "400": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#fec033"
+            },
+            "500": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#feb000"
+            },
+            "600": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#e7a000"
+            },
+            "700": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#b47d00"
+            },
+            "800": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#8c6100"
+            },
+            "900": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#6b4a00"
+            }
+          },
+          "Card": {
+            "Stroke": {
+              "$scopes": [
+                "ALL_SCOPES"
+              ],
+              "$type": "color",
+              "$value": "#3d3d3d"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Responsive": {
+      "modes": {
+        "Desktop": {
+          "Display": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.58}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 64
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.48}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 52
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.36}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 40
+              }
+            }
+          },
+          "Heading": {
+            "H1": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h1-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.36}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h1-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 40
+              }
+            },
+            "H2": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h2-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.30}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h2-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 36
+              }
+            },
+            "H3": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h3-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.24}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h3-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 28
+              }
+            }
+          },
+          "Title": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.22}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 28
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.16}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 20
+              }
+            }
+          },
+          "Body": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.18}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 28
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.16}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 24
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.14}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 20
+              }
+            }
+          },
+          "Label": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.14}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 20
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.12}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 16
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.11}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 16
+              }
+            }
+          },
+          "Mono": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.96}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 96
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.48}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 48
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.22}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 24
+              }
+            }
+          }
+        },
+        "Mobile": {
+          "Display": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.36}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 40
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.32}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 36
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.28}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 32
+              }
+            }
+          },
+          "Heading": {
+            "H1": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h1-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.28}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h1-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 32
+              }
+            },
+            "H2": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h2-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.24}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h2-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 28
+              }
+            },
+            "H3": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h3-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.20}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h3-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 24
+              }
+            }
+          },
+          "Title": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.18}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 24
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.16}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 20
+              }
+            }
+          },
+          "Body": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.16}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 24
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.14}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 20
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.13}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 20
+              }
+            }
+          },
+          "Label": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.14}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 20
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.12}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 16
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.11}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 16
+              }
+            }
+          },
+          "Mono": {
+            "Large": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-large-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.48}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-large-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 48
+              }
+            },
+            "Medium": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-medium-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.32}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-medium-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 32
+              }
+            },
+            "Small": {
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-small-size)"
+                },
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Size.20}"
+              },
+              "Line Height": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-small-line-height)"
+                },
+                "$scopes": [
+                  "LINE_HEIGHT"
+                ],
+                "$type": "float",
+                "$value": 24
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Theme": {
+      "modes": {
+        "Light": {
+          "background": {
+            "primary": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.White}"
+            },
+            "secondary": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.0}"
+            },
+            "card": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.White}"
+            },
+            "card-hover": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.0}"
+            },
+            "inverse": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.Black}"
+            }
+          },
+          "text": {
+            "primary": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.Black}"
+            },
+            "secondary": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.600}"
+            },
+            "tertiary": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.400}"
+            },
+            "disabled": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.300}"
+            },
+            "inverse": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.White}"
+            },
+            "on-brand": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.White}"
+            },
+            "link": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.400}"
+            }
+          },
+          "border": {
+            "default": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.0}"
+            },
+            "strong": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.200}"
+            },
+            "card": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.0}"
+            },
+            "focus": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.400}"
+            }
+          },
+          "brand": {
+            "primary": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.400}"
+            },
+            "primary-hover": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.500}"
+            },
+            "primary-pressed": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.700}"
+            },
+            "subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.50}"
+            },
+            "subtle-border": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.200}"
+            }
+          },
+          "accent": {
+            "yellow": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Yellow.500}"
+            },
+            "yellow-subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Yellow.50}"
+            },
+            "orange": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.300}"
+            },
+            "orange-hover": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.400}"
+            },
+            "orange-subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.50}"
+            },
+            "purple": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Purple.500}"
+            },
+            "purple-subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Purple.50}"
+            }
+          },
+          "status": {
+            "success": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.400}"
+            },
+            "warning": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Yellow.500}"
+            },
+            "error": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.500}"
+            }
+          }
+        },
+        "Dark": {
+          "background": {
+            "primary": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.Black}"
+            },
+            "secondary": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.900}"
+            },
+            "card": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.900}"
+            },
+            "card-hover": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.800}"
+            },
+            "inverse": {
+              "$scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.White}"
+            }
+          },
+          "text": {
+            "primary": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.White}"
+            },
+            "secondary": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.200}"
+            },
+            "tertiary": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.400}"
+            },
+            "disabled": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.600}"
+            },
+            "inverse": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.Black}"
+            },
+            "on-brand": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Other.White}"
+            },
+            "link": {
+              "$scopes": [
+                "TEXT_FILL"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.300}"
+            }
+          },
+          "border": {
+            "default": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.700}"
+            },
+            "strong": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Gray.500}"
+            },
+            "card": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Card.Stroke}"
+            },
+            "focus": {
+              "$scopes": [
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.300}"
+            }
+          },
+          "brand": {
+            "primary": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.300}"
+            },
+            "primary-hover": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.400}"
+            },
+            "primary-pressed": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.500}"
+            },
+            "subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.900}"
+            },
+            "subtle-border": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.700}"
+            }
+          },
+          "accent": {
+            "yellow": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Yellow.400}"
+            },
+            "yellow-subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Yellow.900}"
+            },
+            "orange": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.300}"
+            },
+            "orange-hover": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.200}"
+            },
+            "orange-subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.900}"
+            },
+            "purple": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Purple.300}"
+            },
+            "purple-subtle": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Purple.900}"
+            }
+          },
+          "status": {
+            "success": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Green.300}"
+            },
+            "warning": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Yellow.400}"
+            },
+            "error": {
+              "$scopes": [
+                "ALL_FILLS",
+                "STROKE_COLOR"
+              ],
+              "$type": "color",
+              "$libraryName": "",
+              "$collectionName": "Primitives",
+              "$value": "{Orange.300}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Typography": {
+      "modes": {
+        "Value": {
+          "Display": {
+            "Large": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-large-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-large-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-large-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Display.Large.Font Size}"
+              }
+            },
+            "Medium": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-medium-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-medium-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-medium-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Display.Medium.Font Size}"
+              }
+            },
+            "Small": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-small-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-small-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--display-small-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Display.Small.Font Size}"
+              }
+            }
+          },
+          "Heading": {
+            "H1": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h1-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h1-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Semibold}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h1-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Heading.H1.Font Size}"
+              }
+            },
+            "H2": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h2-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h2-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Semibold}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h2-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Heading.H2.Font Size}"
+              }
+            },
+            "H3": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h3-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h3-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Semibold}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--heading-h3-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Heading.H3.Font Size}"
+              }
+            }
+          },
+          "Title": {
+            "Large": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-large-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-large-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Medium}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-large-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Title.Large.Font Size}"
+              }
+            },
+            "Medium": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-medium-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-medium-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Medium}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--title-medium-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Title.Medium.Font Size}"
+              }
+            }
+          },
+          "Body": {
+            "Large": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-large-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-large-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-large-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Body.Large.Font Size}"
+              }
+            },
+            "Medium": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-medium-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-medium-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-medium-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Body.Medium.Font Size}"
+              }
+            },
+            "Small": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-small-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-small-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--body-small-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Body.Small.Font Size}"
+              }
+            }
+          },
+          "Label": {
+            "Large": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-large-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-large-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Medium}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-large-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Label.Large.Font Size}"
+              }
+            },
+            "Medium": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-medium-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-medium-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Medium}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-medium-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Label.Medium.Font Size}"
+              }
+            },
+            "Small": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-small-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Sans}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-small-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--label-small-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Label.Small.Font Size}"
+              }
+            }
+          },
+          "Mono": {
+            "Large": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-large-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Mono}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-large-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-large-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Mono.Large.Font Size}"
+              }
+            },
+            "Medium": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-medium-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Mono}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-medium-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-medium-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Mono.Medium.Font Size}"
+              }
+            },
+            "Small": {
+              "Font Family": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-small-family)"
+                },
+                "$scopes": [
+                  "FONT_FAMILY"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Family.Mono}"
+              },
+              "Font Weight": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-small-weight)"
+                },
+                "$scopes": [
+                  "FONT_STYLE"
+                ],
+                "$type": "string",
+                "$libraryName": "",
+                "$collectionName": "Typography Primitives",
+                "$value": "{Weight.Regular}"
+              },
+              "Font Size": {
+                "$codeSyntax": {
+                  "WEB": "var(--mono-small-size)"
+                },
+                "$scopes": [
+                  "FONT_SIZE"
+                ],
+                "$type": "float",
+                "$libraryName": "",
+                "$collectionName": "Responsive",
+                "$value": "{Mono.Small.Font Size}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "Typography Primitives": {
+      "modes": {
+        "Value": {
+          "Family": {
+            "Sans": {
+              "$codeSyntax": {
+                "WEB": "var(--font-family-sans)"
+              },
+              "$type": "string",
+              "$value": "Inter"
+            },
+            "Mono": {
+              "$codeSyntax": {
+                "WEB": "var(--font-family-mono)"
+              },
+              "$type": "string",
+              "$value": "JetBrains Mono"
+            }
+          },
+          "Weight": {
+            "Regular": {
+              "$codeSyntax": {
+                "WEB": "var(--font-weight-regular)"
+              },
+              "$type": "string",
+              "$value": "Regular"
+            },
+            "Medium": {
+              "$codeSyntax": {
+                "WEB": "var(--font-weight-medium)"
+              },
+              "$type": "string",
+              "$value": "Medium"
+            },
+            "Semibold": {
+              "$codeSyntax": {
+                "WEB": "var(--font-weight-semibold)"
+              },
+              "$type": "string",
+              "$value": "Semi Bold"
+            }
+          },
+          "Size": {
+            "11": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-11)"
+              },
+              "$type": "float",
+              "$value": 11
+            },
+            "12": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-12)"
+              },
+              "$type": "float",
+              "$value": 12
+            },
+            "13": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-13)"
+              },
+              "$type": "float",
+              "$value": 13
+            },
+            "14": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-14)"
+              },
+              "$type": "float",
+              "$value": 14
+            },
+            "16": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-16)"
+              },
+              "$type": "float",
+              "$value": 16
+            },
+            "18": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-18)"
+              },
+              "$type": "float",
+              "$value": 18
+            },
+            "20": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-20)"
+              },
+              "$type": "float",
+              "$value": 20
+            },
+            "22": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-22)"
+              },
+              "$type": "float",
+              "$value": 22
+            },
+            "24": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-24)"
+              },
+              "$type": "float",
+              "$value": 24
+            },
+            "28": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-28)"
+              },
+              "$type": "float",
+              "$value": 28
+            },
+            "30": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-30)"
+              },
+              "$type": "float",
+              "$value": 30
+            },
+            "32": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-32)"
+              },
+              "$type": "float",
+              "$value": 32
+            },
+            "36": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-36)"
+              },
+              "$type": "float",
+              "$value": 36
+            },
+            "48": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-48)"
+              },
+              "$type": "float",
+              "$value": 48
+            },
+            "58": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-58)"
+              },
+              "$type": "float",
+              "$value": 58
+            },
+            "96": {
+              "$codeSyntax": {
+                "WEB": "var(--font-size-96)"
+              },
+              "$type": "float",
+              "$value": 96
+            }
+          }
+        }
+      }
+    }
+  }
+]

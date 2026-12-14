@@ -1,0 +1,68 @@
+/* Светлые страницы каталогов (Figma: Integration Page 594:51388, Solution Page 594:51389) */
+
+/* ---------- Светлая страница ----------
+   Фон и текст светлой темы только у <main>: футер остаётся тёмным, как в макете */
+.page-light main {
+  color: var(--color-text-inverse);
+  background: var(--color-bg-light);
+}
+
+/* ---------- Hero светлой страницы: надпись, заголовок, подзаголовок и описание ---------- */
+.page-intro {
+  display: flex;
+  padding-inline: var(--page-gutter-light);
+  flex-direction: column;
+  padding-top: calc(var(--header-height) + clamp(48px, 6.25vw, 120px));
+  padding-bottom: clamp(48px, 5vw, 96px);
+}
+
+.page-intro__eyebrow {
+  margin-bottom: 16px;
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  color: var(--color-text-inverse-secondary);
+}
+
+.page-intro__title {
+  margin-bottom: 56px;
+  font-size: var(--display-l);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.page-intro__intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.page-intro__tagline {
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.page-intro__text {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 900px) {
+  .page-intro__intro {
+    grid-template-columns: 1fr;
+  }
+
+  .page-intro__title {
+    margin-bottom: 32px;
+  }
+}
+
+/* Дополнительный блок под описанием (Figma: отступ 56px) */
+.page-intro__extra {
+  margin-top: 56px;
+}

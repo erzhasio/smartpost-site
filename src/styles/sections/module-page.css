@@ -1,0 +1,483 @@
+/* ===== Страница модуля (Figma: Module Page / …) ===== */
+
+.breadcrumbs {
+  display: flex;
+  gap: 8px;
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  color: var(--color-text-tertiary);
+}
+
+.breadcrumbs__link::after {
+  content: '/';
+  margin-left: 8px;
+}
+
+.breadcrumbs__link:hover {
+  color: var(--color-text);
+}
+
+/* ---------- 01 Hero страницы модуля (Figma: Module Page / VMS → 01 Hero 705:54012) ----------
+   Хлебные крошки и крупный заголовок, ниже строка «тип модуля | описание» капсом.
+   Бирюзовая полоса-свечение за нижней частью блока уходит под видео. */
+.module-intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 6.25vw, 120px);
+  /* 240px от низа шапки, как в макете; снизу строка подписи (90px) сразу переходит в видео */
+  padding: calc(var(--header-height) + clamp(80px, 12.5vw, 240px)) clamp(16px, 1.56vw, 30px) 0;
+}
+
+.module-intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 294px;
+  left: 50%;
+  width: 2901px;
+  height: 689px;
+  transform: translateX(-50%);
+  background: url('../../assets/img/module-intro-gradient.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.module-intro__head {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Display/Large, 88px, SemiBold, межстрочный 64px (как в макете) */
+.module-intro__title {
+  font-size: clamp(44px, 4.6vw, 88px);
+  font-weight: 600;
+  line-height: var(--display-large-line-height);
+  letter-spacing: -0.04em;
+}
+
+.module-intro__sub {
+  display: flex;
+  gap: 32px;
+  min-height: 90px;
+  font-size: 14px;
+  line-height: normal;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.module-intro__kind {
+  flex: 0 0 293px;
+}
+
+.module-intro__text {
+  max-width: 594px;
+}
+
+/* Видео 1920×1000 во всю ширину; поверх свечения hero */
+.module-video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1920 / 1000;
+  background: #1b2626;
+}
+
+/* Кнопка Play: круг 68px, белый 30%, треугольник белый */
+.module-video__play {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.module-video__play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent #fff;
+  transform: translate(-35%, -50%);
+}
+
+@media (max-width: 900px) {
+  .module-intro__title {
+    line-height: 1.05;
+  }
+
+  .module-intro {
+    padding-bottom: 48px;
+  }
+
+  .module-intro__sub {
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  .module-intro__kind {
+    flex-basis: auto;
+  }
+
+  .module-intro::before {
+    top: auto;
+    bottom: -300px;
+  }
+
+  .module-video {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ---------- Ключевые преимущества: sticky-секция на 3 экрана ---------- */
+.usp {
+  height: calc(var(--usp-steps, 3) * 100vh);
+}
+
+/* Figma: 02 Ключевые преимущества (sticky) 705:54023 — экран высотой 100vh, отступы 148px сверху и снизу:
+   шкала шагов и под ней (60px) текст с картинкой — от верхнего отступа, внизу бирюзовое свечение */
+.usp__sticky {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: clip; /* свечение не выходит за экран блока */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 60px;
+  height: 100vh;
+  padding-block: min(148px, 13.7vh);
+}
+
+.usp__sticky::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -458px;
+  width: 2901px;
+  height: 689px;
+  transform: translateX(-50%);
+  background: url('../../assets/img/module-intro-gradient.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Прогресс: [01] ———— 02 — 03 */
+.usp__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(760px, 100%);
+}
+
+.usp__label {
+  font-family: var(--font-mono);
+  font-size: clamp(32px, 2.5vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+  transition:
+    color var(--transition),
+    opacity var(--transition);
+}
+
+.usp__label:hover {
+  opacity: 0.8;
+}
+
+.usp__label.is-active {
+  color: var(--color-brand);
+  opacity: 1;
+}
+
+.usp__label.is-active::before {
+  content: '[';
+}
+
+.usp__label.is-active::after {
+  content: ']';
+}
+
+.usp__line {
+  flex: 0 0 24px;
+  height: 1px;
+  background: var(--color-border-default);
+  opacity: 0.5;
+  transition: flex-grow 0.3s ease;
+}
+
+/* Длинная линия-прогресс идёт сразу за активной меткой */
+.usp__label.is-active + .usp__line {
+  flex-grow: 1;
+  opacity: 1;
+}
+
+/* После последней метки линия видна, только когда активен последний шаг */
+.usp__line:last-child {
+  display: none;
+}
+
+.usp__label.is-active + .usp__line:last-child {
+  display: block;
+}
+
+/* Шаги лежат в одной ячейке и сменяются плавно (fade 0.3 с) */
+.usp__steps {
+  display: grid;
+}
+
+.usp-step {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;
+  gap: clamp(40px, 8.9vw, 170px);
+  align-items: start;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+
+.usp-step.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.usp-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.usp-step__title {
+  font-size: var(--display-m);
+  line-height: 1.083;
+  letter-spacing: -0.03em;
+}
+
+.usp-step__desc {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  color: var(--color-text-secondary);
+}
+
+/* Место под иллюстрацию шага */
+.usp-step__image {
+  height: clamp(280px, 25vw, 480px);
+  background: #292929;
+}
+
+/* На телефоне — 3 блока подряд без sticky (по описанию компонента) */
+@media (max-width: 900px) {
+  .usp {
+    height: auto;
+    padding-block: 64px;
+  }
+
+  .usp__sticky {
+    position: static;
+    height: auto;
+    padding-block: 0;
+    overflow: visible;
+  }
+
+  .usp__sticky::before {
+    content: none;
+  }
+
+  .usp__progress {
+    display: none;
+  }
+
+  .usp__steps {
+    gap: 56px;
+  }
+
+  .usp-step {
+    grid-area: auto;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- Для кого ---------- */
+.objects {
+  padding: var(--section-gap) 0 clamp(64px, 5vw, 96px);
+}
+
+/* Заголовок в две колонки: надпись слева, заголовок справа */
+.split-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: clamp(40px, 4.2vw, 80px);
+}
+
+.split-heading__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.objects__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Card / Object */
+.object-card {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition);
+}
+
+/* Card / Object — Variant2 = Hover (Figma 556:44969) */
+.object-card:hover {
+  border-color: var(--color-brand);
+  background: var(--gradient-card-hover);
+}
+
+/* Размер в CSS, а не только в атрибутах img — чтобы иконка масштабировалась на экранах шире 1920 */
+.object-card__icon {
+  width: 48px;
+  height: 48px;
+}
+
+.object-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  letter-spacing: -0.02em;
+}
+
+.object-card__title {
+  font-size: var(--heading-h3-size);
+  font-weight: 600;
+  line-height: var(--heading-h3-line-height);
+}
+
+.object-card__text {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Связанные модули ---------- */
+.related__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Card / Related module */
+.related-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  height: 440px;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition);
+}
+
+.related-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.related-card__title {
+  font-size: var(--heading-h2-size);
+  font-weight: 600;
+  line-height: var(--heading-h2-line-height);
+  letter-spacing: -0.02em;
+}
+
+.related-card__arrow {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 50%;
+  background: url('../../assets/img/icon-arrow-card.svg') center / 20px no-repeat;
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.related-card__image {
+  width: 160px;
+  height: 120px;
+  background: #292929;
+}
+
+.related-card__text {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  color: var(--color-text-secondary);
+  opacity: 0.6;
+  transition:
+    color var(--transition),
+    opacity var(--transition);
+}
+
+/* Hover (Figma 393:24298): рамка и текст яркие, стрелка поворачивается ↗ */
+.related-card:hover {
+  border-color: var(--color-brand);
+  background: var(--gradient-card-hover);
+}
+
+.related-card:hover .related-card__arrow {
+  border-color: var(--color-brand);
+  background-image: url('../../assets/img/icon-arrow-card-hover.svg');
+  transform: rotate(-45deg);
+}
+
+.related-card:hover .related-card__text {
+  color: var(--color-text);
+  opacity: 1;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1280px) {
+  .objects__list,
+  .related__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .split-heading {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+
+  .objects__list,
+  .related__list {
+    grid-template-columns: 1fr;
+  }
+
+  .related-card {
+    height: 320px;
+  }
+}

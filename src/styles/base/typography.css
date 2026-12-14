@@ -1,0 +1,46 @@
+body {
+  font-family: var(--font-base);
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  /* clip, а не hidden: не ломает position: sticky у шапки */
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+
+.display-l {
+  font-size: var(--display-l);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.display-m {
+  font-size: var(--display-m);
+  line-height: 1.083;
+  letter-spacing: -0.03em;
+}
+
+.display-s {
+  font-size: var(--display-s);
+  line-height: 1.11;
+  letter-spacing: -0.03em;
+}
+
+/* Маленькая бирюзовая надпись над заголовком */
+.eyebrow {
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+  color: var(--color-brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}

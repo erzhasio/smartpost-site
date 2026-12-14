@@ -1,0 +1,62 @@
+/* Accordion Item — нативный <details>, работает без JS */
+.accordion {
+  border-top: 1px solid var(--color-border);
+  padding: 24px 40px;
+}
+
+.accordion__summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--title-medium-size);
+  font-weight: 500;
+  line-height: var(--title-medium-line-height);
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion__summary::before {
+  content: '';
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--color-brand) url('../../assets/img/icon-plus.svg') center / 20px no-repeat;
+  transition: background-color var(--transition);
+}
+
+.accordion[open] > .accordion__summary::before {
+  background-color: var(--color-text);
+  background-image: url('../../assets/img/icon-minus.svg');
+}
+
+/* Плавное раскрытие там, где браузер это умеет (Chrome 131+); в остальных — мгновенно */
+@supports selector(::details-content) {
+  .accordion {
+    interpolate-size: allow-keywords;
+  }
+
+  .accordion::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+
+  .accordion[open]::details-content {
+    height: auto;
+  }
+}
+
+.accordion__body {
+  padding: 12px 80px 0 32px;
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,40 @@
+/* Таб-«пилюля» (блок модулей) */
+.pill-tab {
+  flex-shrink: 0;
+  padding: 14px 32px;
+  font-size: var(--title-medium-size);
+  font-weight: 500;
+  line-height: var(--title-medium-line-height);
+  white-space: nowrap;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: 4px;
+}
+
+/* У компонента Tab в макете только Default и Active — hover-варианта нет */
+.pill-tab[aria-selected='true'] {
+  background: var(--color-brand);
+}
+
+/* Таб с линией снизу (блок интеграций) */
+.line-tab {
+  flex-shrink: 0;
+  padding-bottom: 14px;
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+
+/* Integration / Tab — на hover выглядит как Active (Figma 253:1553) */
+.line-tab:hover,
+.line-tab[aria-selected='true'] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-brand);
+}

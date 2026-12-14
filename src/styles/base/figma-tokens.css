@@ -1,0 +1,271 @@
+/* ВНИМАНИЕ: файл собран автоматически из design/figma-tokens.json (экспорт переменных Figma).
+   Руками не править: поменяйте переменные в Figma, сделайте экспорт и запустите npm run tokens.
+   Свои токены сайта (отступы, производные значения) — в tokens.css. */
+
+:root {
+  /* Layout */
+  --nav-left-column: 440px;
+
+  /* Primitives */
+  --other-white: #f1f0ea;
+  --other-black: #121212;
+  --green-50: #e8f7f7;
+  --green-100: #ddf3f3;
+  --green-200: #b8e6e5;
+  --green-300: #1aafac;
+  --green-400: #179e9b;
+  --green-500: #158c8a;
+  --green-600: #148381;
+  --green-700: #106967;
+  --green-800: #0c4f4d;
+  --green-900: #093d3c;
+  --gray-0: #e7e7e7;
+  --gray-50: #dbdbdb;
+  --gray-100: #d0d0d0;
+  --gray-200: #b7b7b7;
+  --gray-300: #a0a0a0;
+  --gray-400: #888888;
+  --gray-500: #717171;
+  --gray-600: #595959;
+  --gray-700: #414141;
+  --gray-800: #292929;
+  --gray-900: #1e1e1e;
+  --gray-950: #181818;
+  --purple-50: #f3e7f7;
+  --purple-100: #dab3e6;
+  --purple-200: #c88eda;
+  --purple-300: #af5bc9;
+  --purple-400: #9f3bbf;
+  --purple-500: #870aaf;
+  --purple-600: #7b099f;
+  --purple-700: #60077c;
+  --purple-800: #4a0660;
+  --purple-900: #39044a;
+  --orange-50: #feefeb;
+  --orange-100: #fde7e1;
+  --orange-200: #facec0;
+  --orange-300: #f06235;
+  --orange-400: #d85830;
+  --orange-500: #c04e2a;
+  --orange-600: #b44a28;
+  --orange-700: #903b20;
+  --orange-800: #6c2c18;
+  --orange-900: #542213;
+  --yellow-50: #fff7e6;
+  --yellow-100: #ffe7b0;
+  --yellow-200: #ffdb8a;
+  --yellow-300: #feca54;
+  --yellow-400: #fec033;
+  --yellow-500: #feb000;
+  --yellow-600: #e7a000;
+  --yellow-700: #b47d00;
+  --yellow-800: #8c6100;
+  --yellow-900: #6b4a00;
+  --card-stroke: #3d3d3d;
+
+  /* Responsive — Desktop */
+  --display-large-size: var(--font-size-58);
+  --display-large-line-height: 64px;
+  --display-medium-size: var(--font-size-48);
+  --display-medium-line-height: 52px;
+  --display-small-size: var(--font-size-36);
+  --display-small-line-height: 40px;
+  --heading-h1-size: var(--font-size-36);
+  --heading-h1-line-height: 40px;
+  --heading-h2-size: var(--font-size-30);
+  --heading-h2-line-height: 36px;
+  --heading-h3-size: var(--font-size-24);
+  --heading-h3-line-height: 28px;
+  --title-large-size: var(--font-size-22);
+  --title-large-line-height: 28px;
+  --title-medium-size: var(--font-size-16);
+  --title-medium-line-height: 20px;
+  --body-large-size: var(--font-size-18);
+  --body-large-line-height: 28px;
+  --body-medium-size: var(--font-size-16);
+  --body-medium-line-height: 24px;
+  --body-small-size: var(--font-size-14);
+  --body-small-line-height: 20px;
+  --label-large-size: var(--font-size-14);
+  --label-large-line-height: 20px;
+  --label-medium-size: var(--font-size-12);
+  --label-medium-line-height: 16px;
+  --label-small-size: var(--font-size-11);
+  --label-small-line-height: 16px;
+  --mono-large-size: var(--font-size-96);
+  --mono-large-line-height: 96px;
+  --mono-medium-size: var(--font-size-48);
+  --mono-medium-line-height: 48px;
+  --mono-small-size: var(--font-size-22);
+  --mono-small-line-height: 24px;
+
+  /* Typography */
+  --display-large-family: var(--font-family-sans);
+  --display-large-weight: var(--font-weight-regular);
+  --display-medium-family: var(--font-family-sans);
+  --display-medium-weight: var(--font-weight-regular);
+  --display-small-family: var(--font-family-sans);
+  --display-small-weight: var(--font-weight-regular);
+  --heading-h1-family: var(--font-family-sans);
+  --heading-h1-weight: var(--font-weight-semibold);
+  --heading-h2-family: var(--font-family-sans);
+  --heading-h2-weight: var(--font-weight-semibold);
+  --heading-h3-family: var(--font-family-sans);
+  --heading-h3-weight: var(--font-weight-semibold);
+  --title-large-family: var(--font-family-sans);
+  --title-large-weight: var(--font-weight-medium);
+  --title-medium-family: var(--font-family-sans);
+  --title-medium-weight: var(--font-weight-medium);
+  --body-large-family: var(--font-family-sans);
+  --body-large-weight: var(--font-weight-regular);
+  --body-medium-family: var(--font-family-sans);
+  --body-medium-weight: var(--font-weight-regular);
+  --body-small-family: var(--font-family-sans);
+  --body-small-weight: var(--font-weight-regular);
+  --label-large-family: var(--font-family-sans);
+  --label-large-weight: var(--font-weight-medium);
+  --label-medium-family: var(--font-family-sans);
+  --label-medium-weight: var(--font-weight-medium);
+  --label-small-family: var(--font-family-sans);
+  --label-small-weight: var(--font-weight-regular);
+  --mono-large-family: var(--font-family-mono);
+  --mono-large-weight: var(--font-weight-regular);
+  --mono-medium-family: var(--font-family-mono);
+  --mono-medium-weight: var(--font-weight-regular);
+  --mono-small-family: var(--font-family-mono);
+  --mono-small-weight: var(--font-weight-regular);
+
+  /* Typography Primitives */
+  --font-family-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-size-11: 11px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-22: 22px;
+  --font-size-24: 24px;
+  --font-size-28: 28px;
+  --font-size-30: 30px;
+  --font-size-32: 32px;
+  --font-size-36: 36px;
+  --font-size-48: 48px;
+  --font-size-58: 58px;
+  --font-size-96: 96px;
+}
+
+/* Theme — Dark */
+:root,
+[data-theme="dark"] {
+  --background-primary: var(--other-black);
+  --background-secondary: var(--gray-900);
+  --background-card: var(--gray-900);
+  --background-card-hover: var(--gray-800);
+  --background-inverse: var(--other-white);
+  --text-primary: var(--other-white);
+  --text-secondary: var(--gray-200);
+  --text-tertiary: var(--gray-400);
+  --text-disabled: var(--gray-600);
+  --text-inverse: var(--other-black);
+  --text-on-brand: var(--other-white);
+  --text-link: var(--green-300);
+  --border-default: var(--gray-700);
+  --border-strong: var(--gray-500);
+  --border-card: var(--card-stroke);
+  --border-focus: var(--green-300);
+  --brand-primary: var(--green-300);
+  --brand-primary-hover: var(--green-400);
+  --brand-primary-pressed: var(--green-500);
+  --brand-subtle: var(--green-900);
+  --brand-subtle-border: var(--green-700);
+  --accent-yellow: var(--yellow-400);
+  --accent-yellow-subtle: var(--yellow-900);
+  --accent-orange: var(--orange-300);
+  --accent-orange-hover: var(--orange-200);
+  --accent-orange-subtle: var(--orange-900);
+  --accent-purple: var(--purple-300);
+  --accent-purple-subtle: var(--purple-900);
+  --status-success: var(--green-300);
+  --status-warning: var(--yellow-400);
+  --status-error: var(--orange-300);
+}
+
+/* Theme — Light */
+[data-theme="light"] {
+  --background-primary: var(--other-white);
+  --background-secondary: var(--gray-0);
+  --background-card: var(--other-white);
+  --background-card-hover: var(--gray-0);
+  --background-inverse: var(--other-black);
+  --text-primary: var(--other-black);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-400);
+  --text-disabled: var(--gray-300);
+  --text-inverse: var(--other-white);
+  --text-on-brand: var(--other-white);
+  --text-link: var(--green-400);
+  --border-default: var(--gray-0);
+  --border-strong: var(--gray-200);
+  --border-card: var(--gray-0);
+  --border-focus: var(--green-400);
+  --brand-primary: var(--green-400);
+  --brand-primary-hover: var(--green-500);
+  --brand-primary-pressed: var(--green-700);
+  --brand-subtle: var(--green-50);
+  --brand-subtle-border: var(--green-200);
+  --accent-yellow: var(--yellow-500);
+  --accent-yellow-subtle: var(--yellow-50);
+  --accent-orange: var(--orange-300);
+  --accent-orange-hover: var(--orange-400);
+  --accent-orange-subtle: var(--orange-50);
+  --accent-purple: var(--purple-500);
+  --accent-purple-subtle: var(--purple-50);
+  --status-success: var(--green-400);
+  --status-warning: var(--yellow-500);
+  --status-error: var(--orange-500);
+}
+
+/* Responsive — Mobile */
+@media (max-width: 767px) {
+  :root {
+    --display-large-size: var(--font-size-36);
+    --display-large-line-height: 40px;
+    --display-medium-size: var(--font-size-32);
+    --display-medium-line-height: 36px;
+    --display-small-size: var(--font-size-28);
+    --display-small-line-height: 32px;
+    --heading-h1-size: var(--font-size-28);
+    --heading-h1-line-height: 32px;
+    --heading-h2-size: var(--font-size-24);
+    --heading-h2-line-height: 28px;
+    --heading-h3-size: var(--font-size-20);
+    --heading-h3-line-height: 24px;
+    --title-large-size: var(--font-size-18);
+    --title-large-line-height: 24px;
+    --title-medium-size: var(--font-size-16);
+    --title-medium-line-height: 20px;
+    --body-large-size: var(--font-size-16);
+    --body-large-line-height: 24px;
+    --body-medium-size: var(--font-size-14);
+    --body-medium-line-height: 20px;
+    --body-small-size: var(--font-size-13);
+    --body-small-line-height: 20px;
+    --label-large-size: var(--font-size-14);
+    --label-large-line-height: 20px;
+    --label-medium-size: var(--font-size-12);
+    --label-medium-line-height: 16px;
+    --label-small-size: var(--font-size-11);
+    --label-small-line-height: 16px;
+    --mono-large-size: var(--font-size-48);
+    --mono-large-line-height: 48px;
+    --mono-medium-size: var(--font-size-32);
+    --mono-medium-line-height: 32px;
+    --mono-small-size: var(--font-size-20);
+    --mono-small-line-height: 24px;
+  }
+}

@@ -1,0 +1,114 @@
+/* Поле ввода с подчёркиванием */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field__label {
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  letter-spacing: -0.01em;
+}
+
+.field__required {
+  margin-left: 2px;
+  color: var(--color-brand);
+}
+
+.field__input {
+  width: 100%;
+  padding: 4px 0 14px;
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  resize: vertical;
+  transition: border-color var(--transition);
+}
+
+.field__input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.field__input:focus {
+  outline: none;
+  border-bottom-color: var(--color-brand);
+}
+
+.field__input[aria-invalid='true'] {
+  border-bottom-color: var(--color-map-accent);
+}
+
+/* Светлый вариант формы — в выезжающей панели (цвета светлой темы из макета) */
+.request-form--light {
+  color: #121212;
+}
+
+.request-form--light .field__required,
+.request-form--light .checkbox__input:checked + .checkbox__box {
+  color: #179e9b;
+}
+
+.request-form--light .field__input,
+.request-form--light .checkbox,
+.request-form--light .checkbox__box {
+  border-color: #b7b7b7;
+}
+
+.request-form--light .field__input:focus {
+  border-bottom-color: #179e9b;
+}
+
+.request-form--light .checkbox__input:checked + .checkbox__box {
+  border-color: #179e9b;
+  background-color: #179e9b;
+}
+
+.request-form--light .request-form__status {
+  color: #595959;
+}
+
+.request-form--light .button:not(:hover) {
+  background: #179e9b;
+}
+
+/* Чекбокс согласия */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  font-size: var(--label-large-size);
+  font-weight: 500;
+  line-height: var(--label-large-line-height);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+}
+
+.checkbox__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox__box {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-border-strong);
+}
+
+.checkbox__input:checked + .checkbox__box {
+  border-color: var(--color-brand);
+  background: var(--color-brand) url('../../assets/img/icon-check.svg') center / 20px no-repeat;
+}
+
+.checkbox__input:focus-visible + .checkbox__box {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}

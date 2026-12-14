@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="88.9778" height="88.9778" viewBox="0 0 88.9778 88.9778" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-3.55911" y="-3.55911" width="96.096" height="96.096"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.78px);clip-path:url(#bgblur_0_0_23_clip_path);height:100%;width:100%"></div></foreignObject><g id="Container 01" data-figma-bg-blur-radius="3.55911">
+<rect x="24.9142" y="24.4689" width="39.1502" height="39.1502" rx="19.5751" fill="white" fill-opacity="0.12"/>
+<rect x="24.9142" y="24.4689" width="39.1502" height="39.1502" rx="19.5751" stroke="#F06235" stroke-width="1.77956"/>
+<circle id="Dot center" cx="44.4893" cy="44.0441" r="8.008" fill="#F06235"/>
+<circle id="Dot halo" cx="44.4889" cy="44.4889" r="44.044" stroke-width="0.889778" stroke="#F06235" stroke-opacity="0.5"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_23_clip_path" transform="translate(3.55911 3.55911)"><rect x="24.9142" y="24.4689" width="39.1502" height="39.1502" rx="19.5751"/>
+</clipPath></defs>
+</svg>

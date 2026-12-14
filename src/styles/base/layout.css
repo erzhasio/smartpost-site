@@ -1,0 +1,51 @@
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.section {
+  padding-block: clamp(64px, 5vw, 96px);
+}
+
+/* Заголовочный блок секции: надпись + заголовок + подзаголовок */
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.section-heading--center {
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.section-heading__text {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  color: var(--color-text-secondary);
+}
+
+/* Общая бирюзовая подсветка за группой секций */
+.glow-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-wrap::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 72%;
+  width: 140%;
+  height: 520px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(26 175 172 / 0.45) 0%, rgb(9 61 60 / 0.2) 45%, transparent 75%);
+  pointer-events: none;
+}

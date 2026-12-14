@@ -1,0 +1,161 @@
+.certificates {
+  position: relative;
+  isolation: isolate;
+  padding: 80px var(--page-gutter) 0;
+}
+
+/* Бирюзовое свечение над панелью */
+.certificates::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -710px;
+  width: 3403px;
+  height: 1603px;
+  transform: translateX(-50%) scaleY(-1);
+  background: url('../../assets/img/cert-gradient.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.certificates__panel {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: clamp(32px, 4.2vw, 80px);
+  overflow: hidden;
+  background: radial-gradient(114% 75% at 50% 0%, #292929 0%, #1e1e1e 50%, #121212 100%);
+}
+
+.certificates__panel .section-heading {
+  margin-bottom: 48px;
+}
+
+/* Сцена с карточками в изометрии */
+.certificates__stage {
+  position: relative;
+  color: var(--text-primary); /* data-theme="dark" в разметке: светлый текст на тёмных карточках */
+  height: 773px;
+  margin: 0 calc(clamp(32px, 4.2vw, 80px) * -1) 48px;
+}
+
+.cert-card {
+  position: absolute;
+  z-index: calc(5 - var(--i));
+  /* --x задаёт скрипт cert-stack.js по вариантам из макета */
+  left: calc(50% + var(--x, (var(--i) - 2) * 250px));
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 500px;
+  height: 650px;
+  padding: 40px 40px 24px;
+  transform: translate(-50%, -50%) rotateX(-30deg) rotateY(-50deg);
+  transition:
+    left 0.4s ease,
+    transform 0.4s ease;
+}
+
+.cert-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -15.38% -20%;
+  background: url('../../assets/img/cert-card.svg') center / 100% 100% no-repeat;
+}
+
+/* Активная карточка (Figma: Block / Certificates, Active=N) — плоская, бирюзовая */
+.cert-card.is-active {
+  z-index: 10;
+  transform: translate(-50%, -50%);
+}
+
+.cert-card.is-active::before {
+  inset: 0;
+  background-image: url('../../assets/img/cert-card-active.svg');
+}
+
+.cert-card.is-active .cert-card__image {
+  aspect-ratio: 248 / 348;
+}
+
+.cert-card.is-active .cert-card__specs dt {
+  border-top-color: var(--color-text);
+}
+
+.cert-card.is-active .cert-card__specs dd {
+  color: var(--color-text);
+}
+
+.cert-card__title {
+  font-size: var(--heading-h3-size);
+  font-weight: 600;
+  line-height: var(--heading-h3-line-height);
+  letter-spacing: -0.02em;
+}
+
+.cert-card__image {
+  flex: 1;
+  min-height: 0;
+  align-self: center;
+  aspect-ratio: 214 / 300;
+  object-fit: cover;
+  box-shadow:
+    -4px 8px 8px rgb(0 0 0 / 0.1),
+    -12px 20px 60px 8px rgb(0 0 0 / 0.25);
+}
+
+.cert-card__specs dt {
+  padding-top: 12px;
+  font-size: var(--label-medium-size);
+  font-weight: 500;
+  line-height: var(--label-medium-line-height);
+  text-transform: uppercase;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.cert-card__specs dd {
+  padding: 4px 0 12px;
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+  color: var(--color-text-secondary);
+}
+
+/* На планшетах и телефонах — плоская горизонтальная лента */
+@media (max-width: 1100px) {
+  .certificates__stage {
+    display: flex;
+    gap: 16px;
+    height: auto;
+    margin: 0 0 40px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .cert-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: 0 0 min(320px, 80vw);
+    height: 520px;
+    padding: 24px;
+    transform: none;
+    background: var(--color-surface);
+    scroll-snap-align: start;
+  }
+
+  .cert-card.is-active {
+    transform: none;
+  }
+
+  .cert-card::before {
+    display: none;
+  }
+
+  .cert-card__title {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
