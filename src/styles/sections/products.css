@@ -1,3 +1,11 @@
+.products {
+  padding-bottom: var(--section-gap);
+}
+
+.products .section-heading {
+  margin-bottom: 48px;
+}
+
 .products__list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -9,7 +17,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 40px 40px 32px;
+  min-height: 641px;
+  padding: 23px; /* 24px вместе с рамкой */
   background: var(--color-surface);
   /* прозрачная рамка заранее — чтобы на hover карточка не «прыгала» */
   border: 1px solid transparent;
@@ -27,11 +36,11 @@
 }
 
 .product-card__image {
-  align-self: center;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  max-width: 488px;
-  height: auto;
-  margin-bottom: 48px;
+  object-fit: contain;
+  margin-bottom: 24px;
 }
 
 .product-card__body {
@@ -67,6 +76,7 @@
 
 @media (max-width: 600px) {
   .product-card {
+    min-height: 560px;
     padding: 24px 20px;
   }
 }

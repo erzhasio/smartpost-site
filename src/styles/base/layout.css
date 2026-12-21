@@ -24,6 +24,33 @@
   text-align: center;
 }
 
+/* Надпись слева, заголовок и подзаголовок — в правой половине (Figma: Heading → Eyebrow col / Title col) */
+.section-heading--split {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 56px;
+}
+
+.section-heading--split > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.section-heading__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .section-heading--split {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+}
+
 .section-heading__text {
   font-size: var(--body-large-size);
   line-height: var(--body-large-line-height);
@@ -31,7 +58,7 @@
   color: var(--color-text-secondary);
 }
 
-/* Общая бирюзовая подсветка за группой секций */
+/* Общая бирюзовая подсветка за интеграцией и продуктами (Figma: 316:12363) — за карточками продуктов */
 .glow-wrap {
   position: relative;
   isolation: isolate;
@@ -42,10 +69,17 @@
   position: absolute;
   z-index: -1;
   left: 50%;
-  top: 72%;
-  width: 140%;
-  height: 520px;
+  top: calc(50% + 485px);
+  width: 3403px;
+  height: 1185px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(50% 50% at 50% 50%, rgb(26 175 172 / 0.45) 0%, rgb(9 61 60 / 0.2) 45%, transparent 75%);
+  background: url('../../assets/img/products-glow.svg') center / 100% 100% no-repeat;
   pointer-events: none;
+}
+
+/* Карточки продуктов в одну колонку — центр свечения считаем от высоты группы */
+@media (max-width: 1100px) {
+  .glow-wrap::before {
+    top: 55%;
+  }
 }

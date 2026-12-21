@@ -1,5 +1,6 @@
 .projects {
-  padding-block: var(--section-gap);
+  padding-top: clamp(96px, 10.4vw, 200px);
+  padding-bottom: var(--section-gap);
 }
 
 .projects__container {
@@ -11,13 +12,13 @@
   gap: 98px;
 }
 
-/* Огромная надпись SMART POST над секцией */
+/* Огромная надпись SMART PASS за заголовком секции */
 .projects__wordmark {
   position: absolute;
   z-index: -1;
   left: 50%;
-  bottom: calc(100% + 32px);
-  width: min(1760px, calc(100% - var(--page-gutter) * 2));
+  bottom: calc(100% - 25px);
+  width: min(1768px, calc(100% - var(--page-gutter) * 2 + 8px));
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -36,20 +37,20 @@
 .projects__heading {
   align-self: stretch;
   gap: 10px;
-  margin-bottom: -56px;
+  margin-bottom: -154px; /* карта начинается рядом с заголовком, а не под ним */
 }
 
 /* Линейка-шкала за картой (штрихи генерирует JS) */
 .projects__ruler {
   position: absolute;
   z-index: -1;
-  left: 50%;
-  top: 102px;
+  inset: 98px 0 auto;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 40px;
   height: 80px;
-  transform: translateX(-50%);
+  overflow: hidden; /* шкала идёт от края до края экрана */
 }
 
 .projects__ruler span {
@@ -80,26 +81,32 @@
   height: 100%;
 }
 
-/* Подсветка области — стиль «Region outline 16» из макета:
-   заливка #C04E2A 20% и обводка #F06235 */
+/* Лёгкая светлая заливка областей (в Figma — зерно Noise 12%, у части областей 20%).
+   Подсветка — стиль «Region outline 16»: заливка #C04E2A 20% поверх светлой и обводка #F06235 */
 .map__region {
-  fill: #c04e2a;
-  fill-opacity: 0;
+  fill: #fff;
+  fill-opacity: 0.05;
   stroke: var(--color-map-accent);
   stroke-width: 1.78;
   stroke-opacity: 0;
-  cursor: pointer;
   transition:
+    fill var(--transition),
     fill-opacity var(--transition),
     stroke-opacity var(--transition);
 }
 
-.map__region:hover {
-  fill-opacity: 0.2;
+.map__region--bright {
+  fill-opacity: 0.09;
+}
+
+/* is-active — область проекта, на название которого навели */
+.map__region.is-active {
+  fill: #cb6c4e; /* #C04E2A 20% + белый 5% */
+  fill-opacity: 0.24;
   stroke-opacity: 1;
 }
 
-/* Точки и подписи не перехватывают мышь — наведение доходит до области под ними */
+/* Мышь ловят только названия проектов: рамки соседних городов не перекрывают их */
 .map__points {
   pointer-events: none;
 }
@@ -151,18 +158,18 @@
   gap: 0.274cqw;
 }
 
-.map-point__tags--row {
+.map-point--row .map-point__tags {
   flex-wrap: nowrap;
   gap: 0.55cqw;
 }
 
-.map-point__tags--column {
+.map-point--column .map-point__tags {
   flex-direction: column;
   align-items: flex-start;
 }
 
-.map-point__tags span {
-  padding: 0.41cqw 0.55cqw;
+.map-point__tag {
+  padding: 0.21cqw 0.47cqw; /* высота метки 20px при карте 1300px */
   font-size: 0.958cqw;
   font-weight: 500;
   line-height: 1;
@@ -173,6 +180,19 @@
   border-radius: 100px;
   box-shadow: 0 0.41cqw 0.27cqw rgb(0 0 0 / 0.15);
   backdrop-filter: blur(2px);
+  pointer-events: auto;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+/* Наведение на название проекта (Figma: Client в городе Семей) */
+.map-point__tag.is-active {
+  color: #000;
+  background: var(--orange-400);
+  border-color: var(--orange-400);
+  outline: none;
 }
 
 /* Астана: точка крупнее, подписи слева от точки */
@@ -203,35 +223,88 @@
   }
 }
 
-/* ---------- Кейс под картой ---------- */
-.project-case {
-  display: grid;
-  grid-template-columns: 573px 1fr;
-  gap: 20px;
-  width: min(1166px, 100%);
+/* ---------- Окно с описанием проекта (Figma: Project info) ---------- */
+/* Положение рядом с названием считает projects-map.js */
+.project-info {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 360px;
+  padding: 32px;
+  letter-spacing: -0.01em;
+  background: var(--color-header-backdrop-dark);
+  border: 1px solid rgb(241 240 234 / 0.1);
+  border-radius: 4px;
+  backdrop-filter: blur(25px);
+  pointer-events: none; /* окно не мешает перейти на соседний проект */
+  animation: project-info-in 0.2s ease;
 }
 
-.project-case__title {
-  margin-bottom: 16px;
-  font-size: var(--display-s);
-  line-height: 1.11;
+.project-info[hidden] {
+  display: none;
+}
+
+.project-info__title {
+  margin-bottom: 12px;
+  font-size: 30px;
+  line-height: 36px;
   letter-spacing: -0.03em;
-  color: var(--color-brand);
+  color: var(--orange-400);
 }
 
-.project-case__place {
-  font-size: 16px;
-  line-height: 20px;
-  letter-spacing: -0.02em;
-}
-
-.project-case__list {
-  padding-top: 12px;
-  padding-left: 21px;
+.project-info__place {
+  margin-bottom: 24px;
   font-size: var(--body-small-size);
   line-height: var(--body-small-line-height);
-  letter-spacing: -0.02em;
-  list-style: disc;
+  letter-spacing: -0.03em;
+  color: var(--color-text-tertiary);
+}
+
+.project-info__label {
+  margin-bottom: 12px;
+  font-size: var(--title-medium-size);
+  font-weight: 500;
+  line-height: var(--title-medium-line-height);
+  letter-spacing: 0;
+  color: var(--orange-400);
+}
+
+.project-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-info__list li,
+.project-info__text {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.project-info__list li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.project-info__list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  top: -2px;
+  color: var(--color-map-accent);
+}
+
+@keyframes project-info-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1280px) {
+  .projects__heading {
+    margin-bottom: -56px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -278,7 +351,10 @@
     inset: 0 auto 0 0;
   }
 
-  .project-case {
-    grid-template-columns: 1fr;
+  /* Окно не помещается рядом с названием — показываем его под картой */
+  .project-info {
+    position: static;
+    width: 100%;
+    padding: 24px;
   }
 }

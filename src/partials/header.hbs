@@ -13,8 +13,8 @@
     </nav>
 
     <div class="header__actions">
-      <button class="header__link" type="button" data-drawer-open="request-drawer" aria-haspopup="dialog">+7 707 707 11 22</button>
       <a class="header__link" href="{{root}}about.html" data-menu="company" aria-controls="menu-company" aria-expanded="false">О компании</a>
+      <button class="button header__cta" type="button" data-drawer-open="request-drawer" aria-haspopup="dialog">Запросить демо</button>
     </div>
 
     <button class="header__burger" type="button" aria-label="Открыть меню" aria-expanded="false">
@@ -32,7 +32,7 @@
       <p class="mega-panel__label">Модули платформы</p>
       <ul>
         {{#each modules}}
-        <li><a class="mega-panel__link" href="{{@root.root}}modules/{{slug}}.html">{{name}}</a></li>
+        <li><a class="mega-panel__link" href="{{@root.root}}modules/{{slug}}.html">{{#if navName}}{{navName}}{{else}}{{name}}{{/if}}</a></li>
         {{/each}}
       </ul>
     </div>

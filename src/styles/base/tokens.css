@@ -57,8 +57,9 @@
   --container-max: 1760px;
 
   /* Прочее */
-  --header-height: 80px;
+  --header-height: 80px; /* место под шапку в потоке страницы (Figma: фрейм navbar) */
+  --header-bar-height: 88px; /* сама шапка (Figma: компонент Navbar) */
   /* В Figma (Layout) nav/left-column = 440, но в макете навбара левая колонка 600 — оставлено 600 */
-  --nav-left-column: 600px;
+  --nav-left-column: 576px; /* 600px минус зазор 24px в .header__bar */
   --transition: 0.2s ease;
 }

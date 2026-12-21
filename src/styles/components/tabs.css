@@ -1,18 +1,23 @@
-/* Таб-«пилюля» (блок модулей) */
-.pill-tab {
-  flex-shrink: 0;
-  padding: 14px 32px;
+/* Таб-сегмент (блок модулей, Figma 120:1298): табы делят ширину поровну, между ними — линия */
+.segment-tab {
+  flex: 1 0 0;
+  min-width: max-content;
+  padding: 14px 16px;
   font-size: var(--title-medium-size);
   font-weight: 500;
   line-height: var(--title-medium-line-height);
   white-space: nowrap;
   color: var(--color-text);
   background: var(--color-surface);
-  border-radius: 4px;
+  border-left: 1px solid var(--color-border);
+}
+
+.segment-tab:first-child {
+  border-left: 0;
 }
 
 /* У компонента Tab в макете только Default и Active — hover-варианта нет */
-.pill-tab[aria-selected='true'] {
+.segment-tab[aria-selected='true'] {
   background: var(--color-brand);
 }
 

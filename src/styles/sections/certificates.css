@@ -2,6 +2,7 @@
   position: relative;
   isolation: isolate;
   padding: 80px var(--page-gutter) 0;
+  overflow: clip; /* свечение не выходит за секцию */
 }
 
 /* Бирюзовое свечение над панелью */

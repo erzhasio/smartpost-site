@@ -1,18 +1,17 @@
 /**
  * Декоративная шкала за картой проектов.
- * Штрихи через один 40 и 20 px, каждый 13-й — длинный (80 px), как в макете.
+ * Порядок штрихов из макета: 4 — 80 px, 2 — 40 px, 1 — 20 px.
  */
-const TICKS = 89;
-const LONG_EVERY = 13;
+const PATTERN = '421212121212142121212121212142121212121214212122121214212122121214212122121214212122121214';
+const UNIT = 20;
 
 export function initRuler(root) {
   const fragment = document.createDocumentFragment();
 
-  for (let i = 0; i < TICKS; i += 1) {
+  for (const size of PATTERN) {
     const tick = document.createElement('span');
-    const height = i % LONG_EVERY === 0 ? 80 : i % 2 ? 40 : 20;
     // rem, а не px — чтобы шкала масштабировалась вместе с сайтом на экранах шире 1920
-    tick.style.setProperty('--h', `${height / 16}rem`);
+    tick.style.setProperty('--h', `${(Number(size) * UNIT) / 16}rem`);
     fragment.append(tick);
   }
 

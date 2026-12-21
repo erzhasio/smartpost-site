@@ -23,24 +23,26 @@
     {{> header}}
 
     <main id="top">
-      <!-- ============ 01 Hero + видео (общий блок с продуктами) ============ -->
-      {{> module-intro item=module crumb="Модули" crumbHash="#modules"}}
+      <!-- ============ 01 Hero (общий блок с продуктами; у модулей без видео) ============ -->
+      {{> module-intro item=module crumb="Модули" crumbHash="#modules" noVideo=true}}
 
       <!-- ============ Ключевые преимущества (sticky scroll) ============ -->
       <section class="usp" data-usp aria-label="{{module.usp.eyebrow}}">
         <div class="usp__sticky container">
-          <div class="usp__progress">
-            {{#each module.usp.steps}}
-            <button class="usp__label" type="button" data-usp-label="{{@index}}" aria-label="Шаг {{pad @index}}: {{title}}">{{pad @index}}</button>
-            <span class="usp__line" aria-hidden="true"></span>
-            {{/each}}
+          <div class="usp__head">
+            <div class="usp__progress">
+              {{#each module.usp.steps}}
+              <button class="usp__label" type="button" data-usp-label="{{@index}}" aria-label="Шаг {{pad @index}}: {{title}}">{{pad @index}}</button>
+              <span class="usp__line" aria-hidden="true"></span>
+              {{/each}}
+            </div>
+            <p class="eyebrow">{{module.usp.eyebrow}}</p>
           </div>
 
           <div class="usp__steps">
             {{#each module.usp.steps}}
             <article class="usp-step" data-usp-step="{{@index}}">
               <div class="usp-step__text">
-                <p class="eyebrow">{{@root.module.usp.eyebrow}}</p>
                 <h2 class="usp-step__title">{{title}}</h2>
                 <p class="usp-step__desc">{{text}}</p>
               </div>
@@ -65,12 +67,15 @@
 
           <ul class="objects__list">
             {{#each objects.items}}
-            <li class="object-card">
-              <img class="object-card__icon" src="/src/assets/img/{{icon}}" alt="" width="48" height="48" />
-              <div class="object-card__body">
-                <h3 class="object-card__title">{{title}}</h3>
-                <p class="object-card__text">{{text}}</p>
-              </div>
+            <li>
+              <!-- Ведёт к готовому сценарию на странице «Решения» -->
+              <a class="object-card" href="{{@root.root}}solutions.html#{{solution}}">
+                <img class="object-card__icon" src="/src/assets/img/{{icon}}" alt="" width="48" height="48" />
+                <div class="object-card__body">
+                  <h3 class="object-card__title">{{title}}</h3>
+                  <p class="object-card__text">{{text}}</p>
+                </div>
+              </a>
             </li>
             {{/each}}
           </ul>
@@ -78,9 +83,9 @@
       </section>
 
       <!-- ============ Связанные модули ============ -->
-      <section class="related section" aria-labelledby="related-title">
+      <section class="related" aria-labelledby="related-title">
         <div class="container">
-          <header class="section-heading section-heading--center">
+          <header class="section-heading related__heading">
             <h2 class="display-m" id="related-title">Связанные модули</h2>
             <p class="section-heading__text">Модули работают в одном интерфейсе и дополняют друг друга</p>
           </header>

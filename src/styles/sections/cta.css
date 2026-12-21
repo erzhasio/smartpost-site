@@ -18,6 +18,15 @@
   pointer-events: none;
 }
 
+/* Главная: под карточкой 258px вместо 148px, свечение — на прежнем месте относительно верха секции */
+.cta--home {
+  padding-bottom: clamp(64px, 13.4vw, 258px);
+}
+
+.cta--home::before {
+  top: calc(50% + 230px);
+}
+
 .cta__card {
   position: relative;
   display: grid;
@@ -56,7 +65,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 40px;
   padding-block: 8px;
 }
 
@@ -84,6 +93,7 @@
 .request-form__actions {
   display: flex;
   align-items: center;
+  margin-top: -8px; /* 32px от согласия */
   justify-content: flex-end;
   gap: 24px;
 }

@@ -108,8 +108,8 @@ function initMegaMenu(header) {
     trigger.addEventListener('focus', () => open(trigger));
   });
 
-  // Наведение на пункт без меню (телефон) закрывает открытое меню
-  header.querySelectorAll('.header__link:not([data-menu])').forEach((link) => {
+  // Наведение на пункт без меню (кнопка «Запросить демо») закрывает открытое меню
+  header.querySelectorAll('.header__link:not([data-menu]), .header__cta').forEach((link) => {
     link.addEventListener('mouseenter', close);
   });
 

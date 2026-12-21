@@ -5,7 +5,7 @@
       <div class="footer__contacts">
         <a class="footer__big-link" href="mailto:info@smpass.kz">info@smpass.kz</a>
         <a class="footer__big-link" href="tel:+77775336749">+7 777 533–67–49</a>
-        <p class="footer__address">Казахстан, Астана, ул.Токпанова, 10, нп. 10</p>
+        <p class="footer__address">Казахстан, Астана, ул. Токпанова, 10, нп. 10</p>
         <div class="footer__legal">
           <a href="{{home}}#">Политика конфиденциальности</a>
           <a href="{{home}}#">Условия использования</a>
@@ -20,22 +20,24 @@
         <div class="footer__line" aria-hidden="true"></div>
         <nav class="footer__nav" aria-label="Навигация в подвале">
           <div class="footer__col">
-            <p class="footer__col-title">О нас</p>
-            <a href="{{root}}about.html">О компании Smart Pass</a>
-            <a href="{{root}}about.html#services">Услуги</a>
-            <a href="{{root}}about.html#certificates">Сертификаты</a>
-            <a href="{{root}}about.html">Кейсы</a>
-          </div>
-          <div class="footer__col">
-            <p class="footer__col-title">О платформе</p>
-            <a href="{{home}}#modules">Платформа Smart Post</a>
-            <a href="{{root}}products/pdd.html">Специализированные решения</a>
+            <p class="footer__col-title">Продукты</p>
+            <a href="{{root}}products/pdd.html">Smart Post. ПДД</a>
+            <a href="{{home}}#products">Smart Post. QORGAU</a>
             <a href="{{root}}integration.html">Интеграция и управление</a>
           </div>
           <div class="footer__col">
-            <p class="footer__col-title">Применение</p>
-            <a href="{{root}}solutions.html">Отрасли</a>
-            <a href="{{root}}solutions.html">Сценарии</a>
+            <p class="footer__col-title">Модули SP</p>
+            <a href="{{root}}modules/vms.html">VMS</a>
+            <a href="{{root}}modules/video-analytics.html">AI-аналитика</a>
+            <a href="{{root}}modules/it-monitoring.html">IT мониторинг</a>
+            <a href="{{root}}modules/parking.html">Паркинг</a>
+            <a href="{{root}}modules/pass-office.html">Бюро пропусков</a>
+          </div>
+          <div class="footer__col">
+            <p class="footer__col-title">О компании</p>
+            <a href="{{root}}about.html">О компании</a>
+            <a href="{{root}}solutions.html">Решения</a>
+            <a href="{{home}}#projects">Кейсы</a>
           </div>
         </nav>
       </div>
@@ -50,5 +52,5 @@
   </div>
 </footer>
 
-{{!-- Панель заявки — одна на каждой странице (футер есть везде). Открывают кнопки с data-drawer-open="request-drawer", в т.ч. телефон в шапке --}}
+{{!-- Панель заявки — одна на каждой странице (футер есть везде). Открывают кнопки с data-drawer-open="request-drawer", в т.ч. «Запросить демо» в шапке --}}
 {{> request-drawer}}

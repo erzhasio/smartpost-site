@@ -21,10 +21,11 @@
 
 /* ---------- 01 Hero страницы модуля (Figma: Module Page / VMS → 01 Hero 705:54012) ----------
    Хлебные крошки и крупный заголовок, ниже строка «тип модуля | описание» капсом.
-   Бирюзовая полоса-свечение за нижней частью блока уходит под видео. */
+   Бирюзовая полоса-свечение за нижней частью блока обрезается по низу hero. */
 .module-intro {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: flex;
   flex-direction: column;
   gap: clamp(56px, 6.25vw, 120px);
@@ -43,6 +44,24 @@
   transform: translateX(-50%);
   background: url('../../assets/img/module-intro-gradient.svg') center / 100% 100% no-repeat;
   pointer-events: none;
+}
+
+/* Страницы модулей (Figma: 01 Hero 820:41672): текст ниже, под ним 96px, свечение у нижнего края */
+.module-intro--no-video {
+  padding-top: calc(var(--header-height) + clamp(80px, 16.67vw, 320px));
+  padding-bottom: clamp(48px, 5vw, 96px);
+}
+
+.module-intro--no-video::before {
+  top: auto;
+  bottom: -425px;
+  height: 737px;
+  background-image: url('../../assets/img/module-hero-glow.svg');
+}
+
+.module-intro--no-video .module-intro__sub {
+  min-height: 0;
+  color: var(--color-text);
 }
 
 .module-intro__head {
@@ -141,32 +160,26 @@
   height: calc(var(--usp-steps, 3) * 100vh);
 }
 
-/* Figma: 02 Ключевые преимущества (sticky) 705:54023 — экран высотой 100vh, отступы 148px сверху и снизу:
-   шкала шагов и под ней (60px) текст с картинкой — от верхнего отступа, внизу бирюзовое свечение */
+/* Figma: 03 Ключевые преимущества 729:61470 — экран высотой 100vh, сверху 200px (на низких экранах меньше,
+   чтобы картинка поместилась): шкала шагов и под ней (60px) текст с картинкой */
 .usp__sticky {
   position: sticky;
   top: 0;
-  isolation: isolate;
-  overflow: clip; /* свечение не выходит за экран блока */
+  overflow: clip;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   gap: 60px;
   height: 100vh;
-  padding-block: min(148px, 13.7vh);
+  padding-top: clamp(96px, (100vh - 588px) * 0.56, 200px);
 }
 
-.usp__sticky::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  bottom: -458px;
-  width: 2901px;
-  height: 689px;
-  transform: translateX(-50%);
-  background: url('../../assets/img/module-intro-gradient.svg') center / 100% 100% no-repeat;
-  pointer-events: none;
+/* Шкала слева, надпись «Преимущества» справа */
+.usp__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 /* Прогресс: [01] ———— 02 — 03 */
@@ -287,12 +300,9 @@
   .usp__sticky {
     position: static;
     height: auto;
+    gap: 24px;
     padding-block: 0;
     overflow: visible;
-  }
-
-  .usp__sticky::before {
-    content: none;
   }
 
   .usp__progress {
@@ -314,7 +324,23 @@
 
 /* ---------- Для кого ---------- */
 .objects {
+  position: relative;
+  isolation: isolate;
+  overflow: clip; /* свечение начинается ровно от верхней границы блока */
   padding: var(--section-gap) 0 clamp(64px, 5vw, 96px);
+}
+
+.objects::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -322px;
+  left: 50%;
+  width: 3115px;
+  height: 817px;
+  transform: translateX(-50%);
+  background: url('../../assets/img/objects-glow.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 /* Заголовок в две колонки: надпись слева, заголовок справа */
@@ -342,6 +368,7 @@
   display: flex;
   flex-direction: column;
   gap: 48px;
+  height: 100%;
   padding: 32px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -376,10 +403,20 @@
 .object-card__text {
   font-size: var(--body-medium-size);
   line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
   color: var(--color-text-secondary);
 }
 
 /* ---------- Связанные модули ---------- */
+.related {
+  padding: var(--section-gap) 0 clamp(64px, 5vw, 96px);
+}
+
+.related__heading {
+  gap: 16px;
+  margin-bottom: clamp(40px, 4.2vw, 80px);
+}
+
 .related__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -1,26 +1,25 @@
+.modules {
+  padding-top: clamp(64px, 5.1vw, 98px);
+}
+
+/* Block / Modules Tabs (Figma 778:58810): слева текст модуля во всю высоту,
+   справа сверху табы, под ними визуал. Карточка (tabpanel) раскладывается прямо в эту сетку */
 .modules__tabs {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 593fr) minmax(0, 1167fr);
+  grid-template-rows: auto 1fr;
 }
 
 .modules__tablist {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
-  gap: 8px;
-  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-/* Карточка модуля: слева текст и аккордеон, справа визуал */
 .module-card {
-  display: flex;
-  width: 100%;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
+  display: contents;
 }
 
 .module-card[hidden] {
@@ -28,12 +27,14 @@
 }
 
 .module-card__content {
-  flex: 0 0 525px;
+  grid-column: 1;
+  grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 40px;
-  padding-top: 36px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
 .module-card__head {
@@ -41,13 +42,14 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  padding-inline: 40px;
+  padding: 36px 40px;
 }
 
+/* Иконка слева от названия модуля */
 .module-card__title {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
   font-size: var(--display-m);
   line-height: 1.083;
   letter-spacing: -0.03em;
@@ -66,84 +68,119 @@
   color: var(--color-text-secondary);
 }
 
+/* Как работает + для кого */
+.module-card__how,
+.module-card__audience {
+  padding: 24px 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.module-card__how-title {
+  margin-bottom: 12px;
+  font-size: var(--title-large-size);
+  font-weight: 500;
+  line-height: var(--title-large-line-height);
+  color: var(--color-brand);
+}
+
+.module-card__how-text {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+  color: var(--color-text-secondary);
+}
+
+.module-card__audience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 12px;
+  font-size: var(--body-small-size);
+  line-height: var(--body-small-line-height);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  background: var(--background-card-hover);
+}
+
 .module-card__visual {
-  flex: 1;
+  grid-column: 2;
+  grid-row: 2;
   min-width: 0;
   display: flex;
   align-items: center;
   padding: 56px;
-  background: var(--color-brand-subtle);
-  border-left: 1px solid var(--color-border);
+  /* Ступенчатый градиент от бирюзового к белому (Figma: Visual → Gradient) */
+  background:
+    url('../../assets/img/noise.svg'),
+    linear-gradient(rgb(0 0 0 / 0.1) 0 0),
+    linear-gradient(
+      to right,
+      #106967,
+      #179e9b 50%,
+      #1aafac 50%,
+      #3dbcb9 61%,
+      #8fd6d4 61%,
+      #a8dfdd 76%,
+      #b8e6e5 76%,
+      #cdeeed 94%,
+      #ddf3f3 94%,
+      #e8f7f7
+    );
 }
 
 .module-card__screen {
+  position: relative;
   width: 100%;
-  aspect-ratio: 800 / 416;
+  aspect-ratio: 1055 / 550;
   overflow: hidden;
-  border: 1px solid var(--color-brand-subtle-border);
-  border-radius: 4px;
 }
 
 .module-card__screen img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.module-card__screen--grid {
-  display: grid;
-  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
-  gap: 8px;
-  padding: 16px;
-  background: var(--color-bg);
-  border-radius: 6px;
+/* VMS: в макете кадр увеличен и сдвинут, боковое меню за краем */
+.module-card__screen--cropped img {
+  inset: 0.71% auto auto -16.11%;
+  width: 116.11%;
+  max-width: none;
+  height: 116%;
 }
 
-.module-card__screen--grid img {
-  opacity: 0.2;
-  min-height: 0;
-}
-
-.module-card__screen--placeholder {
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  font-size: var(--label-large-size);
-  font-weight: 500;
-  line-height: var(--label-large-line-height);
-  text-align: center;
-  color: var(--color-text-tertiary);
-  background: var(--color-bg);
-  border-radius: 6px;
-}
-
+/* Одна колонка: табы, текст модуля, визуал */
 @media (max-width: 1100px) {
-  .modules__tablist {
-    align-self: stretch;
+  .modules__tabs {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
-  .module-card {
-    flex-direction: column;
+  .modules__tablist,
+  .module-card__content,
+  .module-card__visual {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .module-card__content {
-    flex-basis: auto;
+    gap: 0;
   }
 
   .module-card__visual {
     padding: 24px;
-    border-left: 0;
-    border-top: 1px solid var(--color-border);
   }
 }
 
 @media (max-width: 600px) {
   .module-card__head,
-  .accordion {
+  .module-card__how,
+  .module-card__audience {
     padding-inline: 20px;
-  }
-
-  .accordion__body {
-    padding-right: 0;
   }
 }

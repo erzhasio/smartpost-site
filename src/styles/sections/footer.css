@@ -174,9 +174,9 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 8px;
-  font-size: 12px;
-  line-height: 16px;
+  margin-top: 48px;
+  font-size: var(--label-small-size);
+  line-height: var(--label-small-line-height);
   color: var(--color-brand-subtle-border);
 }
 

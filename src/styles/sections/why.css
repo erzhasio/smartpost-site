@@ -1,134 +1,133 @@
+/* ===== Почему Smart Post (Figma: 748:51406) =====
+   Карточка с оранжевым градиентом: логотип Smart Pass и текст в две колонки, ниже — четыре цифры */
 .why {
-  padding-top: var(--section-gap);
+  position: relative;
+  z-index: 1; /* свечение секции «Проекты» не ложится на карточку */
+  padding-block: clamp(48px, 4.2vw, 80px);
 }
 
-.why__heading {
+.why__card {
+  padding: clamp(32px, 5vw, 96px) clamp(16px, 4.2vw, 80px);
+  /* Градиент #0D0D0D 0% → #C04E2A. Figma смешивает цвет и прозрачность иначе, чем CSS, поэтому промежуточные точки заданы явно */
+  background: linear-gradient(to bottom, var(--color-bg), #1c1513 25%, #3c2017 50%, #73331f 75%, var(--orange-500));
+  border-radius: 4px;
+}
+
+.why__intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  margin-bottom: 96px;
+  padding: 24px 36px 96px;
 }
 
-.why__cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-/* Card / Feature */
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  height: 640px;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  transition: border-color var(--transition);
-}
-
-/* Card / Feature — State=Hover (Figma 120:1396) */
-.feature-card:hover {
-  border-color: var(--color-brand);
-  background: var(--gradient-card-hover);
-}
-
-.feature-card:hover .feature-card__index {
-  background: var(--color-brand);
-}
-
-.feature-card:hover .feature-card__title {
-  color: var(--color-text);
-  border-bottom-color: var(--color-brand-subtle-border);
-}
-
-.feature-card__index {
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 32px;
-  font-size: var(--body-large-size);
-  line-height: var(--body-large-line-height);
-  background: var(--color-surface-muted);
-}
-
-.feature-card__visual {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  justify-content: center;
-}
-
-.feature-card__image {
-  height: 100%;
-  aspect-ratio: 464 / 576;
-}
-
-/* Первая иллюстрация собрана из двух слоёв: контур + акцент */
-.feature-card__shield {
+/* Логотип из двух слоёв: знак и надпись */
+.why__logo {
   position: relative;
+  width: 367px;
+  height: 65px;
+}
+
+.why__logo-mark,
+.why__logo-text {
+  position: absolute;
+}
+
+.why__logo-mark {
+  left: 0;
+  top: 0;
+  width: 17.51%;
   height: 100%;
-  aspect-ratio: 240.43 / 312;
-  overflow: hidden;
 }
 
-.feature-card__shield-lines {
-  position: absolute;
-  left: 2.93%;
-  top: 7.85%;
-  width: 93.8%;
-  height: 95.65%;
+.why__logo-text {
+  right: 0;
+  top: 26.96%;
+  width: 74.42%;
+  height: 46.15%;
 }
 
-.feature-card__shield-accent {
-  position: absolute;
-  left: 51.1%;
-  top: 37.1%;
-  width: 23.65%;
-  height: 13.96%;
-}
-
-.feature-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 0 16px 24px;
-}
-
-.feature-card__title {
-  padding-bottom: 14px;
-  font-size: var(--title-large-size);
-  font-weight: 500;
-  line-height: var(--title-large-line-height);
-  color: var(--color-brand);
-  border-bottom: 1px solid var(--color-border);
-  transition: color var(--transition);
-}
-
-.feature-card__text {
-  font-size: var(--body-small-size);
-  line-height: var(--body-small-line-height);
+.why__lead {
+  font-size: var(--display-s);
+  line-height: 1.11;
   letter-spacing: -0.03em;
 }
 
-@media (max-width: 1280px) {
-  .why__cards {
-    grid-template-columns: repeat(2, 1fr);
+/* Над текстом — градиентная линия жёлтый → оранжевый → фиолетовый (Accent line) */
+.why__text {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid;
+  border-image: linear-gradient(to right, var(--yellow-500), var(--accent-orange), var(--purple-500)) 1;
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
+.why__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.why-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 32px;
+  background: var(--background-secondary);
+}
+
+/* Число, под ним разделитель (48px сверху и снизу) */
+.why-stat__value {
+  padding-bottom: 48px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-family: var(--mono-large-family);
+  font-size: clamp(64px, 5vw, var(--mono-large-size));
+  line-height: var(--mono-large-line-height);
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+}
+
+.why-stat__label {
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  letter-spacing: -0.03em;
+}
+
+/* Сноска к звёздочке в «год запуска» */
+.why__note {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1600px) {
+  .why__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
-  .why__heading {
+  .why__intro {
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 40px;
+    gap: 40px;
+    padding: 0 0 48px;
   }
 
-  .why__cards {
+  .why__logo {
+    width: 260px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .why__stats {
     grid-template-columns: 1fr;
   }
 
-  .feature-card {
-    height: 520px;
+  .why-stat__value {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
   }
 }

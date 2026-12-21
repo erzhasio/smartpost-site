@@ -17,6 +17,13 @@
   color: var(--color-text);
 }
 
+/* Со стрелкой — отдельной строкой, высота 16px, как в макете */
+.link--arrow {
+  display: flex;
+  width: fit-content;
+  line-height: 16px;
+}
+
 .link--arrow::after {
   content: '';
   width: 16px;

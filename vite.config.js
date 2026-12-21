@@ -10,7 +10,8 @@ const PRODUCTS_FILE = resolve(ROOT, 'src/data/products.json');
 const INTEGRATION_FILE = resolve(ROOT, 'src/data/integration.json');
 const SOLUTIONS_FILE = resolve(ROOT, 'src/data/solutions.json');
 const ABOUT_FILE = resolve(ROOT, 'src/data/about.json');
-const DATA_FILES = [DATA_FILE, PRODUCTS_FILE, INTEGRATION_FILE, SOLUTIONS_FILE, ABOUT_FILE];
+const PROJECTS_FILE = resolve(ROOT, 'src/data/projects.json');
+const DATA_FILES = [DATA_FILE, PRODUCTS_FILE, INTEGRATION_FILE, SOLUTIONS_FILE, ABOUT_FILE, PROJECTS_FILE];
 
 // Тексты модулей и продуктов читаются заново при каждой сборке страницы — правки видны сразу в dev
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));

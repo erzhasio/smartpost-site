@@ -4,12 +4,16 @@ import { isLightColor } from './color.js';
  * Выезжающая панель (Figma: CTA-Overlay). Кнопка с data-drawer-open="id" открывает <dialog id="id">.
  * Закрытие: крестик [data-drawer-close], Esc (делает сам <dialog>) или клик по затемнению.
  *
- * Панель с data-drawer-themed открывается в теме фона, на котором нажали кнопку:
- * у кнопки на тёмном фоне светлый текст → тёмная панель, и наоборот.
+ * Панель с data-drawer-themed открывается в теме фона, на котором нажали кнопку.
+ * Смотрим цвет текста вокруг кнопки (у родителя), а не у самой кнопки: у «Запросить демо»
+ * текст всегда белый на бирюзе. Светлый текст вокруг → фон тёмный → тёмная панель, и наоборот.
+ * В шапке цвет текста меняется под фон страницы под ней (header.js), так что на светлых
+ * страницах («Интеграция», «Решения», «О компании») панель светлая, на тёмных — тёмная.
  */
 
 const applyTheme = (dialog, opener) => {
-  const theme = isLightColor(getComputedStyle(opener).color) ? 'dark' : 'light';
+  const context = opener.parentElement ?? opener;
+  const theme = isLightColor(getComputedStyle(context).color) ? 'dark' : 'light';
   dialog.dataset.theme = theme;
   // Форма: светлый вариант — модификатор request-form--light, тёмный — базовый (как в блоке CTA)
   dialog.querySelectorAll('.request-form').forEach((form) => form.classList.toggle('request-form--light', theme === 'light'));
