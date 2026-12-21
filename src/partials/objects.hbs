@@ -1,0 +1,35 @@
+{{!--
+  Блок «Для кого»: карточки объектов ведут в «Решения».
+  Параметры: title, intro (необязательно), items; listModifier: objects__list--five — раскладка на 5 карточек.
+--}}
+<!-- ============ Для кого ============ -->
+<section class="objects" aria-labelledby="objects-title">
+  <div class="container">
+    <div class="split-heading">
+      <p class="eyebrow">{{@root.objects.eyebrow}}</p>
+      <div class="split-heading__main">
+        <h2 class="display-m" id="objects-title">{{title}}</h2>
+        <p class="section-heading__text">{{@root.objects.subtitle}}</p>
+        {{#if intro}}<p class="objects__intro">{{intro}}</p>{{/if}}
+      </div>
+    </div>
+
+    <ul class="objects__list {{listModifier}}">
+      {{#each items}}
+      <li>
+        <!-- Ведёт к готовому сценарию на странице «Решения» -->
+        <a class="object-card" href="{{@root.root}}solutions.html{{#if solution}}#{{solution}}{{/if}}">
+          <span class="object-card__top">
+            <img class="object-card__icon" src="/src/assets/img/{{icon}}" alt="" width="48" height="48" />
+            <span class="object-card__arrow" aria-hidden="true"></span>
+          </span>
+          <div class="object-card__body">
+            <h3 class="object-card__title">{{title}}</h3>
+            <p class="object-card__text">{{text}}</p>
+          </div>
+        </a>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

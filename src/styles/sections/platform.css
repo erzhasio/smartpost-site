@@ -1,0 +1,302 @@
+/* ===== Общая страница модулей (Figma: Module Page / VMS · вариант 2, 753:54598) ===== */
+
+/* ---------- Первый экран: текст и сфера модулей (778:59136) ----------
+   Экран закреплён на 2 высоты окна: за это время platform-sphere.js ставит сферу по центру и увеличивает её */
+.platform-hero {
+  position: relative;
+}
+
+.platform-hero__pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  cursor: grab; /* сферу можно повернуть мышью или пальцем вбок */
+  touch-action: pan-y;
+  /* шапка лежит поверх страницы, поэтому отступ включает её высоту */
+  padding: calc(var(--header-height) + clamp(20px, 8.9vh, 96px)) var(--page-gutter) 0;
+  background: linear-gradient(to bottom, #0d0d0d 56.571%, var(--green-900));
+}
+
+@media (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .platform-hero {
+    height: 200vh;
+  }
+
+  .platform-hero__pin {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.platform-hero__pin.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.platform-hero__heading {
+  cursor: auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.platform-hero__title {
+  max-width: 974px;
+  font-size: var(--display-s);
+  line-height: 1.103;
+  letter-spacing: -0.04em;
+}
+
+.platform-sphere__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Положение и масштаб логотипа и модулей задаёт скрипт */
+.platform-sphere__center {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.platform-sphere__shield {
+  width: 86.5px;
+  height: auto;
+}
+
+.platform-sphere__wordmark {
+  width: 125.3px;
+  height: auto;
+  margin-top: 16.4px;
+}
+
+.platform-sphere__caption {
+  margin-top: 20px;
+  font-size: 16.85px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #8d8f99;
+}
+
+.platform-sphere__module {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.platform-sphere__module a {
+  display: block;
+  padding: 10px 19px;
+  font-size: clamp(16px, 1.32vw, 25.28px);
+  line-height: 1.167;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  background: rgb(10 12 20 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  opacity: var(--near, 1); /* дальние модули прозрачнее */
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.platform-sphere__module a::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  vertical-align: 0.15em;
+  background: var(--dot);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--dot);
+}
+
+.platform-sphere__module a:is(:hover, :focus-visible) {
+  background: rgb(20 24 40 / 0.9);
+  border-color: var(--dot);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .platform-sphere__module a {
+    position: relative;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  /* Плашка мелкая, но нажимается с запасом */
+  .platform-sphere__module a::after {
+    content: '';
+    position: absolute;
+    inset: -8px -4px;
+  }
+
+  .platform-sphere__module a::before {
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+  }
+}
+
+/* Пока скрипт не запустился, модули не лежат стопкой в углу */
+.platform-hero:not(.is-live) :is(.platform-sphere__module, .platform-sphere__center) {
+  visibility: hidden;
+}
+
+/* ---------- Пять модулей (841:61297): номер | название | описание ---------- */
+.platform-steps {
+  padding-block: clamp(64px, 6.25vw, 120px) clamp(64px, 7.7vw, 148px);
+}
+
+.platform-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 440px;
+  gap: 40px;
+  padding: 40px 0 96px;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.platform-step:last-child {
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+/* Линия прогресса: --progress ведёт platform-steps.js */
+.platform-step::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-brand);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+.platform-step__index {
+  padding-top: 8px;
+  font-family: var(--mono-large-family);
+  font-size: var(--mono-large-size);
+  line-height: var(--mono-large-line-height);
+  letter-spacing: -0.08em;
+  color: var(--color-brand);
+}
+
+.platform-step__title {
+  font-size: var(--display-l);
+  line-height: 1.103;
+  letter-spacing: -0.04em;
+  transition: color var(--transition);
+}
+
+.platform-step__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.platform-step:hover .platform-step__title {
+  color: var(--color-brand);
+}
+
+.platform-step__text {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1440px) {
+  .platform-step {
+    grid-template-columns: 200px minmax(0, 1fr) 380px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .platform-step {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 32px 24px;
+    padding-bottom: 64px;
+  }
+
+  .platform-step__text {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .platform-step {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 0 48px;
+  }
+
+  .platform-step__index {
+    padding-top: 0;
+  }
+
+  .platform-step__text {
+    grid-column: auto;
+  }
+}
+
+/* Стопка: строка прилипает под шапкой, следующая наезжает на неё, от прошедших остаётся полоса --step-peek.
+   --i (номер строки) и --count (число строк) заданы в modules.html. На телефоне и в низком окне — обычный список */
+@media (min-width: 769px) and (min-height: 700px) {
+  .platform-steps__list {
+    --step-peek: min(10vh, 108px);
+  }
+
+  .platform-step {
+    position: sticky;
+    top: calc(var(--header-bar-height) + var(--i) * var(--step-peek));
+    z-index: var(--i);
+    padding-top: 24px; /* чтобы название помещалось в видимую полосу */
+    min-height: 234px; /* одинаковая высота, иначе строки уезжают вразнобой */
+    /* Нижний край у всех строк на одном уровне — собранная стопка уезжает целиком */
+    margin-bottom: calc((var(--count) - 1 - var(--i)) * var(--step-peek));
+    background: var(--color-bg); /* закрывает предыдущую строку */
+  }
+
+  /* Тень на прошедшей строке цветом фона (иначе по бокам виден край полосы), гуще у края следующей; --covered ведёт platform-steps.js */
+  .platform-step::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgb(18 18 18 / 0.3), rgb(18 18 18 / 0.7) var(--step-peek));
+    opacity: var(--covered, 0);
+    pointer-events: none;
+  }
+
+  /* Гасит нижний отступ предыдущей строки: до прилипания строки идут вплотную, как в макете */
+  .platform-step + .platform-step {
+    margin-top: calc((var(--i) - var(--count)) * var(--step-peek));
+  }
+
+  /* Запас прокрутки, чтобы собранная стопка постояла на экране.
+     Не margin у последней строки: с ним она сама не прилипнет */
+  .platform-steps__list::after {
+    content: '';
+    display: block;
+    height: 24vh;
+  }
+}

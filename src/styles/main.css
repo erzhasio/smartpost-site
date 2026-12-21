@@ -30,6 +30,7 @@
 
 /* Страницы модулей */
 @import './sections/module-page.css';
+@import './sections/platform.css'; /* общая страница модулей */
 
 /* Страницы продуктов */
 @import './sections/product-page.css';

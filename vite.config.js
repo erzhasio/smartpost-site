@@ -11,7 +11,8 @@ const INTEGRATION_FILE = resolve(ROOT, 'src/data/integration.json');
 const SOLUTIONS_FILE = resolve(ROOT, 'src/data/solutions.json');
 const ABOUT_FILE = resolve(ROOT, 'src/data/about.json');
 const PROJECTS_FILE = resolve(ROOT, 'src/data/projects.json');
-const DATA_FILES = [DATA_FILE, PRODUCTS_FILE, INTEGRATION_FILE, SOLUTIONS_FILE, ABOUT_FILE, PROJECTS_FILE];
+const PLATFORM_FILE = resolve(ROOT, 'src/data/platform.json');
+const DATA_FILES = [DATA_FILE, PLATFORM_FILE, PRODUCTS_FILE, INTEGRATION_FILE, SOLUTIONS_FILE, ABOUT_FILE, PROJECTS_FILE];
 
 // Тексты модулей и продуктов читаются заново при каждой сборке страницы — правки видны сразу в dev
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -44,7 +45,12 @@ function pageContext(path) {
 
   const slug = path.match(/^\/modules\/([\w-]+)\.html$/)?.[1];
 
-  if (!slug) return { ...data, root: '', home: '' };
+  if (!slug) {
+    // Общая страница модулей: название каждого шага берём из modules.json, чтобы оно менялось в одном месте
+    const steps = data.platform.steps.map((step) => ({ ...step, name: data.modules.find((m) => m.slug === step.slug).name }));
+    const home = path === '/index.html' ? '' : 'index.html';
+    return { ...data, platform: { ...data.platform, steps }, root: '', home };
+  }
 
   const module = data.modules.find((m) => m.slug === slug);
   if (!module) throw new Error(`Нет данных для модуля «${slug}» в src/data/modules.json`);
@@ -119,6 +125,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(ROOT, 'index.html'),
+        modules: resolve(ROOT, 'modules.html'),
         integration: resolve(ROOT, 'integration.html'),
         solutions: resolve(ROOT, 'solutions.html'),
         about: resolve(ROOT, 'about.html'),

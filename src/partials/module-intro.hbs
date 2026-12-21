@@ -1,13 +1,13 @@
 {{!--
   Первый экран страниц модулей и продуктов (Figma: Module Page / VMS → 01 Hero 705:54012) + видео во всю ширину.
-  Параметры: crumb, crumbHash — первая крошка (ведёт на главную, к якорю); item — данные модуля/продукта
+  Параметры: crumb — первая крошка: crumbHref — адрес страницы или crumbHash — якорь на главной; item — данные модуля/продукта
   (breadcrumb, heroTitle — крупно, kind — мелко капсом под заголовком, subtitle, name);
   noVideo — без видеоблока (страницы модулей: в макете сразу после hero идёт блок преимуществ).
 --}}
 <section class="module-intro{{#if noVideo}} module-intro--no-video{{/if}}">
   <div class="module-intro__head">
     <nav class="breadcrumbs" aria-label="Навигационная цепочка">
-      <a class="breadcrumbs__link" href="{{home}}{{crumbHash}}">{{crumb}}</a>
+      <a class="breadcrumbs__link" href="{{#if crumbHref}}{{crumbHref}}{{else}}{{home}}{{crumbHash}}{{/if}}">{{crumb}}</a>
       <span aria-current="page">{{item.breadcrumb}}</span>
     </nav>
     <h1 class="module-intro__title">{{item.heroTitle}}</h1>

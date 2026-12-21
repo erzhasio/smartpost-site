@@ -1,0 +1,75 @@
+{{!--
+  Общая страница модулей (Figma: Module Page / VMS · вариант 2, 753:54598).
+  Тексты: src/data/platform.json; названия модулей — src/data/modules.json.
+--}}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Модули — Smart Post</title>
+    <meta name="description" content="{{platform.text}}" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    {{> header}}
+
+    <main id="top">
+      <!-- ============ Платформа: текст и сфера модулей ============ -->
+      <!-- Секция закреплена: при прокрутке заголовок гаснет, а сфера встаёт по центру и растёт (platform-sphere.js) -->
+      <section class="platform-hero" data-platform-sphere>
+        <div class="platform-hero__pin" data-sphere-pin>
+          <div class="platform-hero__heading" data-sphere-heading>
+            <h1 class="platform-hero__title">{{platform.title}}</h1>
+          </div>
+
+          <canvas class="platform-sphere__canvas" aria-hidden="true"></canvas>
+
+          <div class="platform-sphere__center" data-sphere-center>
+            <img class="platform-sphere__shield" src="/src/assets/img/logo-shield.svg" alt="" width="87" height="96" />
+            <img class="platform-sphere__wordmark" src="/src/assets/img/logo-wordmark.svg" alt="Smart Post" width="125" height="54" />
+            <p class="platform-sphere__caption">{{platform.center}}</p>
+          </div>
+
+          <!-- Пять осей, на каждой свой модуль -->
+          <ul class="platform-sphere__modules" aria-label="Модули платформы">
+            {{#each platform.steps}}
+            <li class="platform-sphere__module" data-sphere-module style="--dot: {{color}}"><a href="modules/{{slug}}.html">{{name}}</a></li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Пять модулей ============ -->
+      <section class="platform-steps" aria-label="Модули платформы" data-platform-steps>
+        <ol class="platform-steps__list container" style="--count: {{platform.steps.length}}">
+          {{#each platform.steps}}
+          <li class="platform-step" data-platform-step style="--i: {{@index}}">
+            <span class="platform-step__index" aria-hidden="true">{{pad @index}}</span>
+            <!-- Ссылка растянута на всю строку -->
+            <h2 class="platform-step__title"><a href="modules/{{slug}}.html">{{name}}</a></h2>
+            <p class="platform-step__text">{{text}}</p>
+          </li>
+          {{/each}}
+        </ol>
+      </section>
+
+      {{> objects title=platform.objects.title items=platform.objects.items}}
+
+      {{> why}}
+    </main>
+
+    {{> footer}}
+  </body>
+</html>

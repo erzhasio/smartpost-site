@@ -357,10 +357,37 @@
   gap: 16px;
 }
 
+.objects__intro {
+  font-size: var(--body-large-size);
+  line-height: var(--body-large-line-height);
+  letter-spacing: -0.02em;
+}
+
 .objects__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+}
+
+/* У каждого модуля 5 объектов: в один ряд на широком экране, 3 + 2 на ноутбуке */
+@media (min-width: 1600px) {
+  .objects__list--five {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1599px) {
+  .objects__list--five {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .objects__list--five > li {
+    grid-column: span 2;
+  }
+
+  .objects__list--five > li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
 }
 
 /* Card / Object */
@@ -385,6 +412,34 @@
 .object-card__icon {
   width: 48px;
   height: 48px;
+}
+
+.object-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Стрелка как у related-card: при наведении поворачивается ↗ */
+.object-card__arrow {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 50%;
+  background: url('../../assets/img/icon-arrow-card.svg') center / 20px no-repeat;
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.object-card:hover .object-card__arrow {
+  border-color: var(--color-brand);
+  background-image: url('../../assets/img/icon-arrow-card-hover.svg');
+  transform: rotate(-45deg);
+}
+
+.object-card:hover .object-card__text {
+  color: var(--color-text);
 }
 
 .object-card__body {
@@ -499,6 +554,10 @@
   .objects__list,
   .related__list {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .objects__list--five > li:last-child {
+    grid-column: 1 / -1;
   }
 }
 

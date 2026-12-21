@@ -1,0 +1,29 @@
+<!-- ============ Почему Smart Post ============ -->
+<!-- Тексты и цифры общие со страницей «О компании» — src/data/about.json -->
+<section class="why" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="why__card">
+      <div class="why__intro">
+        <div class="why__logo" role="img" aria-label="Smart Pass">
+          <img class="why__logo-mark" src="/src/assets/img/logo-smartpass-mark.svg" alt="" />
+          <img class="why__logo-text" src="/src/assets/img/logo-smartpass-text.svg" alt="" />
+        </div>
+        <div>
+          <h2 class="why__lead" id="why-title">{{about.who.lead}}</h2>
+          <p class="why__text">{{about.who.text}}</p>
+        </div>
+      </div>
+
+      <ul class="why__stats">
+        {{#each about.stats}}
+        <li class="why-stat">
+          <span class="why-stat__value">{{value}}</span>
+          <span class="why-stat__label">{{label}}</span>
+        </li>
+        {{/each}}
+      </ul>
+      <!-- TODO: уточнить у заказчика год запуска (2020 или 2021) и текст сноски -->
+      <p class="why__note">* Первая версия платформы.</p>
+    </div>
+  </div>
+</section>

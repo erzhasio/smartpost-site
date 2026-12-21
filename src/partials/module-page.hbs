@@ -10,6 +10,9 @@
     <title>{{module.title}} — Smart Post</title>
     <meta name="description" content="{{module.subtitle}}" />
     <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +27,7 @@
 
     <main id="top">
       <!-- ============ 01 Hero (общий блок с продуктами; у модулей без видео) ============ -->
-      {{> module-intro item=module crumb="Модули" crumbHash="#modules" noVideo=true}}
+      {{> module-intro item=module crumb="Модули" crumbHref="../modules.html" noVideo=true}}
 
       <!-- ============ Ключевые преимущества (sticky scroll) ============ -->
       <section class="usp" data-usp aria-label="{{module.usp.eyebrow}}">
@@ -54,33 +57,7 @@
         </div>
       </section>
 
-      <!-- ============ Для кого ============ -->
-      <section class="objects" aria-labelledby="objects-title">
-        <div class="container">
-          <div class="split-heading">
-            <p class="eyebrow">{{objects.eyebrow}}</p>
-            <div class="split-heading__main">
-              <h2 class="display-m" id="objects-title">{{module.objectsTitle}}</h2>
-              <p class="section-heading__text">{{objects.subtitle}}</p>
-            </div>
-          </div>
-
-          <ul class="objects__list">
-            {{#each objects.items}}
-            <li>
-              <!-- Ведёт к готовому сценарию на странице «Решения» -->
-              <a class="object-card" href="{{@root.root}}solutions.html#{{solution}}">
-                <img class="object-card__icon" src="/src/assets/img/{{icon}}" alt="" width="48" height="48" />
-                <div class="object-card__body">
-                  <h3 class="object-card__title">{{title}}</h3>
-                  <p class="object-card__text">{{text}}</p>
-                </div>
-              </a>
-            </li>
-            {{/each}}
-          </ul>
-        </div>
-      </section>
+      {{> objects title=module.objectsTitle intro=module.objects.intro items=module.objects.items listModifier="objects__list--five"}}
 
       <!-- ============ Связанные модули ============ -->
       <section class="related" aria-labelledby="related-title">

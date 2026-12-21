@@ -7,6 +7,8 @@ import { initProjectsMap } from './scripts/projects-map.js';
 import { initRequestForm } from './scripts/request-form.js';
 import { initCertStack } from './scripts/cert-stack.js';
 import { initUsp } from './scripts/usp.js';
+import { initPlatformSphere } from './scripts/platform-sphere.js';
+import { initPlatformSteps } from './scripts/platform-steps.js';
 import { initDrawers } from './scripts/drawer.js';
 import { initAsciiScramble } from './scripts/ascii-scramble.js';
 import { initCapabilities } from './scripts/capabilities.js';
@@ -19,6 +21,10 @@ document.querySelectorAll('[data-cert-stack]').forEach(initCertStack);
 
 // Страницы модулей
 document.querySelectorAll('[data-usp]').forEach(initUsp);
+
+// Общая страница модулей
+document.querySelectorAll('[data-platform-sphere]').forEach(initPlatformSphere);
+document.querySelectorAll('[data-platform-steps]').forEach(initPlatformSteps);
 
 // Страницы продуктов
 document.querySelectorAll('[data-capabilities]').forEach(initCapabilities);
