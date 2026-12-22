@@ -203,6 +203,13 @@ img.catalog-card__image {
   background: var(--color-placeholder-light-strong);
 }
 
+/* Список уже фото на 32px с каждой стороны: картинка возможности выходит 674px, как в макете */
+@media (min-width: 1281px) {
+  .tech__features {
+    padding-inline: 32px;
+  }
+}
+
 /* Feature: номер, текст 420px, картинка справа */
 .tech-feature {
   display: grid;
