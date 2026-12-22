@@ -449,6 +449,9 @@
 }
 
 .product-row__image {
+  object-position: right center; /* рисунок у баннеров справа, слева тёмное поле */
+  width: 100%;
+  object-fit: cover;
   height: 248px;
   background: var(--gray-300);
 }

@@ -56,7 +56,10 @@
 }
 
 .scenario-card__image {
+  height: auto;
   aspect-ratio: 568 / 400;
+  width: 100%;
+  object-fit: cover;
   background: var(--gray-800);
 }
 

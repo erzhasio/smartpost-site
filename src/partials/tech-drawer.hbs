@@ -26,12 +26,20 @@
       <div class="tech__aside">
         <p class="tech__note">{{note}}</p>
         <!-- Место под фото оборудования -->
+        {{#if photo}}
+        <img class="tech__photo" src="/src/assets/img/{{photo}}" alt="{{title}}" width="820" height="600" loading="lazy" />
+        {{else}}
         <div class="tech__photo" role="img" aria-label="{{title}}"></div>
+        {{/if}}
       </div>
     </div>
 
     <!-- Место под широкое фото оборудования на объекте -->
+    {{#if wide}}
+    <img class="tech__wide" src="/src/assets/img/{{wide}}" alt="{{title}} на объекте" width="1368" height="720" loading="lazy" />
+    {{else}}
     <div class="tech__wide" role="img" aria-label="{{title}} на объекте"></div>
+    {{/if}}
 
     <ol class="tech__features">
       {{#each features}}
@@ -42,7 +50,11 @@
           <p class="tech-feature__desc">{{text}}</p>
         </div>
         <!-- Место под изображение возможности -->
+        {{#if image}}
+        <img class="tech-feature__image" src="/src/assets/img/{{image}}" alt="{{title}}" width="674" height="560" loading="lazy" />
+        {{else}}
         <div class="tech-feature__image" role="img" aria-label="{{title}}"></div>
+        {{/if}}
       </li>
       {{/each}}
     </ol>

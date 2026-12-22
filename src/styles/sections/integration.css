@@ -70,13 +70,15 @@
   letter-spacing: -0.03em;
 }
 
-/* Место под изображение оборудования */
+/* Иллюстрация 645×290 (Figma 253:1772): выше поля текста, поэтому заходит на отступы панели */
 .integration-panel__image {
-  height: 100%;
-  aspect-ratio: 747 / 337;
+  width: 100%;
+  max-width: 645px;
+  height: 290px;
+  margin-block: -35px;
+  align-self: center;
   justify-self: end;
-  max-width: 100%;
-  background: var(--color-text-secondary);
+  object-fit: contain;
 }
 
 @media (max-width: 1600px) {
@@ -110,8 +112,9 @@
 
   .integration-panel__image {
     grid-column: 1 / -1;
-    width: 100%;
     height: auto;
+    margin-block: 0;
+    justify-self: center;
   }
 }
 

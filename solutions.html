@@ -41,7 +41,11 @@
               <div class="scenario-card__default">
                 <span class="scenario-card__number">{{pad @index}}</span>
                 <!-- Место под изображение объекта -->
+                {{#if image}}
+                <img class="scenario-card__image" src="/src/assets/img/{{image}}" alt="" width="568" height="400" loading="lazy" />
+                {{else}}
                 <div class="scenario-card__image" aria-hidden="true"></div>
+                {{/if}}
                 <h2 class="scenario-card__title" id="{{slug}}-title">{{title}}</h2>
                 <p class="scenario-card__text">{{description}}</p>
               </div>

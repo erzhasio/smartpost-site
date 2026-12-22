@@ -159,7 +159,11 @@
               </div>
             </div>
             <!-- Место под широкий рендер / скриншот продукта -->
+            {{#if image}}
+            <img class="product-row__image" src="/src/assets/img/{{image}}" alt="" width="912" height="248" loading="lazy" />
+            {{else}}
             <div class="product-row__image" aria-hidden="true"></div>
+            {{/if}}
           </li>
           {{/each}}
         </ul>

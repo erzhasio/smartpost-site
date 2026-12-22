@@ -128,9 +128,9 @@
     "products": {
       "todo": "В макете у всех трёх продуктов одинаковая подпись (заглушка). У ICS пока нет своей страницы — ссылки нет",
       "items": [
-        { "title": "Smart Post", "tagline": "Единая платформа комплексной безопасности", "href": "index.html" },
-        { "title": "ICS", "tagline": "Единая платформа комплексной безопасности" },
-        { "title": "Smart Post. ПДД", "tagline": "Единая платформа комплексной безопасности", "href": "products/pdd.html" }
+        { "title": "Smart Post", "image": "product-banner-smart-post.jpg", "tagline": "Единая платформа комплексной безопасности", "href": "index.html" },
+        { "title": "ICS", "image": "product-banner-ics.jpg", "tagline": "Единая платформа комплексной безопасности" },
+        { "title": "Smart Post. ПДД", "image": "product-banner-pdd.jpg", "tagline": "Единая платформа комплексной безопасности", "href": "products/pdd.html" }
       ]
     }
   }

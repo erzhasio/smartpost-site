@@ -290,6 +290,13 @@
   background: #292929;
 }
 
+/* Готовая иллюстрация (поле image в modules.json) вместо серой заглушки; фон рисунка совпадает с фоном страницы */
+.usp-step__image--art {
+  width: 100%;
+  object-fit: contain;
+  background: none;
+}
+
 /* На телефоне — 3 блока подряд без sticky (по описанию компонента) */
 @media (max-width: 900px) {
   .usp {
@@ -319,6 +326,10 @@
     gap: 24px;
     opacity: 1;
     visibility: visible;
+  }
+
+  .usp-step__image--art {
+    height: auto;
   }
 }
 

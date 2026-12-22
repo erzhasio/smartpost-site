@@ -49,8 +49,12 @@
                 <h2 class="usp-step__title">{{title}}</h2>
                 <p class="usp-step__desc">{{text}}</p>
               </div>
+              {{#if image}}
+              <img class="usp-step__image usp-step__image--art" src="/src/assets/img/{{image}}" alt="" width="870" height="480" />
+              {{else}}
               <!-- Место под иллюстрацию шага -->
               <div class="usp-step__image" role="img" aria-label="{{title}}"></div>
+              {{/if}}
             </article>
             {{/each}}
           </div>

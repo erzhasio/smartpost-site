@@ -116,10 +116,7 @@
             <li class="feature-card">
               <div class="feature-card__illustration">
                 <span class="feature-card__num">01</span>
-                <div class="feature-card__art feature-card__art--composed" aria-hidden="true">
-                  <img class="feature-card__lines" src="./src/assets/img/feature-1-lines.svg" alt="" width="226.5" height="299.418" />
-                  <img class="feature-card__accent" src="./src/assets/img/feature-1-accent.svg" alt="" width="57.8617" height="44.5617" />
-                </div>
+                <img class="feature-card__art" src="./src/assets/img/feature-iso-1.svg" alt="" width="423" height="457" loading="lazy" />
               </div>
               <div class="feature-card__body">
                 <h3 class="feature-card__title">Казахстанская разработка</h3>
@@ -129,7 +126,7 @@
             <li class="feature-card">
               <div class="feature-card__illustration">
                 <span class="feature-card__num">02</span>
-                <img class="feature-card__art" src="./src/assets/img/feature-2.svg" alt="" width="342.361" height="425" loading="lazy" />
+                <img class="feature-card__art" src="./src/assets/img/feature-iso-2.svg" alt="" width="423" height="457" loading="lazy" />
               </div>
               <div class="feature-card__body">
                 <h3 class="feature-card__title">Работает в браузере</h3>
@@ -139,7 +136,7 @@
             <li class="feature-card">
               <div class="feature-card__illustration">
                 <span class="feature-card__num">03</span>
-                <img class="feature-card__art" src="./src/assets/img/feature-3.svg" alt="" width="342.361" height="425" loading="lazy" />
+                <img class="feature-card__art" src="./src/assets/img/feature-iso-3.svg" alt="" width="423" height="457" loading="lazy" />
               </div>
               <div class="feature-card__body">
                 <h3 class="feature-card__title">Модули по отдельности</h3>
@@ -149,7 +146,7 @@
             <li class="feature-card">
               <div class="feature-card__illustration">
                 <span class="feature-card__num">04</span>
-                <img class="feature-card__art" src="./src/assets/img/feature-4.svg" alt="" width="342.361" height="425" loading="lazy" />
+                <img class="feature-card__art" src="./src/assets/img/feature-iso-4.svg" alt="" width="423" height="457" loading="lazy" />
               </div>
               <div class="feature-card__body">
                 <h3 class="feature-card__title">Данные у заказчика</h3>
@@ -179,7 +176,7 @@
                 <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-5" id="int-tab-5" tabindex="-1">Мобильные комплексы</button>
                 <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-6" id="int-tab-6" tabindex="-1">Радары</button>
                 <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-7" id="int-tab-7" tabindex="-1">Видеожетоны</button>
-                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-8" id="int-tab-8" tabindex="-1">Другое</button>
+                <button class="line-tab" role="tab" aria-selected="false" aria-controls="int-8" id="int-tab-8" tabindex="-1">Датчики</button>
               </div>
 
               <div class="integration-panel" role="tabpanel" id="int-1" aria-labelledby="int-tab-1">
@@ -188,16 +185,16 @@
                   <p class="integration-panel__label">СКУД</p>
                   <p class="integration-panel__desc">Контроллеры, турникеты, замки и считыватели подключаются по OSDP. События прохода сразу видны в журнале и на карте.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-skud.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
               <div class="integration-panel" role="tabpanel" id="int-2" aria-labelledby="int-tab-2" hidden>
                 <div class="integration-panel__index"><span>02 / 08</span><span class="integration-panel__num">2</span></div>
                 <div class="integration-panel__text">
                   <p class="integration-panel__label">РТУ</p>
-                  <!-- TODO: уточнить у заказчика -->
-                  <p class="integration-panel__desc">Радиотехнические устройства подключаются к платформе наравне с камерами: их статус, тревоги и данные видны на общей карте и в едином журнале.</p>
+                  <!-- РТУ — рентгено-телевизионная установка. TODO: уточнить у заказчика, передаются ли снимки и тревоги в Smart Post -->
+                  <p class="integration-panel__desc">Досмотр багажа и ручной клади без вскрытия. Снимки и тревоги поступают в Smart Post вместе с видео с камер.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-rtu.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
               <div class="integration-panel" role="tabpanel" id="int-3" aria-labelledby="int-tab-3" hidden>
                 <div class="integration-panel__index"><span>03 / 08</span><span class="integration-panel__num">3</span></div>
@@ -205,7 +202,7 @@
                   <p class="integration-panel__label">Роботы / роботы-собаки</p>
                   <p class="integration-panel__desc">Робот-собака патрулирует объект по маршруту, распознаёт ситуации на ходу и управляется из того же интерфейса, что и камеры.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-robots.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
               <div class="integration-panel" role="tabpanel" id="int-4" aria-labelledby="int-tab-4" hidden>
                 <div class="integration-panel__index"><span>04 / 08</span><span class="integration-panel__num">4</span></div>
@@ -213,15 +210,15 @@
                   <p class="integration-panel__label">Дроны</p>
                   <p class="integration-panel__desc">Дрон облетает территорию и передаёт видео на пост в реальном времени: оператор видит всю обстановку с высоты.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-drones.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
               <div class="integration-panel" role="tabpanel" id="int-5" aria-labelledby="int-tab-5" hidden>
                 <div class="integration-panel__index"><span>05 / 08</span><span class="integration-panel__num">5</span></div>
                 <div class="integration-panel__text">
                   <p class="integration-panel__label">Мобильные комплексы</p>
-                  <p class="integration-panel__desc">Круглосуточное наблюдение за удалёнными территориями: дневная камера, тепловизор и лазерный дальномер в одной стойке.</p>
+                  <p class="integration-panel__desc">Вся территория и управление на одном экране: видео, тепловизоры и радары сходятся в Smart Post даже там, где нет инфраструктуры.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-mobile.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
               <div class="integration-panel" role="tabpanel" id="int-6" aria-labelledby="int-tab-6" hidden>
                 <div class="integration-panel__index"><span>06 / 08</span><span class="integration-panel__num">6</span></div>
@@ -229,7 +226,7 @@
                   <p class="integration-panel__label">Радары</p>
                   <p class="integration-panel__desc">РЛС и PTZ-камеры на одной карте: обнаружение, классификация и сопровождение целей на дальности до 30 км.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-radars.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
               <div class="integration-panel" role="tabpanel" id="int-7" aria-labelledby="int-tab-7" hidden>
                 <div class="integration-panel__index"><span>07 / 08</span><span class="integration-panel__num">7</span></div>
@@ -237,7 +234,7 @@
                   <p class="integration-panel__label">Видеожетоны</p>
                   <p class="integration-panel__desc">Нагрудная камера сотрудника: видео в реальном времени, AI-аналитика на маршруте и фиксация для доказательной базы.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-badges.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
               <div class="integration-panel" role="tabpanel" id="int-8" aria-labelledby="int-tab-8" hidden>
                 <div class="integration-panel__index"><span>08 / 08</span><span class="integration-panel__num">8</span></div>
@@ -245,7 +242,7 @@
                   <p class="integration-panel__label">Другое оборудование</p>
                   <p class="integration-panel__desc">Датчики, сигнализация, тревожные кнопки и GPS-трекеры — любая система, которая отдаёт данные по IP-сети.</p>
                 </div>
-                <div class="integration-panel__image"></div>
+                <img class="integration-panel__image" src="./src/assets/img/integration-sensors.svg" alt="" width="976" height="440" loading="lazy" />
               </div>
             </div>
 
