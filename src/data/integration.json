@@ -9,7 +9,7 @@
     "technologies": [
       {
         "slug": "skud",
-        "image": "catalog-skud.jpg",
+        "image": "integration-skud.svg",
         "title": "СКУД",
         "subtitle": "Контроллеры, турникеты и замки",
         "tag": "[Тип]",
@@ -19,7 +19,7 @@
       },
       {
         "slug": "rtu",
-        "image": "catalog-rtu.jpg",
+        "image": "integration-rtu.svg",
         "title": "РТУ",
         "subtitle": "Рентгено-телевизионная установка",
         "tag": "[Тип]",
@@ -29,7 +29,7 @@
       },
       {
         "slug": "robots",
-        "image": "catalog-robots.jpg",
+        "image": "integration-robots.svg",
         "title": "Роботы",
         "subtitle": "Роботы и роботы-собаки",
         "tag": "[Тип]",
@@ -39,7 +39,7 @@
       },
       {
         "slug": "drones",
-        "image": "catalog-drones.jpg",
+        "image": "integration-drones.svg",
         "title": "Дроны",
         "subtitle": "Беспилотные летательные аппараты",
         "tag": "[Тип]",
@@ -49,7 +49,7 @@
       },
       {
         "slug": "mobile",
-        "image": "catalog-mobile.jpg",
+        "image": "integration-mobile.svg",
         "photo": "mobile-photo.jpg",
         "wide": "mobile-wide.jpg",
         "title": "Мобильные комплексы",
@@ -72,7 +72,7 @@
       },
       {
         "slug": "radars",
-        "image": "catalog-radars.jpg",
+        "image": "integration-radars.svg",
         "title": "Радары",
         "subtitle": "Обнаружение и классификация целей",
         "tag": "[Тип]",
@@ -82,7 +82,7 @@
       },
       {
         "slug": "videotokens",
-        "image": "catalog-videotokens.jpg",
+        "image": "integration-badges.svg",
         "title": "Видеожетоны",
         "subtitle": "[Короткое описание]",
         "tag": "[Тип]",
@@ -92,7 +92,7 @@
       },
       {
         "slug": "other",
-        "image": "catalog-other.jpg",
+        "image": "integration-sensors.svg",
         "title": "Другое оборудование",
         "subtitle": "Любая система с данными по IP",
         "tag": "[Тип]",

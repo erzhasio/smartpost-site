@@ -37,6 +37,13 @@
   background: var(--color-placeholder-light);
 }
 
+/* Векторная изометрия 976×440 со светлыми линиями: целиком, на тёмной подложке, как на главной */
+img.catalog-card__image {
+  padding: 16px;
+  object-fit: contain;
+  background: var(--gray-900);
+}
+
 .catalog-card__title {
   margin-bottom: 20px;
   font-size: var(--heading-h1-size);
