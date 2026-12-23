@@ -69,8 +69,7 @@
             <!-- Тексты вкладок — src/data/modules.json, поле home -->
             {{#each modules}}
             <article class="module-card" role="tabpanel" id="module-{{slug}}" aria-labelledby="tab-{{slug}}"{{#unless @first}} hidden{{/unless}}>
-              <div class="module-card__content scan-card">
-                <span class="scan-card__layer scan-card__layer--fill" aria-hidden="true"></span>
+              <div class="module-card__content">
                 <div class="module-card__head">
                   <h3 class="module-card__title">
                     <img src="./src/assets/img/{{home.icon}}" alt="" width="52" height="52" />{{home.title}}
