@@ -1,0 +1,7 @@
+{{!-- Иллюстрация пункта «Возможностей»: картинка и подписи поверх неё. x, y — координаты подписи в % от картинки (макет 866×700) --}}
+{{#if image}}
+<img class="capability-art__image" src="/src/assets/img/{{image}}" alt="" width="1280" height="1024" loading="lazy" />
+{{#each labels}}
+<span class="capability-art__label" style="left: {{x}}%; top: {{y}}%">{{text}}</span>
+{{/each}}
+{{/if}}

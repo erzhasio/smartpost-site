@@ -36,13 +36,79 @@
   background: var(--background-primary);
 }
 
-.drawer[open] .drawer__panel {
-  animation: drawer-in 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+/* ---------- Плавное открытие и закрытие панели заявки ----------
+   Панель выезжает справа, размытие страницы проявляется, содержимое появляется по очереди.
+   display и overlay с allow-discrete держат окно на экране, пока идёт закрытие (крестик, Esc, клик мимо);
+   браузеры без этой возможности закрывают панель сразу. */
+.drawer--slide {
+  /* vw, а не %: при закрытии возвращается полоса прокрутки, и панель не должна сдвигаться */
+  width: 100vw;
+  overflow: clip;
+  transition:
+    display 0.45s allow-discrete,
+    overlay 0.45s allow-discrete;
 }
 
-@keyframes drawer-in {
-  from {
+.drawer--slide::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    display 0.45s allow-discrete,
+    overlay 0.45s allow-discrete;
+}
+
+.drawer--slide .drawer__panel {
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.75, 0.6);
+}
+
+.drawer--slide[open] {
+  transition-duration: 0.8s;
+}
+
+.drawer--slide[open]::backdrop {
+  opacity: 1;
+  transition-duration: 0.6s;
+}
+
+.drawer--slide[open] .drawer__panel {
+  transform: none;
+  transition: transform 0.8s var(--ease-out);
+}
+
+@starting-style {
+  .drawer--slide[open]::backdrop {
+    opacity: 0;
+  }
+
+  .drawer--slide[open] .drawer__panel {
     transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer--slide[open] :is(.drawer__close, .drawer__title, .request-form > *) {
+    animation: drawer-content-in 0.7s var(--ease-out) backwards;
+    animation-delay: 0.2s;
+  }
+
+  .drawer--slide[open] .request-form > * {
+    animation-delay: 0.28s;
+  }
+
+  .drawer--slide[open] .request-form > :nth-child(n + 2) {
+    animation-delay: 0.34s;
+  }
+
+  .drawer--slide[open] .request-form > :nth-child(n + 3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes drawer-content-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
   }
 }
 
@@ -98,6 +164,15 @@
 /* Пока панель открыта, страница под ней не прокручивается */
 html:has(.drawer[open]) {
   overflow: hidden;
+}
+
+/* Место исчезнувшей полосы прокрутки (ширину ставит drawer.js) */
+html:has(.drawer[open]) body {
+  padding-right: var(--scrollbar-width, 0);
+}
+
+html:has(.drawer[open]) .header {
+  right: var(--scrollbar-width, 0);
 }
 
 @media (max-width: 900px) {

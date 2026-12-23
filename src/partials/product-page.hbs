@@ -26,8 +26,17 @@
     {{> header}}
 
     <main id="top">
-      <!-- ============ 01 Hero + видео (общий блок со страницами модулей) ============ -->
-      {{> module-intro item=product crumb="Продукты" crumbHash="#products"}}
+      <!-- ============ 01 Hero (Figma 542:45675) ============ -->
+      <section class="product-intro">
+        <div class="container product-intro__content">
+          <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+            <a class="breadcrumbs__link" href="{{home}}#products">Продукты</a>
+            <span aria-current="page">{{product.breadcrumb}}</span>
+          </nav>
+          <h1 class="product-intro__title">{{product.title}}</h1>
+          <p class="product-intro__text">{{product.subtitle}}</p>
+        </div>
+      </section>
 
       <!-- ============ 02 Возможности (Figma: Capabilities / Hover list) ============ -->
       <section class="capabilities product-section" id="capabilities" aria-labelledby="capabilities-title" data-capabilities>
@@ -38,9 +47,8 @@
             <!-- Картинки пунктов лежат стопкой и сменяются crossfade -->
             <div class="capabilities__media" aria-hidden="true">
               {{#each product.capabilities.items}}
-              <div class="capabilities__image{{#unless @index}} is-active{{/unless}}" data-capability-image>
-                <!-- Место под изображение пункта -->
-                <span>Изображение {{pad @index}}: {{title}}</span>
+              <div class="capabilities__image capability-art{{#unless @index}} is-active{{/unless}}" data-capability-image>
+                {{> capability-art}}
               </div>
               {{/each}}
             </div>
@@ -48,13 +56,16 @@
             <ol class="capabilities__list">
               {{#each product.capabilities.items}}
               <li class="capability{{#unless @index}} is-active{{/unless}}" data-capability>
+                <span class="capability__progress" aria-hidden="true"></span>
                 <span class="capability__number">{{pad @index}}</span>
                 <h3 class="capability__title">
                   <button class="capability__trigger" type="button" aria-expanded="{{#if @index}}false{{else}}true{{/if}}">{{title}}</button>
                 </h3>
                 <p class="capability__text">{{text}}</p>
                 <!-- На телефоне картинка выводится под активным пунктом -->
-                <div class="capability__image" aria-hidden="true"></div>
+                <div class="capability__image capability-art" aria-hidden="true">
+                  {{> capability-art}}
+                </div>
               </li>
               {{/each}}
             </ol>

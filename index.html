@@ -34,12 +34,13 @@
             контроль над объектом в одном дашборде
           </p>
           <div class="hero__actions">
-            <a class="button" href="#preview">Смотреть превью</a>
+            <a class="button" href="#preview" data-hero-video-play>Смотреть превью</a>
             <a class="link" href="#why">Узнать подробнее</a>
           </div>
         </div>
 
-        <div class="hero__media" id="preview">
+        <div class="hero__media" id="preview" data-hero-video>
+          <video class="hero__video" src="./src/assets/video/smart-post-motion-sound.mp4" preload="none" playsinline tabindex="-1" aria-label="Ролик о Smart Post"></video>
           <img class="hero__image" src="./src/assets/img/hero.jpg" alt="Устройство Smart Post" width="1920" height="1080" />
           <button class="hero__play" type="button" aria-label="Смотреть превью">
             <img src="./src/assets/img/icon-play.svg" alt="" width="67" height="67" />
@@ -90,9 +91,8 @@
                 </div>
               </div>
               <div class="module-card__visual">
-                <!-- В макете во всех вкладках пока стоит скриншот VMS -->
-                <div class="module-card__screen{{#if @first}} module-card__screen--cropped{{/if}}">
-                  <img src="./src/assets/img/module-vms-screen.jpg" alt="Интерфейс Smart Post: видеостена" loading="lazy" />
+                <div class="module-card__screen">
+                  <img src="./src/assets/img/{{home.screen}}" alt="{{home.screenAlt}}" loading="lazy" />
                 </div>
               </div>
             </article>

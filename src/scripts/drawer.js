@@ -39,6 +39,9 @@ export function initDrawers() {
       const dialog = document.getElementById(opener.dataset.drawerOpen);
       if (!dialog) return;
       if (dialog.hasAttribute('data-drawer-themed')) applyTheme(dialog, opener);
+      // Полоса прокрутки под окном исчезает — её ширину возвращаем отступом, чтобы страница не сдвигалась (drawer.css)
+      const root = document.documentElement;
+      root.style.setProperty('--scrollbar-width', `${window.innerWidth - root.clientWidth}px`);
       dialog.showModal();
       dialog.dispatchEvent(new CustomEvent('drawer:open', { detail: { opener } }));
       return;
