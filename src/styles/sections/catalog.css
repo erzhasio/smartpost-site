@@ -34,7 +34,7 @@
   aspect-ratio: 600 / 400;
   object-fit: cover;
   margin-bottom: 24px;
-  background: var(--color-placeholder-light);
+  background: var(--gray-800);
 }
 
 /* Векторная изометрия 976×440 со светлыми линиями: целиком, на тёмной подложке, как на главной */
@@ -63,18 +63,40 @@ img.catalog-card__image {
 /* ---------- Окно технологии (Figma: Integration / Технология 441:35598) ----------
    Окно по центру экрана. Ширина — как в макете на 1920 (1464px), не растягивается;
    сверху и снизу отступ 36px, как на armory.anduril.com. Прокрутка — внутри окна.
-   Появляется растворением 0.3 с ease-out (DISSOLVE в прототипе). Механика — общая с drawer.css */
+   Раскрывается из картинки нажатой карточки (scripts/tech-drawer.js); по прямой ссылке #tech-… —
+   растворением 0.3 с ease-out (DISSOLVE в прототипе). Механика — общая с drawer.css */
 .drawer--tech .drawer__panel {
   width: min(1464px, 100% - 72px);
   height: calc(100% - 72px);
   margin: 36px auto;
+  border: 1px solid var(--border-default); /* страница под окном тоже тёмная — рамка отделяет окно */
   /* Окно прокручивается целиком (у панели заявки прокрутка отключена в drawer.css) */
   overflow: hidden auto;
+  color-scheme: dark; /* тёмная полоса прокрутки */
   overscroll-behavior: contain;
 }
 
 .drawer--tech[open] .drawer__panel {
   animation: tech-in 0.3s ease-out;
+}
+
+.tech-frame {
+  position: fixed;
+  border: 2px solid var(--brand-primary);
+  pointer-events: none;
+}
+
+.drawer--tech.is-from-card .drawer__panel {
+  animation: none;
+}
+
+.drawer--tech::backdrop {
+  animation: tech-in 0.5s ease-out;
+  transition: opacity 0.45s ease;
+}
+
+.drawer--tech.is-closing::backdrop {
+  opacity: 0;
 }
 
 @keyframes tech-in {
@@ -104,7 +126,7 @@ img.catalog-card__image {
   font-size: var(--label-medium-size);
   font-weight: 500;
   line-height: var(--label-medium-line-height);
-  color: var(--color-text-inverse-secondary);
+  color: var(--text-secondary);
 }
 
 /* «Интеграция и управление» закрывает окно — возврат в каталог (как в прототипе) */
@@ -119,7 +141,7 @@ img.catalog-card__image {
 }
 
 .tech__back:hover {
-  color: var(--color-text-inverse);
+  color: var(--text-primary);
 }
 
 /* Hero: левая колонка 421px, правая 820px, между ними — 130px */
@@ -161,7 +183,7 @@ img.catalog-card__image {
 .tech__tag {
   font-size: 12px;
   line-height: 16px;
-  color: var(--color-text-inverse-secondary);
+  color: var(--text-secondary);
   text-transform: uppercase;
 }
 
@@ -182,7 +204,7 @@ img.catalog-card__image {
   font-size: var(--label-medium-size);
   font-weight: 500;
   line-height: var(--label-medium-line-height);
-  color: var(--color-text-inverse-secondary);
+  color: var(--text-secondary);
   text-transform: uppercase;
 }
 
@@ -191,7 +213,7 @@ img.catalog-card__image {
   height: auto;
   aspect-ratio: 820 / 600;
   object-fit: cover;
-  background: var(--color-placeholder-light-strong);
+  background: var(--gray-800);
 }
 
 .tech__wide {
@@ -200,7 +222,7 @@ img.catalog-card__image {
   height: auto;
   aspect-ratio: 1368 / 720;
   object-fit: cover;
-  background: var(--color-placeholder-light-strong);
+  background: var(--gray-800);
 }
 
 /* Список уже фото на 32px с каждой стороны: картинка возможности выходит 674px, как в макете */
@@ -217,7 +239,7 @@ img.catalog-card__image {
   gap: 74px;
   align-items: start;
   padding: 36px 24px;
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--border-default);
 }
 
 .tech-feature__number {
@@ -249,7 +271,7 @@ img.catalog-card__image {
   width: 100%;
   height: 560px;
   object-fit: cover;
-  background: var(--color-placeholder-light-strong);
+  background: var(--gray-800);
 }
 
 /* ---------- Адаптив ---------- */
@@ -276,6 +298,7 @@ img.catalog-card__image {
     width: 100%;
     height: 100%;
     margin: 0;
+    border: 0;
   }
 }
 

@@ -9,7 +9,7 @@
     "items": [
       {
         "slug": "business-centers",
-        "image": "solution-business-centers.jpg",
+        "image": "solution-business-centers.svg",
         "title": "Бизнес-центры",
         "description": "Многоэтажный бизнес-центр. Несколько компаний-арендаторов, парковка, круглосуточный режим.",
         "benefits": [
@@ -22,8 +22,9 @@
       },
       {
         "slug": "warehouses",
+        "image": "solution-warehouses.svg",
         "title": "Сеть складов по РК",
-        "description": "[Описание объекта]",
+        "description": "Склады в разных городах. Статус, тревоги и учёт рабочего времени по всей сети в одном центре.",
         "benefits": [
           "Оператор в Алматы видит статус каждого склада в Астане, Шымкенте, Актобе",
           "Тревога на любом объекте — мгновенное уведомление в Telegram",
@@ -34,7 +35,7 @@
       },
       {
         "slug": "government",
-        "image": "solution-government.jpg",
+        "image": "solution-government.svg",
         "title": "Госучреждения",
         "description": "Министерства, акиматы и объекты КИИ. Сертификат ОУД 5, все данные остаются на сервере заказчика.",
         "benefits": ["[Что это даёт — пункт 1]", "[Что это даёт — пункт 2]"],
@@ -42,7 +43,7 @@
       },
       {
         "slug": "education",
-        "image": "solution-education.jpg",
+        "image": "solution-education.svg",
         "title": "Школы, детские сады, вузы",
         "description": "Учебные корпуса и территория. Входы, тревожные кнопки и посетители в одном журнале.",
         "benefits": ["[Что это даёт — пункт 1]", "[Что это даёт — пункт 2]"],
@@ -50,7 +51,7 @@
       },
       {
         "slug": "industrial",
-        "image": "solution-industrial.jpg",
+        "image": "solution-industrial.svg",
         "title": "Промышленные объекты",
         "description": "Заводы, месторождения и энергообъекты. Цеха, периметр и служебный транспорт в одном интерфейсе.",
         "benefits": ["[Что это даёт — пункт 1]", "[Что это даёт — пункт 2]"],
@@ -58,7 +59,7 @@
       },
       {
         "slug": "malls",
-        "image": "solution-malls.jpg",
+        "image": "solution-malls.svg",
         "title": "Торговые центры",
         "description": "ТРЦ и гипермаркеты с парковкой. Видеостены для охраны и число людей в зонах в реальном времени.",
         "benefits": ["[Что это даёт — пункт 1]", "[Что это даёт — пункт 2]"],
@@ -66,7 +67,7 @@
       },
       {
         "slug": "residential",
-        "image": "solution-residential.jpg",
+        "image": "solution-residential.svg",
         "title": "Жилые комплексы",
         "description": "Несколько домов, дворы и паркинг. Подъезды, въезды и домофоны под контролем одной службы.",
         "benefits": ["[Что это даёт — пункт 1]", "[Что это даёт — пункт 2]"],
@@ -74,7 +75,7 @@
       },
       {
         "slug": "perimeters",
-        "image": "solution-perimeters.jpg",
+        "image": "solution-perimeters.svg",
         "title": "Охраняемые периметры",
         "description": "Протяжённые периметры и закрытые зоны. Радары, дроны и мобильные комплексы на одной карте.",
         "benefits": ["[Что это даёт — пункт 1]", "[Что это даёт — пункт 2]"],

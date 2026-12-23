@@ -22,16 +22,15 @@
   background: var(--color-surface);
   /* прозрачная рамка заранее — чтобы на hover карточка не «прыгала» */
   border: 1px solid transparent;
-  transition: border-color var(--transition);
+  transition: border-color 0.4s ease;
 }
 
-/* Card / Product — Variant2 = Hover (Figma 542:62821) */
-.product-card:hover {
+/* Card / Product — Variant2 = Hover (Figma 542:62821): фон открывается сканированием (components/scan-card.css) */
+.product-card.is-active {
   border-color: var(--color-brand);
-  background: var(--gradient-card-hover);
 }
 
-.product-card:hover .product-card__title {
+.product-card.is-active .product-card__title {
   color: var(--color-text);
 }
 
@@ -41,6 +40,11 @@
   width: 100%;
   object-fit: contain;
   margin-bottom: 24px;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.product-card.is-active .product-card__image {
+  transform: scale(1.05);
 }
 
 .product-card__body {
@@ -58,7 +62,7 @@
   letter-spacing: -0.03em;
   color: var(--color-brand);
   border-bottom: 1px solid var(--color-border);
-  transition: color var(--transition);
+  transition: color 0.4s ease;
 }
 
 .product-card__text {

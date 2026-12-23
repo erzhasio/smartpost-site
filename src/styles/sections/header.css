@@ -229,6 +229,11 @@
 }
 
 @media (max-width: 1100px) {
+  /* Верхняя часть меню: 4 ссылки с отступами 20px и 16px сверху. Нижняя стоит вплотную, без просвета */
+  .header {
+    --menu-nav-height: calc(4 * var(--body-large-line-height) + 96px);
+  }
+
   /* На мобильных мега-меню не используется — только обычный список ссылок */
   .mega-panel,
   .header__overlay {
@@ -255,12 +260,14 @@
 
   .header__nav {
     top: var(--header-bar-height);
+    height: var(--menu-nav-height);
     padding-top: 16px;
   }
 
   .header__actions {
-    top: calc(var(--header-bar-height) + 208px);
+    top: calc(var(--header-bar-height) + var(--menu-nav-height));
     justify-content: flex-start;
+    align-items: flex-start;
     border-bottom: 1px solid var(--color-border);
   }
 

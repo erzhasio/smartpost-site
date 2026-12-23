@@ -13,6 +13,8 @@ import { initDrawers } from './scripts/drawer.js';
 import { initAsciiScramble } from './scripts/ascii-scramble.js';
 import { initCapabilities } from './scripts/capabilities.js';
 import { initTechDrawers } from './scripts/tech-drawer.js';
+import { initIntegrationSwitch } from './scripts/integration-switch.js';
+import { initScanCard } from './scripts/scan-card.js';
 
 initHeader();
 document.querySelectorAll('[data-ascii-scramble]').forEach(initAsciiScramble);
@@ -29,8 +31,12 @@ document.querySelectorAll('[data-platform-steps]').forEach(initPlatformSteps);
 // Страницы продуктов
 document.querySelectorAll('[data-capabilities]').forEach(initCapabilities);
 
-// Интеграция и управление
+// Интеграция: переключение на главной, окна технологий на странице
+document.querySelectorAll('.integration__block').forEach(initIntegrationSwitch);
 initTechDrawers();
+
+// Карточки со «сканированием» при наведении
+document.querySelectorAll('.scan-card').forEach(initScanCard);
 
 initDrawers();
 document.querySelectorAll('[data-projects-map]').forEach(initProjectsMap);

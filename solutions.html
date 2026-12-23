@@ -37,7 +37,7 @@
           {{#each solutions.items}}
           <li>
             {{!-- tabindex: на телефоне карточка раскрывается по тапу (фокус), с клавиатуры — по Tab --}}
-            <article class="scenario-card" id="{{slug}}" tabindex="0" aria-labelledby="{{slug}}-title">
+            <article class="scenario-card scan-card" id="{{slug}}" tabindex="0" aria-labelledby="{{slug}}-title">
               <div class="scenario-card__default">
                 <span class="scenario-card__number">{{pad @index}}</span>
                 <!-- Место под изображение объекта -->
@@ -50,7 +50,7 @@
                 <p class="scenario-card__text">{{description}}</p>
               </div>
 
-              <div class="scenario-card__details">
+              <div class="scenario-card__details scan-card__layer">
                 <p class="scenario-card__title" aria-hidden="true">{{title}}</p>
                 <div class="scenario-card__benefits">
                   <p class="scenario-card__label">Что это даёт:</p>

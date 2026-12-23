@@ -1,0 +1,85 @@
+/* Карточка со «сканированием» при наведении: слой .scan-card__layer открывается за цветной линией
+   с той стороны, откуда зашёл курсор, и закрывается туда, куда он ушёл.
+   Сторону (data-edge) и состояние (is-active) ставит scripts/scan-card.js.
+   Слой — это либо содержимое (карточка решения), либо фон под содержимым (модификатор --fill).
+   Цвет линии — --scan-color */
+.scan-card {
+  --scan-time: 0.6s;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.scan-card__layer {
+  visibility: hidden;
+  clip-path: var(--scan-clip, inset(100% 0 0 0));
+  transition:
+    clip-path var(--scan-time) var(--ease-scan),
+    visibility 0s var(--scan-time);
+}
+
+.scan-card__layer--fill {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--gradient-card-hover);
+  pointer-events: none;
+}
+
+.scan-card.is-active .scan-card__layer {
+  visibility: inherit; /* не visible: иначе слой виден и в скрытой панели табов */
+  clip-path: inset(0);
+  transition-delay: 0s;
+}
+
+/* Линия: слой размером с карточку, цветной только передний край. Едет с той же скоростью, что и край слоя */
+.scan-card::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 0 solid var(--scan-color, var(--brand-primary));
+  border-width: var(--scan-line, 2px 0 0);
+  transform: var(--scan-shift, translateY(100%));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--scan-time) var(--ease-scan),
+    opacity 0.2s calc(var(--scan-time) - 0.15s);
+}
+
+.scan-card.is-active::after {
+  transform: none;
+  animation: scan-line var(--scan-time) linear;
+}
+
+@keyframes scan-line {
+  0%,
+  80% {
+    opacity: 1;
+  }
+}
+
+.scan-card[data-edge='top'] {
+  --scan-clip: inset(0 0 100% 0);
+  --scan-shift: translateY(-100%);
+  --scan-line: 0 0 2px;
+}
+
+.scan-card[data-edge='left'] {
+  --scan-clip: inset(0 100% 0 0);
+  --scan-shift: translateX(-100%);
+  --scan-line: 0 2px 0 0;
+}
+
+.scan-card[data-edge='right'] {
+  --scan-clip: inset(0 0 0 100%);
+  --scan-shift: translateX(100%);
+  --scan-line: 0 0 0 2px;
+}
+
+.scan-card.is-placing,
+.scan-card.is-placing *,
+.scan-card.is-placing::after {
+  transition: none;
+}

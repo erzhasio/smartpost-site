@@ -20,11 +20,8 @@
   --color-text-inverse: var(--text-inverse);
   --color-text-inverse-secondary: var(--gray-600);
 
-  /* Светлая тема (страница «Интеграция и управление», окна поверх страниц) */
+  /* Светлая тема (страницы «Решения» и «О компании») */
   --color-bg-light: var(--other-white);
-  --color-border-light: var(--gray-0);
-  --color-placeholder-light: var(--gray-100); /* место под картинку в каталоге (Figma gray/100) */
-  --color-placeholder-light-strong: #c3c3c3; /* место под картинку в окне технологии (в Figma — не токен) */
 
   /* Матовая подложка навбара (Figma Navbar → Content: #FFFFFF99, blur 24) */
   --color-header-backdrop: rgb(255 255 255 / 0.6);
@@ -34,6 +31,9 @@
   --color-brand: var(--brand-primary);
   --color-brand-subtle: var(--brand-subtle);
   --color-brand-subtle-border: var(--brand-subtle-border);
+
+  /* Фон карточек решений: свет сверху (Figma Card / Scenario, Default) */
+  --gradient-card: radial-gradient(74.9% 74.9% at 50% -7.8%, #333 0%, #232323 50%, #121212 100%);
 
   /* Фон карточек в состоянии Hover (Figma «Gradient03») */
   --gradient-card-hover: linear-gradient(to bottom, #0d0d0d 56.571%, var(--color-brand-subtle));
@@ -62,4 +62,6 @@
   /* В Figma (Layout) nav/left-column = 440, но в макете навбара левая колонка 600 — оставлено 600 */
   --nav-left-column: 576px; /* 600px минус зазор 24px в .header__bar */
   --transition: 0.2s ease;
+  --ease-scan: cubic-bezier(0.65, 0, 0.15, 1); /* линия сканирования (переключения); дубль — scripts/motion.js */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

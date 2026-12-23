@@ -1,4 +1,4 @@
-/* Светлые страницы каталогов (Figma: Integration Page 594:51388, Solution Page 594:51389) */
+/* Страницы каталогов: «Решения» и «О компании» светлые (page-light), «Интеграция и управление» тёмная */
 
 /* ---------- Светлая страница ----------
    Фон и текст светлой темы только у <main>: футер остаётся тёмным, как в макете */
@@ -7,7 +7,7 @@
   background: var(--color-bg-light);
 }
 
-/* ---------- Hero светлой страницы: надпись, заголовок, подзаголовок и описание ---------- */
+/* ---------- Hero страницы-каталога: надпись, заголовок, подзаголовок и описание ---------- */
 .page-intro {
   display: flex;
   padding-inline: var(--page-gutter-light);
@@ -22,7 +22,7 @@
   font-weight: 500;
   line-height: var(--label-large-line-height);
   letter-spacing: -0.01em;
-  color: var(--color-text-inverse-secondary);
+  color: var(--text-secondary); /* из темы: data-theme у <main> */
 }
 
 .page-intro__title {

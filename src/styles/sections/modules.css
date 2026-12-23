@@ -35,6 +35,11 @@
   gap: 40px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  transition: border-color 0.4s ease;
+}
+
+.module-card__content.is-active {
+  border-color: var(--color-brand);
 }
 
 .module-card__head {

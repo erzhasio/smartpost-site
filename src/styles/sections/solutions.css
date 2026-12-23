@@ -15,12 +15,13 @@
 /* ---------- Card / Scenario (Figma 576:47706 Default, 575:55572 Hover) ----------
    Оба состояния лежат в одной ячейке грида: высота карточки — по большему из них,
    поэтому раскрытый текст не обрезается на узких экранах.
-   Смена состояния мгновенная — в прототипе CHANGE_TO без анимации */
+   Переключение: слой с подробностями открывается за бирюзовой линией со стороны курсора.
+   Механика — components/scan-card.css и scripts/scan-card.js */
 .scenario-card {
   display: grid;
   height: 100%;
   color: var(--text-inverse);
-  background: var(--other-black);
+  background: var(--gradient-card);
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
@@ -35,17 +36,49 @@
 }
 
 .scenario-card__details {
-  visibility: hidden;
+  z-index: 1;
   padding-inline: 24px;
   background: var(--gradient-card-hover);
 }
 
-.scenario-card:is(:hover, :focus-within) .scenario-card__details {
-  visibility: visible;
+/* Рисунок отъезжает вглубь, пока его закрывают подробности */
+.scenario-card__image {
+  transition: transform 0.9s var(--ease-out);
 }
 
-.scenario-card:is(:hover, :focus-within) .scenario-card__default {
-  visibility: hidden;
+.scenario-card.is-active .scenario-card__image {
+  transform: scale(0.92);
+}
+
+/* Пункты и модули поднимаются по очереди вслед за линией */
+.scenario-card__list li,
+.scenario-card__chip {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.scenario-card.is-active :is(.scenario-card__list li, .scenario-card__chip) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: calc(0.18s + var(--i, 0) * 0.05s);
+}
+
+:is(.scenario-card__list li, .scenario-card__chip):nth-child(2) {
+  --i: 1;
+}
+
+:is(.scenario-card__list li, .scenario-card__chip):nth-child(3) {
+  --i: 2;
+}
+
+:is(.scenario-card__list li, .scenario-card__chip):nth-child(n + 4) {
+  --i: 3;
 }
 
 .scenario-card__number {
@@ -59,17 +92,16 @@
   height: auto;
   aspect-ratio: 568 / 400;
   width: 100%;
-  object-fit: cover;
-  background: var(--gray-800);
+  object-fit: contain; /* векторная изометрия 568×400 без фона: виден градиент карточки */
 }
 
 /* Заголовок с разделителем под ним (Divider card/stroke, отступы 16px) */
 .scenario-card__title {
   padding-bottom: 16px;
-  font-size: var(--display-small-size);
+  font-size: var(--heading-h2-size);
   font-weight: var(--display-small-weight);
-  line-height: var(--display-small-line-height);
-  letter-spacing: -0.03em;
+  line-height: var(--heading-h2-line-height);
+  letter-spacing: -0.02em;
   border-bottom: 1px solid var(--card-stroke);
 }
 
@@ -132,6 +164,13 @@
   font-weight: var(--title-medium-weight);
   line-height: var(--title-medium-line-height);
   background: var(--brand-primary);
+}
+
+/* Высота карточки из макета; на экранах уже картинка меньше, и высота идёт по содержимому */
+@media (min-width: 1800px) {
+  .scenario-card {
+    min-height: 681px;
+  }
 }
 
 /* ---------- Адаптив ---------- */

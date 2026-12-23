@@ -10,6 +10,7 @@
 }
 
 .integration__tablist {
+  position: relative;
   display: flex;
   gap: 40px;
   overflow-x: auto;
@@ -17,8 +18,49 @@
   border-bottom: 1px solid var(--color-border-default);
 }
 
+/* Линия под активным табом: одна на все, переезжает к выбранному (integration-switch.js) */
+.integration__indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-scan);
+}
+
+.integration__tablist .line-tab {
+  border-bottom-color: transparent;
+}
+
+/* Панели лежат одна на другой: при переключении видны обе, высота блока не прыгает */
+.integration__stage {
+  position: relative;
+  display: grid;
+  overflow: clip;
+}
+
+.integration__stage > .integration-panel {
+  grid-area: 1 / 1;
+}
+
+/* Линия сканирования на краю открывающейся панели */
+.integration__scan {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: var(--color-brand);
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Integration / Panel (Figma 253:1772): 1760×324, поля 48/40, номер 237px + 20px, дальше две равные колонки */
 .integration-panel {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 257px minmax(0, 1fr) minmax(0, 1fr);
   height: 324px;
@@ -27,7 +69,13 @@
 }
 
 .integration-panel[hidden] {
-  display: none;
+  z-index: 0;
+  visibility: hidden;
+}
+
+.integration-panel.is-leaving {
+  visibility: visible;
+  pointer-events: none;
 }
 
 .integration-panel__index {
@@ -49,6 +97,17 @@
   color: var(--color-text);
 }
 
+/* Цифра прокручивается внутри своей строки */
+.integration-panel__num {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.integration-panel__digit,
+.integration-panel__word {
+  display: inline-block;
+}
+
 .integration-panel__text {
   display: flex;
   flex-direction: column;
@@ -62,6 +121,22 @@
   line-height: var(--label-large-line-height);
   text-transform: uppercase;
   color: var(--color-brand);
+}
+
+/* Вся панель кликабельна: ссылка растянута на неё, ведёт в окно технологии на integration.html */
+.integration-panel__label a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.integration-panel__label a:focus-visible {
+  outline: none;
+}
+
+.integration-panel__label a:focus-visible::after {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
 }
 
 .integration-panel__desc {
